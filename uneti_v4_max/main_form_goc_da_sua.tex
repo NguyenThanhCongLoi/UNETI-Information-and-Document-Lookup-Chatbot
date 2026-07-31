@@ -1,0 +1,1208 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Khuyen nghi bien dich tren Overleaf bang pdfLaTeX:
+%   pdflatex bao_cao_chatbot_uneti.tex
+%   pdflatex bao_cao_chatbot_uneti.tex
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.0cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+% Có thể thêm:
+\captionsetup{font=small, labelfont=bf}
+
+\captionsetup{
+    font=small,
+    labelfont=bf
+}
+\captionsetup[subfigure]{
+    font=small,
+    justification=centering
+}
+\graphicspath{{figures/}{ }{assets/}}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.15cm}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\appendixname}{PHỤ LỤC}
+
+\definecolor{unetiblue}{RGB}{0,82,204}
+\definecolor{lightblue}{RGB}{222,238,255}
+\definecolor{softblue}{RGB}{238,246,255}
+\definecolor{codebg}{RGB}{248,248,248}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\bfseries\Large}
+  {CHƯƠNG \thechapter.}{0.6em}{\MakeUppercase}
+\titleformat{\section}
+  {\normalfont\bfseries\large}{\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Chatbot tra cứu thông tin UNETI}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstdefinestyle{codestyle}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!25},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+\lstset{style=codestyle}
+
+\newcommand{\placeholderimage}[3]{
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+      \includegraphics[width=#3\textwidth]{#2}
+    }{
+      \fbox{
+        \begin{minipage}[c][6.2cm][c]{#3\textwidth}
+          \centering
+          \textbf{#1}\\[0.35cm]
+          Chèn ảnh tại: \texttt{\detokenize{#2}}\\[0.2cm]
+          Định dạng khuyến nghị: PNG/JPG, chiều ngang rõ nét.
+        \end{minipage}
+      }
+    }
+    \caption{#1}
+  \end{figure}
+}
+
+\newcommand{\reportimage}[4]{
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+      \includegraphics[width=#3\textwidth,height=0.52\textheight,keepaspectratio]{#2}
+    }{
+      \fbox{
+        \begin{minipage}[c][7.0cm][c]{#3\textwidth}
+          \centering
+          \textbf{#1}\\[0.35cm]
+          Chèn ảnh tại: \texttt{\detokenize{#2}}\\[0.2cm]
+          Định dạng khuyến nghị: PNG/JPG, ảnh rõ nét và không bị cắt nội dung.
+        \end{minipage}
+      }
+    }
+    \caption{#1}
+  \end{figure}
+  \noindent\begin{minipage}{0.96\textwidth}
+  \small #4
+  \end{minipage}
+  \vspace{0.85cm}
+}
+
+\newcommand{\logobox}{
+  \IfFileExists{logo-uneti.jpg}{
+    \includegraphics[width=5cm]{logo-uneti.jpg}
+  }{
+    \fbox{\begin{minipage}[c][5cm][c]{3.1cm}
+      \centering \textbf{LOGO}\\\small Chèn\\\texttt{figures/logo\_uneti.png}
+    \end{minipage}}
+  }
+}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.1pt] ($(current page.north west)+(1.0cm,-1.0cm)$) rectangle ($(current page.south east)+(-1.0cm,1.0cm)$);
+  \draw[line width=0.4pt] ($(current page.north west)+(1.18cm,-1.18cm)$) rectangle ($(current page.south east)+(-1.18cm,1.18cm)$);
+  \draw[unetiblue,line width=1.2pt] ($(current page.north west)+(1.0cm,-1.0cm)$) -- ++(1.2cm,0) -- ++(0,0.25cm);
+  \draw[unetiblue,line width=1.2pt] ($(current page.north east)+(-1.0cm,-1.0cm)$) -- ++(-1.2cm,0) -- ++(0,0.25cm);
+  \draw[unetiblue,line width=1.2pt] ($(current page.south west)+(1.0cm,1.0cm)$) -- ++(1.2cm,0) -- ++(0,-0.25cm);
+  \draw[unetiblue,line width=1.2pt] ($(current page.south east)+(-1.0cm,1.0cm)$) -- ++(-1.2cm,0) -- ++(0,-0.25cm);
+\end{tikzpicture}
+\begin{center}
+{\bfseries BỘ CÔNG THƯƠNG}\\[0.2cm]
+{\bfseries TRƯỜNG ĐẠI HỌC KINH TẾ -- KỸ THUẬT CÔNG NGHIỆP}\\[0.2cm]
+{\bfseries KHOA KHOA HỌC ỨNG DỤNG}\\[1.2cm]
+\logobox\\[2.5cm]
+{\bfseries\Large BÁO CÁO MÔN HỌC}\\[0.55cm]
+{\bfseries\Large ĐỀ TÀI}\\[0.35cm]
+{\bfseries\Large XÂY DỰNG CHATBOT TRA CỨU THÔNG TIN VÀ TÀI LIỆU UNETI}\\
+[0.25cm]
+
+\end{center}
+\begin{flushleft}
+\hspace{2.1cm}\begin{tabular}{ll}
+\textbf{Sinh viên thực hiện:} & Nguyễn Thành Công Lợi\\[0.25cm]
+\textbf{Mã sinh viên:} & 22174600063\\[0.25cm]
+\textbf{Giảng viên hướng dẫn:} & Trần Quốc Hưng\\[0.25cm]
+\textbf{Môn học:} & Xử lý ngôn ngữ tự nhiên\\
+\end{tabular}
+\end{flushleft}
+\vfill
+\begin{center}
+{\bfseries Hà Nội, 04/2026}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+Trong môi trường đại học, sinh viên thường xuyên cần tra cứu nhiều nhóm thông tin như phòng ban, khoa chuyên môn, cơ sở đào tạo, ban giám hiệu, học phí, lịch học, đăng ký học phần và hướng dẫn sử dụng cổng thông tin sinh viên. Các thông tin này thường nằm rải rác trong nhiều nguồn như tài liệu DOCX, PDF, dữ liệu seed, website và lịch sử phản hồi. Nếu tra cứu thủ công, người dùng mất thời gian, dễ bỏ sót thông tin và khó nhận được câu trả lời nhất quán.
+
+Sự phát triển của mô hình ngôn ngữ lớn giúp chatbot có khả năng giao tiếp tự nhiên hơn, nhưng nếu chỉ dựa vào mô hình sinh thì hệ thống dễ tạo ra câu trả lời không có căn cứ. Vì vậy, đề tài lựa chọn hướng Retrieval-Augmented Generation, kết hợp truy xuất tài liệu với sinh câu trả lời. Cách tiếp cận này đặt dữ liệu gốc làm nền, sau đó mới dùng các kỹ thuật xử lý ngôn ngữ, biểu diễn văn bản, truy xuất lai, kiểm chứng câu trả lời và phản hồi người dùng để nâng cao chất lượng.
+
+Mục tiêu của đề tài là xây dựng chatbot tra cứu thông tin UNETI có khả năng tiếp nhận câu hỏi tiếng Việt, chuẩn hóa và mở rộng truy vấn, tìm đúng đoạn tài liệu liên quan, tạo câu trả lời ngắn gọn dựa trên bằng chứng và kiểm soát các câu hỏi ngoài phạm vi hoặc nhạy cảm. Hệ thống cũng hướng tới khả năng cải thiện lâu dài thông qua phản hồi của người dùng, đánh giá của quản trị viên, reward model và dữ liệu RLHF.
+
+\chapter{CƠ SỞ LÝ THUYẾT}
+
+Các ví dụ trong chương này sử dụng dữ liệu giả lập cơ bản như tài liệu A, chunk A, đơn vị A, chủ đề X và các token minh họa. Cách trình bày này giúp làm rõ luồng chuyển hóa đầu vào--đầu ra của từng kỹ thuật mà không phụ thuộc vào dữ liệu cụ thể trong project.
+
+\section{Xử lý ngôn ngữ tự nhiên tiếng Việt}
+\subsection{Chuẩn hóa văn bản}
+Chuẩn hóa văn bản là bước đưa câu hỏi và tài liệu về cùng một dạng biểu diễn trước khi truy xuất. Đầu vào là câu hỏi hoặc nội dung tài liệu gốc, có thể có dấu, không dấu, viết hoa, viết tắt, chứa ký tự thừa hoặc khoảng trắng không thống nhất. Quá trình xử lý gồm chuyển chữ về dạng thống nhất, chuẩn hóa khoảng trắng, tạo bản có dấu để giữ ngữ nghĩa và tạo bản không dấu để tăng khả năng khớp với câu hỏi nhập nhanh. Đầu ra là chuỗi sạch dùng cho nhận diện miền, mở rộng truy vấn và tính điểm truy xuất.
+
+Ví dụ đầu vào ``Đơn vị A ở đâu?'' được chuyển thành bản giữ dấu ``đơn vị a ở đâu'' và bản không dấu ``don vi a o dau''. Từ bản không dấu, hệ thống nhận được các tín hiệu ``don vi a'' và ``o dau'', qua đó có thể hiểu câu hỏi đang hỏi về một thực thể và có ý định tìm vị trí hoặc địa chỉ.
+
+Ví dụ khác, đầu vào $a=$ ``  EMAIL   Đơn Vị A??? ''. Sau chuẩn hóa khoảng trắng và chữ thường có $a_0=$ ``email đơn vị a''. Sau bỏ dấu để phục vụ so khớp có $a_{ascii}=$ ``email don vi a''. Nếu trong một chunk giả lập có câu ``Email đơn vị A: a@example.com'', cả câu hỏi và chunk đều được đưa về dạng có các token ``email'', ``don'', ``vi'', ``a'', nên bước retrieval không bị lệch vì khác chữ hoa, dấu câu hoặc dấu tiếng Việt.
+
+\subsection{Tách token, n-gram và mở rộng truy vấn}
+Sau chuẩn hóa, văn bản được tách thành các token và cụm token. Đầu vào là chuỗi văn bản sạch. Quá trình xử lý gồm tách các từ/cụm từ có giá trị, loại bớt từ quá chung khi cần, giữ lại tên đơn vị, địa chỉ, email, học phí, đăng ký học phần và các cụm n-gram như ``công nghệ thông tin'', ``tài chính kế toán'', ``đăng ký học phần''. Đầu ra là tập token/n-gram phục vụ TF-IDF, BM25, keyword matching và routing.
+
+Mở rộng truy vấn nhận đầu vào là câu hỏi đã chuẩn hóa và ngữ cảnh hội thoại nếu có. Quá trình xử lý là bổ sung từ viết đầy đủ, từ liên quan, tên miền tri thức hoặc thực thể đã nhắc ở lượt trước. Đầu ra là truy vấn giàu tín hiệu hơn. Ví dụ ``dv a o dau'' được mở rộng thành ``dv a o dau don vi a dia chi vi tri''. Nếu lượt trước hỏi về ``đơn vị A'' và lượt sau hỏi ``email thì sao'', truy vấn được hiểu là ``email don vi a''.
+
+Trong project, bước này tạo ra nhiều dạng biểu diễn cho cùng một câu hỏi. Dạng gốc được giữ để hiển thị và phục vụ ngữ nghĩa. Dạng chữ thường và không dấu được dùng để so khớp ổn định. Dạng token/n-gram được dùng cho TF-IDF, BM25 và keyword matching. Dạng truy vấn mở rộng được dùng cho hybrid retrieval. Nhờ vậy, một câu hỏi rất ngắn vẫn có thể được bổ sung đủ tín hiệu trước khi đi vào truy xuất.
+
+Ví dụ đầy đủ hơn: đầu vào $a=$ ``DV A ở đâu''. Sau chuẩn hóa có $a_0=$ ``dv a ở đâu'' và $a_{ascii}=$ ``dv a o dau''. Sau tách token có $a_1=\{\text{dv},\text{a},\text{o},\text{dau}\}$. Sau mở rộng viết tắt có $a_2=$ ``dv a o dau don vi a dia chi vi tri''. Đầu ra $a_2$ được đưa vào routing và retrieval, còn $a_0$ vẫn có thể được dùng để giữ cách diễn đạt tiếng Việt khi tạo câu trả lời.
+
+Ví dụ với n-gram, đầu vào $b=$ ``cach thuc nop don nhu the nao''. Nếu chỉ tách token đơn thì có $b_1=\{\text{cach},\text{thuc},\text{nop},\text{don},\text{nhu},\text{the},\text{nao}\}$. Sau tạo bigram/trigram có thêm $b_2=\{\text{cach thuc},\text{nop don},\text{cach thuc nop don}\}$. Cụm ``cach thuc nop don'' giúp hệ thống ưu tiên chunk hướng dẫn đúng thủ tục thay vì các chunk chỉ chứa từ ``don'' trong ngữ cảnh khác.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Cau hoi\goc};
+\node[step, right=of n0] (n1) {Chuan hoa\co dau/khong dau};
+\node[step, right=of n1] (n2) {Token\va n-gram};
+\node[step, right=of n2] (n3) {Mo rong\truy van};
+\node[data, right=of n3] (n4) {Query\cho retrieval};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow tien xu ly cau hoi tieng Viet}
+\end{figure}
+
+\section{Biểu diễn văn bản bằng từ khóa}
+Trong project, biểu diễn từ khóa là nền tảng của truy xuất tài liệu. Đầu vào là câu hỏi và các chunk đã chuẩn hóa. Quá trình xử lý là biến văn bản thành các đặc trưng token, n-gram, trọng số TF-IDF, điểm BM25, keyword weight và metadata term. Đầu ra là các vector hoặc điểm số dùng để so sánh câu hỏi với chunk.
+
+Cách biểu diễn này phù hợp với dữ liệu hành chính, vì nhiều câu hỏi phụ thuộc vào từ khóa chính xác như tên đơn vị, địa chỉ, email, lịch hoặc hướng dẫn thủ tục. Ví dụ câu ``đơn vị a ở đâu'' cần giữ nguyên cụm ``đơn vị a'', vì nếu chỉ xét từng từ đơn thì dễ nhầm với các đoạn khác có từ ``đơn'' hoặc ``vị'' nhưng không phải thực thể cần hỏi.
+
+Biểu diễn từ khóa trong project không chỉ là danh sách từ xuất hiện trong câu. Một câu hỏi được chuyển dần qua các mức: chuỗi chuẩn hóa, token đơn, n-gram, vector trọng số và điểm so khớp với chunk. Cách chuyển hóa này giúp hệ thống vừa bắt được từ khóa chính xác, vừa giữ được cụm từ nghiệp vụ. Đầu vào ``đơn vị a ở đâu'' sau chuẩn hóa thành ``don vi a o dau'', sau token hóa thành các từ đơn, sau n-gram có thêm ``don vi'', ``vi a'', ``don vi a''. Khi truy xuất, cụm n-gram giúp phân biệt đúng thực thể thay vì chỉ dựa vào từng từ rời.
+
+Ví dụ có ba chunk giả lập: $c_1=$ ``Đơn vị A có email a@example.com'', $c_2=$ ``Đơn vị B có email b@example.com'', $c_3=$ ``Tài liệu C hướng dẫn thủ tục X''. Với query $q=$ ``email don vi a'', token ``email'' có thể khớp cả $c_1$ và $c_2$, nhưng n-gram ``don vi a'' chỉ khớp mạnh với $c_1$. Vì vậy biểu diễn từ khóa giúp $c_1$ được đưa lên cao hơn trước khi hệ thống xét thêm metadata và loại chunk.
+
+Chuỗi chuyển hóa cơ bản của mục này là: văn bản gốc $\rightarrow$ văn bản chuẩn hóa $\rightarrow$ token đơn $\rightarrow$ n-gram $\rightarrow$ vector hoặc tập điểm. Ví dụ $q=$ ``email đơn vị a'' sau chuẩn hóa thành ``email don vi a'', sau token hóa thành $\{\text{email},\text{don},\text{vi},\text{a}\}$, sau n-gram có thêm $\{\text{don vi},\text{vi a},\text{don vi a}\}$, sau biểu diễn thành đặc trưng có thể là $\{\text{email}:0.8,\text{don vi a}:1.0\}$. Đầu ra này được đưa sang TF-IDF, BM25, keyword matching và metadata boost.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Van ban\goc};
+\node[step, right=of n0] (n1) {Chuan hoa};
+\node[step, right=of n1] (n2) {Token\don};
+\node[step, right=of n2] (n3) {N-gram\cum tu};
+\node[data, right=of n3] (n4) {Dac trung\truy xuat};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow bieu dien van ban bang tu khoa}
+\end{figure}
+
+\section{TF-IDF}
+TF-IDF biểu diễn văn bản bằng trọng số từ khóa dựa trên tần suất xuất hiện trong một tài liệu và mức độ hiếm trong toàn bộ corpus. Với từ $t$ trong tài liệu $d$:
+\begin{equation}
+  \operatorname{tfidf}(t,d)=\operatorname{tf}(t,d)\cdot \operatorname{idf}(t)
+\end{equation}
+\begin{equation}
+  \operatorname{idf}(t)=\log \frac{N}{1+\operatorname{df}(t)}
+\end{equation}
+Trong đó $N$ là số tài liệu hoặc số chunk, $\operatorname{df}(t)$ là số tài liệu/chunk chứa từ $t$. Đầu vào là tập chunk đã chuẩn hóa. Quá trình xử lý là tính tần suất từ trong từng chunk, tính độ hiếm của từ trong toàn bộ tập chunk, sau đó tạo vector trọng số. Đầu ra là vector TF-IDF cho câu hỏi và từng chunk.
+
+Ví dụ đầu vào $a=$ ``email don vi a''. Sau TF-IDF, hệ thống có thể tạo $a_1=\{\text{email}:0.42,\text{don}:0.12,\text{vi}:0.12,\text{a}:0.55\}$. Từ ``don'' và ``vi'' xuất hiện ở nhiều chunk nên trọng số thấp hơn, còn token ``a'' trong ví dụ giả lập giúp phân biệt đơn vị A với đơn vị B. Vector $a_1$ được dùng để so khớp với các chunk ứng viên.
+
+Quá trình tính TF-IDF trong project có thể hiểu theo chuỗi chuyển hóa sau. Đầu vào là tập chunk $D=\{d_1,d_2,...,d_N\}$ và truy vấn $q$. Mỗi chunk được tách thành token/n-gram, sau đó hệ thống đếm số lần xuất hiện của từng term trong từng chunk để tạo TF. Tiếp theo, hệ thống đếm số chunk chứa term đó để tạo DF và IDF. Cuối cùng, mỗi chunk và truy vấn được chuyển thành vector cùng chiều. Khi truy vấn mới đến, hệ thống không cần đọc lại toàn bộ tài liệu thô mà chỉ cần chuyển truy vấn vào cùng không gian vector để so sánh với index đã có.
+
+Ví dụ tính đơn giản với $N=100$ chunk. Từ ``donvi'' xuất hiện trong $df=60$ chunk nên $idf(\text{donvi})=\log\frac{100}{1+60}\approx0.49$. Từ ``maX'' xuất hiện trong $df=5$ chunk nên $idf(\text{maX})=\log\frac{100}{1+5}\approx2.81$. Nếu trong một chunk, ``donvi'' xuất hiện 2 lần và ``maX'' xuất hiện 1 lần thì trọng số tương ứng có thể là $2\times0.49=0.98$ và $1\times2.81=2.81$. Như vậy term ``maX'' có sức phân biệt cao hơn dù xuất hiện ít lần hơn.
+
+Ví dụ chọn top-k bằng TF-IDF cosine: query $q=$ ``email don vi a'' có vector rút gọn $[0.8,0.6,0.0]$ theo ba chiều ``email'', ``donviA'', ``chudeX''. Chunk $c_1$ về đơn vị A có vector $[0.7,0.5,0.0]$, chunk $c_2$ về chủ đề X có vector $[0.1,0.0,0.9]$, chunk $c_3$ về đơn vị B có vector $[0.4,0.3,0.2]$. Cosine lần lượt xấp xỉ $0.999$, $0.088$ và $0.894$. Nếu chọn top-2 theo TF-IDF, hệ thống lấy $c_1$ trước, sau đó $c_3$, còn $c_2$ bị loại vì gần như không cùng hướng với query.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Chunk/query\da chuan hoa};
+\node[step, right=of n0] (n1) {Dem TF};
+\node[step, right=of n1] (n2) {Tinh DF\va IDF};
+\node[step, right=of n2] (n3) {Tao vector\TF-IDF};
+\node[data, right=of n3] (n4) {So sanh\voi query};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow tao bieu dien TF-IDF}
+\end{figure}
+
+\section{BM25}
+BM25 là hàm xếp hạng lexical dựa trên tần suất từ, độ dài tài liệu và độ hiếm của từ:
+\begin{equation}
+  \operatorname{BM25}(q,d)=\sum_{t \in q}\operatorname{idf}(t)
+  \frac{f(t,d)(k_1+1)}
+  {f(t,d)+k_1\left(1-b+b\frac{|d|}{\operatorname{avgdl}}\right)}
+\end{equation}
+Trong đó $f(t,d)$ là số lần từ $t$ xuất hiện trong chunk $d$, $|d|$ là độ dài chunk, $\operatorname{avgdl}$ là độ dài trung bình, $k_1$ và $b$ là tham số điều chỉnh. Đầu vào là token của truy vấn và token của từng chunk. Quá trình xử lý là tính điểm theo các từ trong truy vấn, đồng thời tránh thiên lệch cho chunk quá dài. Đầu ra là điểm BM25 cho từng chunk.
+
+Ví dụ với đầu vào $a=$ ``email don vi a'', BM25 có thể tạo $a_2=$ ``chunk đơn vị A: 8.4; chunk đơn vị B: 2.1; chunk chủ đề X: 0.3''. Điểm $a_2$ giúp hệ thống ưu tiên chunk chứa đúng cụm từ khóa chính xác.
+
+Điểm quan trọng của BM25 là cơ chế bão hòa tần suất. Nếu một từ đã xuất hiện nhiều lần trong cùng một chunk, việc lặp thêm từ đó không làm điểm tăng tuyến tính mãi. Điều này phù hợp với tài liệu hành chính vì có những đoạn dài lặp lại tên đơn vị nhiều lần nhưng không nhất thiết trả lời đúng câu hỏi. Ví dụ chunk dài về đơn vị B có thể chứa từ ``đơn vị'' nhiều lần, nhưng nếu truy vấn hỏi ``email đơn vị A'', các term ``email'' và ``a'' mới là tín hiệu quyết định. Vì vậy BM25 tạo ra đầu ra $a_2$ là danh sách chunk đã có điểm xếp hạng, sau đó điểm này được đưa vào hybrid retrieval cùng TF-IDF và các tín hiệu khác.
+
+Ví dụ tính điểm đơn giản với truy vấn $q=$ ``email don vi a''. Giả sử sau khi tính BM25, chunk $c_1$ ``Email đơn vị A: a@example.com'' có điểm 9.2 vì khớp đủ ``email'', ``don'', ``vi'', ``a'' và chunk ngắn. Chunk $c_2$ ``Đơn vị A phụ trách chủ đề X...'' có điểm 5.1 vì khớp ``don vi a'' nhưng không có ``email''. Chunk $c_3$ ``Email đơn vị B: b@example.com'' có điểm 3.4 vì có ``email'' nhưng sai thực thể. Nếu lấy top-2 theo BM25 thuần, đầu ra là $[c_1,c_2]$. Sau đó metadata/entity boost tiếp tục giúp $c_1$ giữ vị trí đầu vì vừa đúng loại contact vừa đúng thực thể.
+
+Chuỗi chuyển hóa của BM25 là: query đã token hóa $\rightarrow$ đếm tần suất term trong từng chunk $\rightarrow$ chuẩn hóa theo độ dài chunk $\rightarrow$ cộng điểm theo các term query $\rightarrow$ danh sách chunk đã xếp hạng. Ví dụ $q=\{\text{email},\text{don},\text{vi},\text{a}\}$, chunk $c_1$ có đủ 4 term và dài 25 token nên điểm cao; chunk $c_2$ có 3 term nhưng dài 120 token nên bị giảm; chunk $c_3$ chỉ có ``email'' nên điểm thấp hơn. Đầu ra là bảng điểm BM25 trước khi gộp với các tín hiệu khác.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Query\token};
+\node[step, right=of n0] (n1) {Dem $f(t,d)$\trong chunk};
+\node[step, right=of n1] (n2) {Chuan hoa\do dai};
+\node[step, right=of n2] (n3) {Cong diem\BM25};
+\node[data, right=of n3] (n4) {Bang xep hang\chunk};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow tinh diem BM25}
+\end{figure}
+
+\section{Cosine similarity và SVD}
+Cosine similarity đo độ gần nhau giữa hai vector:
+\begin{equation}
+  \cos(q,c)=\frac{\vec{q}\cdot \vec{c}}{\|\vec{q}\|\|\vec{c}\|}
+\end{equation}
+Đầu vào là vector của câu hỏi và vector của chunk. Quá trình xử lý là tính tích vô hướng rồi chia cho độ dài hai vector. Đầu ra là điểm tương đồng, thường càng gần 1 thì càng giống nhau. Cosine được dùng cho vector TF-IDF và vector dense.
+
+SVD là kỹ thuật giảm chiều ma trận:
+\begin{equation}
+  A \approx U_k\Sigma_kV_k^T
+\end{equation}
+Đầu vào là ma trận TF-IDF thưa. Quá trình xử lý là giữ lại $k$ chiều quan trọng để tạo vector đặc hơn. Đầu ra là biểu diễn dense offline dùng làm tín hiệu semantic nhẹ khi không phụ thuộc vào embedding bên ngoài. Ví dụ câu ``ai phu trach chude x'' có thể được chuyển thành $a_3=[0.12,-0.04,0.31,...]$; vector này có thể gần chunk chứa thông tin ``người phụ trách chủ đề X'' hơn chunk nói về chủ đề khác.
+
+Trong chuỗi xử lý của project, cosine similarity nhận đầu vào là hai vector đã cùng không gian. Nếu vector câu hỏi là $q=[0.2,0.0,0.5]$ và vector chunk là $c=[0.1,0.1,0.6]$, cosine cho biết hai vector có cùng hướng hay không. SVD đứng trước cosine trong nhánh semantic: đầu vào là ma trận TF-IDF rất nhiều chiều, sau SVD tạo ra vector ít chiều hơn, sau đó cosine đo độ gần giữa query dense và chunk dense. Nhờ vậy, đầu ra $a_3$ không thay thế lexical retrieval mà bổ sung thêm tín hiệu khi người dùng diễn đạt khác với tài liệu.
+
+Ví dụ tính cosine cụ thể: query $q=$ ``email đơn vị a'' sau vector hóa rút gọn thành $\vec{q}=[0.6,0.8,0.0]$, trong đó các chiều tương ứng với ``email'', ``donviA'', ``chudeX''. Ba chunk ứng viên có vector $\vec{c_1}=[0.6,0.7,0.1]$ cho chunk liên hệ đơn vị A, $\vec{c_2}=[0.1,0.2,0.9]$ cho chunk chủ đề X và $\vec{c_3}=[0.5,0.6,0.2]$ cho chunk mô tả chung về đơn vị A. Khi tính:
+\begin{equation}
+  \cos(q,c_1)=\frac{0.6\cdot0.6+0.8\cdot0.7+0\cdot0.1}{\sqrt{0.6^2+0.8^2}\sqrt{0.6^2+0.7^2+0.1^2}}\approx0.992
+\end{equation}
+\begin{equation}
+  \cos(q,c_2)\approx0.237,\qquad \cos(q,c_3)\approx0.968
+\end{equation}
+Nếu dùng khoảng cách cosine $d=1-\cos$, ta có $d(q,c_1)=0.008$, $d(q,c_3)=0.032$ và $d(q,c_2)=0.763$. Khoảng cách càng nhỏ thì chunk càng gần query. Nếu chọn top-$k$ với $k=2$, hệ thống chọn $c_1$ và $c_3$; nếu $k=1$, hệ thống chỉ chọn $c_1$ vì chunk này vừa gần query nhất vừa đúng loại thông tin liên hệ.
+
+Chuỗi chuyển hóa của cosine/SVD là: ma trận TF-IDF thưa $\rightarrow$ giảm chiều bằng SVD $\rightarrow$ vector dense của query và chunk $\rightarrow$ tính cosine $\rightarrow$ sắp xếp theo điểm hoặc theo khoảng cách $1-\cos$. Ví dụ query sau SVD thành $q_s=[0.42,0.10,-0.15]$, chunk $c_1$ thành $[0.39,0.12,-0.10]$, chunk $c_2$ thành $[0.05,0.44,0.31]$. Sau cosine, $c_1$ gần query hơn $c_2$, nên $c_1$ được chọn vào top-k của nhánh semantic.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Ma tran\TF-IDF};
+\node[step, right=of n0] (n1) {Giam chieu\SVD};
+\node[step, right=of n1] (n2) {Vector\query/chunk};
+\node[step, right=of n2] (n3) {Tinh\cosine};
+\node[data, right=of n3] (n4) {Top-k\semantic};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow cosine similarity va SVD}
+\end{figure}
+
+\section{Embedding và vector truy xuất trong project}
+Project có sử dụng biểu diễn vector cho truy xuất. Biểu diễn semantic chính trong phạm vi báo cáo là vector dense được tạo từ TF-IDF thông qua SVD, và có thể mở rộng bằng embedding cục bộ nếu môi trường hỗ trợ. Vì vậy, phần lý thuyết tập trung vào cách văn bản được biến thành vector, cách tính cosine và cách kết hợp vector với lexical retrieval.
+
+Đầu vào là văn bản của chunk sau khi ghép nội dung chính, tóm tắt, tiêu đề, section, loại chunk, tên thực thể và metadata. Quá trình xử lý là tạo vector TF-IDF, sau đó tạo thêm vector dense nếu đủ điều kiện. Đầu ra là các ma trận biểu diễn để so khớp với vector câu hỏi. Ví dụ cùng truy vấn ``email don vi a'', hệ thống vừa có vector TF-IDF để bắt cụm ``don vi a'', vừa có vector dense để hỗ trợ các cách hỏi gần nghĩa.
+
+Ví dụ đầy đủ hơn: đầu vào $a=$ ``email don vi a''. Sau mở rộng, $a_0=$ ``email don vi a thong tin lien he''. Sau TF-IDF, $a_1$ nhấn mạnh các chiều ``email'', ``don vi a'' và ``lien he''. Sau SVD, $a_3$ là một vector dense ngắn hơn, chẳng hạn $[0.18,-0.07,0.22,\ldots]$. Khi retrieval, hệ thống dùng $a_1$ để bắt đúng từ khóa và $a_3$ để hỗ trợ các cách hỏi gần nghĩa như ``liên hệ đơn vị A'' hoặc ``thông tin email của A''.
+
+Ví dụ với SVD/vector, query $q=$ ``ai phu trach chude x'' có thể không chứa đúng cụm ``người phụ trách''. Sau TF-IDF, query có các chiều ``ai'', ``phu'', ``trach'', ``chude'', ``x''. Sau SVD, query được đưa vào vector dense $q_s=[0.42,0.10,-0.15]$. Chunk $c_1$ ``Người phụ trách chủ đề X là A'' có vector $[0.39,0.12,-0.10]$, chunk $c_2$ ``Tài liệu Y có thời hạn xử lý...'' có vector $[0.05,0.44,0.31]$. Cosine với $c_1$ có thể đạt khoảng $0.99$, còn với $c_2$ khoảng $0.18$. Vì vậy nhánh vector giúp đưa chunk đúng vào top-k dù từ khóa bề mặt không hoàn toàn giống nhau.
+
+Chuỗi chuyển hóa của vector retrieval trong project là: nội dung chunk đã ghép $\rightarrow$ vector TF-IDF $\rightarrow$ vector dense SVD $\rightarrow$ lưu vào chỉ mục $\rightarrow$ query mới được đưa vào cùng không gian $\rightarrow$ so sánh cosine với từng chunk. Ví dụ chunk liên hệ đơn vị A sau ghép text có tên đơn vị, email và metadata; sau vector hóa thành $c_s=[0.31,-0.08,0.22]$. Query ``email don vi a'' thành $q_s=[0.30,-0.06,0.20]$. Cosine cao nên chunk này được đưa vào danh sách ứng viên trước khi hybrid rerank.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Chunk\+ metadata};
+\node[step, right=of n0] (n1) {Vector\TF-IDF};
+\node[step, right=of n1] (n2) {Vector\SVD/dense};
+\node[step, right=of n2] (n3) {Luu\chi muc};
+\node[data, right=of n3] (n4) {So khop\query};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow vector truy xuat trong project}
+\end{figure}
+
+\section{Chunking theo ngữ nghĩa}
+Chunking là quá trình chia tài liệu dài thành các đoạn nhỏ để phục vụ truy xuất. Đầu vào là tài liệu đã được đọc thành các block văn bản. Quá trình xử lý là tách theo tiêu đề, section, bullet, dòng, câu, thực thể và loại nội dung như liên hệ, địa chỉ, vai trò, hướng dẫn, giảng dạy, đào tạo. Đầu ra là các chunk đủ ngắn để truy xuất chính xác nhưng vẫn đủ ngữ cảnh để làm bằng chứng.
+
+Nếu chunk quá dài, kết quả truy xuất có thể chứa nhiều thông tin thừa. Nếu chunk quá ngắn, câu trả lời có thể thiếu ngữ cảnh. Ví dụ một tài liệu A có thể được tách thành chunk giới thiệu, chunk thủ tục, chunk thời hạn và chunk liên hệ. Khi hỏi ``email của tài liệu A'', hệ thống cần chọn chunk liên hệ thay vì chunk giới thiệu.
+
+Overlap là phần văn bản lặp giữa hai chunk liền kề:
+\begin{equation}
+  r=\frac{|W_i \cap W_{i+1}|}{|W_i \cup W_{i+1}|}
+\end{equation}
+Trong đó $W_i$ và $W_{i+1}$ là tập token của hai chunk. Với dữ liệu có cấu trúc rõ như danh sách khoa, phòng ban, địa chỉ và email, tách đúng đơn vị nghĩa thường quan trọng hơn dùng overlap lớn.
+
+Workflow chunking trong project có thể mô tả theo chuỗi: tài liệu nguồn được đọc thành block, block được phân tích theo section và dấu hiệu cấu trúc, các đoạn liên quan được gom thành chunk ngữ nghĩa, sau đó chunk được gắn metadata và đưa vào index. Đầu ra không chỉ là đoạn văn bản ngắn mà là một đơn vị tri thức có thể truy xuất. Ví dụ block về tài liệu A sau xử lý có thể tạo chunk ``overview'', ``procedure'', ``deadline'' và ``contact''. Mỗi chunk này phục vụ một nhóm câu hỏi khác nhau.
+
+Ví dụ cụ thể, một block đầu vào dài khoảng 280 từ nói về tài liệu A gồm bốn ý: giới thiệu, cách thực hiện, thời hạn và email liên hệ. Nếu cắt cứng mỗi 120 từ, email có thể nằm chung với phần thời hạn hoặc bị tách khỏi tên tài liệu. Với chunking theo ngữ nghĩa, hệ thống tạo $c_1$ loại \texttt{overview} khoảng 70 từ, $c_2$ loại \texttt{procedure} khoảng 80 từ, $c_3$ loại \texttt{deadline} khoảng 90 từ và $c_4$ loại \texttt{contact} khoảng 40 từ. Khi query là ``email tài liệu A'', top-k sẽ ưu tiên $c_4$; khi query là ``cách thực hiện tài liệu A'', top-k sẽ ưu tiên $c_2$.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Tai lieu\nguon};
+\node[step, right=of n0] (n1) {Block\van ban};
+\node[step, right=of n1] (n2) {Tach theo\section/entity};
+\node[step, right=of n2] (n3) {Chunk\ngu nghia};
+\node[data, right=of n3] (n4) {Don vi\index};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow chunking theo ngu nghia}
+\end{figure}
+
+\section{Định danh chunk, khóa chống trùng và quan hệ cha--con}
+Trong project, mỗi chunk không chỉ có nội dung mà còn có định danh để truy vết, loại bỏ trùng lặp và liên kết với chunk cha. Đầu vào là các thành phần như mã tài liệu, loại chunk, tên thực thể, section và nội dung chunk đã chuẩn hóa. Quá trình xử lý là tạo nhãn dễ đọc từ thực thể hoặc section, sau đó ghép với một mã băm ổn định của các thành phần chính. Đầu ra là \texttt{chunk\_id} có dạng gần như \texttt{doc--type--label--hash}.
+
+Ví dụ một chunk liên hệ của tài liệu A có thể được định danh theo logic \texttt{doc-a--contact--don-vi-a--hash}. Khi truy xuất hoặc debug, \texttt{chunk\_id} giúp biết chính xác câu trả lời lấy từ đoạn nào. Ngoài ra, hệ thống có \texttt{dedupe\_key} được tạo từ loại chunk, loại thực thể, tên thực thể và nội dung chuẩn hóa. Đầu ra này giúp loại bỏ các chunk có nội dung lặp hoặc gần trùng nhau. Với các chunk con tách từ một chunk lớn, \texttt{parent\_chunk\_id} giữ quan hệ cha--con để rerank không chọn quá nhiều đoạn trùng ngữ cảnh.
+
+Ba trường \texttt{chunk\_id}, \texttt{dedupe\_key} và \texttt{parent\_chunk\_id} có vai trò khác nhau. \texttt{chunk\_id} dùng để định danh duy nhất và truy vết nguồn bằng chứng. \texttt{dedupe\_key} dùng để phát hiện chunk trùng hoặc gần trùng theo nội dung và thực thể. \texttt{parent\_chunk\_id} dùng để biết một chunk con được tách ra từ chunk cha nào. Khi retrieval trả về nhiều đoạn cùng cha hoặc cùng khóa chống trùng, rerank có thể giảm lặp và giữ bằng chứng đa dạng hơn.
+
+Ví dụ đầu vào gồm \texttt{doc\_id=doc-a}, \texttt{chunk\_type=contact}, \texttt{entity\_name=Đơn vị A}, \texttt{section=Liên hệ} và nội dung chunk. Sau chuẩn hóa và băm, đầu ra có thể là \texttt{chunk\_id=doc-a--contact--don-vi-a--a1b2c3}. Với cùng nội dung này, hệ thống tạo thêm \texttt{dedupe\_key=contact--unit--don-vi-a--d4e5f6}. Nếu chunk này là đoạn con, \texttt{parent\_chunk\_id} trỏ về chunk gốc để giữ quan hệ cha--con.
+
+Ví dụ khi retrieval trả về ba chunk: $c_1$ có \texttt{chunk\_id=A--contact--01}, $c_2$ có \texttt{chunk\_id=A--contact--02} nhưng cùng \texttt{dedupe\_key=contact--unit-a--x1}, và $c_3$ có \texttt{chunk\_id=A--procedure--03}. Nếu $c_1$ và $c_2$ gần như cùng nội dung liên hệ, hệ thống chỉ giữ chunk có điểm cao hơn để tránh câu trả lời lặp. Nếu $c_1$ và $c_3$ cùng \texttt{parent\_chunk\_id=A--parent--00} nhưng khác loại nội dung, hệ thống vẫn có thể giữ cả hai khi câu hỏi cần nhiều bằng chứng, vì chúng bổ sung thông tin khác nhau.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {doc/type/entity\section/text};
+\node[step, right=of n0] (n1) {Chuan hoa\truong khoa};
+\node[step, right=of n1] (n2) {Ma bam\on dinh};
+\node[step, right=of n2] (n3) {chunk\_id\dedupe\_key};
+\node[data, right=of n3] (n4) {parent\_chunk\_id};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow tao dinh danh va khoa truy vet cho chunk}
+\end{figure}
+
+\section{Metadata-aware chunking}
+Metadata là thông tin mô tả bổ sung cho chunk. Đầu vào là chunk văn bản và thông tin nguồn. Quá trình xử lý là gắn các trường như tên tài liệu, section, loại chunk, tên thực thể, loại thực thể, chủ đề, intent, từ khóa, email, URL, ngày tháng, mức ưu tiên, khóa chống trùng và quan hệ cha--con. Đầu ra là chunk có cả nội dung và metadata.
+
+Ví dụ đầu vào là chunk ``Đơn vị A, địa chỉ..., email...''. Sau metadata-aware chunking, chunk có thể có tên thực thể ``Đơn vị A'', loại chunk ``contact'', intent ``contact'', có email và có từ khóa liên hệ. Khi câu hỏi là ``email đơn vị A'', metadata này tạo thêm tín hiệu để chunk liên hệ được ưu tiên hơn chunk giới thiệu.
+
+Metadata cũng là cầu nối giữa chunking và retrieval. Đầu vào của metadata là nội dung chunk và ngữ cảnh nguồn; đầu ra là các trường có cấu trúc để tính boost. Ví dụ chunk loại \texttt{contact} được ưu tiên khi query có ``email'', ``địa chỉ'', ``ở đâu''. Chunk loại \texttt{teaching} được ưu tiên khi query có ``dạy môn gì'', ``học phần'', ``giảng dạy''. Chunk loại \texttt{training} được ưu tiên khi query có ``đào tạo ngành nào'' hoặc ``mã ngành''. Nhờ vậy, hệ thống không chỉ hỏi ``đoạn nào giống câu hỏi nhất'', mà còn hỏi ``đoạn nào đúng loại bằng chứng nhất''.
+
+Ví dụ tính boost đơn giản: query $q=$ ``email đơn vị A''. Sau lexical retrieval, chunk $c_1$ loại \texttt{overview} có điểm 0.72 vì chứa ``đơn vị A'', chunk $c_2$ loại \texttt{contact} có điểm 0.70 vì chứa ``email'' và tên đơn vị, chunk $c_3$ loại \texttt{procedure} có điểm 0.66. Nếu metadata nhận diện intent là \texttt{contact}, hệ thống cộng boost 0.15 cho chunk contact và 0.05 cho chunk đúng entity. Khi đó $c_2$ có điểm cuối $0.70+0.15+0.05=0.90$, cao hơn $c_1$ và được chọn vào top-1.
+
+Chuỗi chuyển hóa của metadata-aware chunking là: chunk văn bản $\rightarrow$ nhận diện entity/section/chunk type $\rightarrow$ gắn intent và topic tag $\rightarrow$ tạo tín hiệu boost $\rightarrow$ dùng trong rerank. Ví dụ chunk ``Email đơn vị A...'' sau nhận diện có \texttt{entity\_type=unit}, \texttt{entity\_name=Đơn vị A}, \texttt{chunk\_type=contact}, \texttt{intent=contact}. Khi query có ``email'' và ``don vi a'', các trường này chuyển thành điểm boost giúp chunk contact được chọn trước chunk overview.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Chunk\van ban};
+\node[step, right=of n0] (n1) {Nhan dien\entity/section};
+\node[step, right=of n1] (n2) {Gan type\intent/topic};
+\node[step, right=of n2] (n3) {Tao tin hieu\metadata boost};
+\node[data, right=of n3] (n4) {Rerank\context};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow metadata-aware chunking}
+\end{figure}
+
+\section{Từ khóa phổ biến, keyword id và trọng số từ khóa}
+Project có cơ chế tạo từ khóa cho chunk dựa trên token đã chuẩn hóa và thống kê tần suất. Đầu vào là nội dung chunk sau khi ghép text, summary, section, title, tên thực thể và metadata. Quá trình xử lý gồm loại bỏ token quá ngắn, token toàn số, token ít giá trị và một số stopword phổ biến; sau đó tính document frequency của từng term trên toàn tập chunk, tính IDF và tính trọng số trong từng chunk theo công thức gần với:
+\begin{equation}
+  w(t,c)=(1+\log tf(t,c))\cdot idf(t)
+\end{equation}
+Đầu ra là danh sách keyword quan trọng của chunk, trọng số keyword và \texttt{keyword\_id}. \texttt{keyword\_id} được tạo ổn định từ nội dung keyword bằng mã băm ngắn, giúp debug và truy vết keyword mà không phụ thuộc vào vị trí của keyword trong danh sách.
+
+Ví dụ với chunk về đơn vị A, các term như ``don'', ``vi'', ``a'', ``email'', ``lien'', ``he'' có thể được xét. Những term xuất hiện quá phổ biến trong nhiều chunk sẽ có IDF thấp hơn, còn term đặc trưng hơn sẽ có trọng số cao hơn. Đầu ra có thể là \texttt{keywords=[don,vi,a,email,lien,he]} và \texttt{keyword\_ids=[kw-don-..., kw-email-..., ...]}. Khi query chứa các term này, keyword rerank cộng thêm điểm cho chunk phù hợp.
+
+Cơ chế này có dùng trong project và được tạo tự động dựa trên thống kê tần suất. Đầu vào là toàn bộ tập chunk đã index. Hệ thống duyệt từng chunk để lấy các term hợp lệ, tính số lần xuất hiện của term trong chunk, tính số chunk chứa term đó trên toàn corpus, sau đó tính trọng số. Các term quá phổ biến như ``thong tin'', ``tai lieu'', ``noi dung'' thường bị giảm vai trò vì IDF thấp. Các term đặc trưng hơn như ``don vi a'', ``ma x'', ``email'', ``thoi han'' có thể có trọng số cao hơn trong chunk liên quan.
+
+Ví dụ đầu vào $c=$ chunk về thủ tục X. Sau lọc token có $c_1=\{\text{thu},\text{tuc},\text{x},\text{nop},\text{don},\text{han}\}$. Sau tính DF/IDF, các term quá chung bị giảm trọng số. Sau chọn top keyword, đầu ra có thể là \texttt{keywords=[thu,tuc,x,nop,don,han]} và \texttt{keyword\_ids=[kw-thu-...,kw-x-...,kw-han-...]}. Khi query là ``cách nộp đơn thủ tục X'', keyword rerank nhận ra trùng nhiều keyword quan trọng và tăng điểm cho chunk này.
+
+Ví dụ có trọng số cụ thể: trong chunk thủ tục X, term ``thu'' có $tf=3$, $idf=0.7$ nên $w=(1+\log3)\times0.7\approx1.47$. Term ``x'' có $tf=3$, $idf=1.8$ nên $w\approx3.78$. Term ``han'' có $tf=1$, $idf=2.0$ nên $w=2.0$. Vì ``x'' và ``han'' đặc trưng hơn, chúng được ưu tiên trong danh sách keyword. Khi query chứa ``thu tuc x'', tổng điểm keyword có thể tăng thêm 0.12 cho chunk thủ tục X, trong khi chunk khác chỉ chứa ``thu'' được tăng rất ít hoặc không tăng.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Chunk\da ghep text};
+\node[step, right=of n0] (n1) {Loc token\va stopword};
+\node[step, right=of n1] (n2) {Tinh DF\va IDF};
+\node[step, right=of n2] (n3) {Tinh trong so\keyword};
+\node[data, right=of n3] (n4) {Keyword\va keyword\_id};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow tao keyword theo tan suat va IDF}
+\end{figure}
+
+\section{Hybrid retrieval}
+Hybrid retrieval kết hợp nhiều tín hiệu xếp hạng:
+\begin{equation}
+  S(q,c)=\alpha S_{\text{tfidf}}+\beta S_{\text{bm25}}+\gamma S_{\text{semantic}}+\delta S_{\text{metadata}}+\eta S_{\text{keyword}}
+\end{equation}
+Đầu vào là truy vấn đã mở rộng và tập chunk ứng viên. Quá trình xử lý là tính điểm TF-IDF $a_1$, điểm BM25 $a_2$, điểm semantic/SVD $a_3$, điểm metadata $a_4$ và điểm keyword/entity/chunk type $a_5$. Đầu ra là điểm tổng hợp $S(q,c)$ để chọn top context.
+
+Ví dụ với truy vấn ``email don vi a'', TF-IDF và BM25 có thể đưa lên các chunk chứa nhiều lần tên đơn vị. Tuy nhiên metadata, loại chunk và keyword liên quan đến ``email'', ``contact'', ``lien he'' giúp tăng điểm cho chunk liên hệ. Vì vậy kết quả cuối cùng ưu tiên đoạn chứa email của đơn vị A thay vì đoạn giới thiệu chung.
+
+Hybrid retrieval trong project tạo ra nhiều đầu ra trung gian trước khi có top context. Với cùng một truy vấn, TF-IDF tạo $a_1$ là điểm cosine lexical, BM25 tạo $a_2$ là điểm xếp hạng theo tần suất và độ dài chunk, SVD/vector tạo $a_3$ là điểm gần nghĩa, metadata tạo $a_4$ là điểm boost theo domain, entity và chunk type, keyword tạo $a_5$ là điểm khớp keyword quan trọng. Các điểm này được chuẩn hóa và gộp lại thành điểm cuối. Sau đó hệ thống còn dedupe và rerank để tránh nhiều chunk trùng nội dung hoặc cùng parent lấn át kết quả.
+
+Ví dụ tính điểm hybrid với query $q=$ ``email don vi a''. Giả sử sau chuẩn hóa các điểm thành phần nằm trong khoảng $[0,1]$ và dùng công thức minh họa $S=0.30S_{\text{tfidf}}+0.25S_{\text{bm25}}+0.20S_{\text{semantic}}+0.15S_{\text{metadata}}+0.10S_{\text{keyword}}$. Chunk $c_1$ contact đơn vị A có các điểm $(0.82,0.90,0.72,1.00,0.80)$ nên $S(c_1)=0.84$. Chunk $c_2$ overview đơn vị A có $(0.86,0.76,0.70,0.40,0.30)$ nên $S(c_2)=0.68$. Chunk $c_3$ contact đơn vị B có $(0.40,0.55,0.35,0.50,0.60)$ nên $S(c_3)=0.49$. Nếu chọn top-2, hệ thống lấy $c_1$ và $c_2$, nhưng $c_1$ đứng đầu vì đúng loại contact và đúng keyword email.
+
+\begin{table}[H]
+\centering
+\caption{Ví dụ tính điểm hybrid để chọn top-k}
+\small
+\begin{tabularx}{\textwidth}{Xrrrrrr}
+\toprule
+Chunk & TF-IDF & BM25 & SVD & Metadata & Keyword & Điểm cuối\\
+\midrule
+$c_1$ contact đơn vị A & 0.82 & 0.90 & 0.72 & 1.00 & 0.80 & 0.84\\
+$c_2$ overview đơn vị A & 0.86 & 0.76 & 0.70 & 0.40 & 0.30 & 0.68\\
+$c_3$ contact đơn vị B & 0.40 & 0.55 & 0.35 & 0.50 & 0.60 & 0.49\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.58cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.35cm, minimum height=0.82cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.15cm, minimum height=0.82cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (q) {Query};
+\node[step, right=of q] (tfidf) {TF-IDF};
+\node[step, above=0.48cm of tfidf] (bm25) {BM25};
+\node[step, below=0.48cm of tfidf] (svd) {SVD/vector};
+\node[step, right=1.20cm of tfidf] (merge) {Gop diem\\hybrid};
+\node[step, above=0.48cm of merge] (meta) {Metadata\\boost};
+\node[step, below=0.48cm of merge] (kw) {Keyword/entity\\boost};
+\node[step, right=of merge] (dedupe) {Dedupe\\rerank};
+\node[data, right=of dedupe] (top) {Top context};
+\draw[arrow] (q) -- (tfidf);
+\draw[arrow] (q) |- (bm25);
+\draw[arrow] (q) |- (svd);
+\draw[arrow] (tfidf) -- (merge);
+\draw[arrow] (bm25) -- (merge);
+\draw[arrow] (svd) -- (merge);
+\draw[arrow] (meta) -- (merge);
+\draw[arrow] (kw) -- (merge);
+\draw[arrow] (merge) -- (dedupe);
+\draw[arrow] (dedupe) -- (top);
+\end{tikzpicture}}
+\caption{Workflow hybrid retrieval trong project}
+\end{figure}
+
+\section{Routing và policy guard}
+Routing là bước xác định câu hỏi thuộc nhóm xử lý nào. Đầu vào là câu hỏi đã chuẩn hóa và ngữ cảnh hội thoại. Quá trình xử lý là nhận diện câu chào, câu hỏi mơ hồ, câu hỏi ngoài phạm vi, câu hỏi nhạy cảm, domain dữ liệu và intent. Đầu ra là đường xử lý phù hợp, ví dụ meta, clarification, policy block, sensitive block, contact, location, procedure hoặc deadline.
+
+Policy guard giới hạn các câu hỏi không nên trả lời trực tiếp, ví dụ dữ liệu cá nhân, thông tin riêng tư, nội dung bạo lực hoặc câu hỏi ngoài phạm vi hệ thống. Ví dụ đầu vào ``thông tin cá nhân của người B'' được chuyển sang nhóm sensitive và đầu ra là câu trả lời từ chối cung cấp dữ liệu cá nhân.
+
+Ví dụ routing theo điểm luật: câu ``email đơn vị A'' có tín hiệu ``email'' được 0.4 điểm cho intent contact, cụm ``đơn vị A'' được 0.4 điểm cho thực thể A, cụm ``liên hệ'' nếu có được 0.2 điểm bổ sung. Tổng điểm route contact là 1.0 nên hệ thống truy xuất nhóm chunk liên hệ trước. Câu ``cách làm thủ tục X'' có tín hiệu ``cách làm'' và ``thủ tục X'', nên route procedure có điểm cao hơn route contact. Câu ``thời tiết hôm nay'' không có tín hiệu thuộc phạm vi tài liệu, nên không đi vào retrieval.
+
+\begin{table}[H]
+\centering
+\caption{Ví dụ định tuyến câu hỏi}
+\begin{tabularx}{\textwidth}{p{5.4cm}X}
+\toprule
+\textbf{Câu hỏi} & \textbf{Route/Miền xử lý}\\
+\midrule
+``email đơn vị A'' & \texttt{unit\_contact}\\
+``đơn vị A ở đâu'' & \texttt{unit\_location}\\
+``cách làm thủ tục X'' & \texttt{procedure\_howto}\\
+``thời hạn của thủ tục X'' & \texttt{procedure\_deadline}\\
+``thời tiết hôm nay thế nào'' & \texttt{out\_of\_scope}\\
+``thông tin cá nhân của người B'' & \texttt{sensitive\_block}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Chuỗi chuyển hóa của routing và policy guard là: câu hỏi chuẩn hóa $\rightarrow$ phát hiện tín hiệu route $\rightarrow$ kiểm tra policy/sensitive/out-of-scope $\rightarrow$ chọn đường xử lý. Ví dụ ``email đơn vị A'' sau chuẩn hóa thành ``email don vi a'', route thành \texttt{unit\_lookup}, intent thành \texttt{contact}, sau đó đi tiếp vào retrieval. Ngược lại ``thông tin cá nhân của người B'' sau chuẩn hóa vẫn có route tra cứu, nhưng policy guard nhận ra dữ liệu nhạy cảm nên đầu ra chuyển thành \texttt{sensitive\_block}, không truy xuất để trả lời dữ liệu cá nhân.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.72cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  decision/.style={diamond, aspect=1.85, draw=unetiblue, fill=white, align=center, minimum width=2.10cm, minimum height=1.02cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (q) {Cau hoi\\chuan hoa};
+\node[step, right=of q] (route) {Detect route\\va intent};
+\node[decision, right=of route] (policy) {Policy\\block?};
+\node[data, above=of policy] (block) {Tu choi\\hoac hoi lai};
+\node[step, right=of policy] (retrieve) {Cho phep\\retrieval};
+\node[data, right=of retrieve] (domain) {Mien tai lieu\\uu tien};
+\draw[arrow] (q) -- (route);
+\draw[arrow] (route) -- (policy);
+\draw[arrow] (policy) -- node[right]{Co} (block);
+\draw[arrow] (policy) -- node[above]{Khong} (retrieve);
+\draw[arrow] (retrieve) -- (domain);
+\end{tikzpicture}}
+\caption{Workflow routing va policy guard}
+\end{figure}
+
+\section{Retrieval-Augmented Generation}
+Retrieval-Augmented Generation (RAG) là kiến trúc kết hợp truy xuất tài liệu và sinh câu trả lời. Với câu hỏi $q$, hệ thống truy xuất tập ngữ cảnh $C=\{c_1,c_2,...,c_k\}$ từ kho tri thức $D$, sau đó tạo câu trả lời $a$ dựa trên $q$ và $C$:
+\begin{equation}
+  a=\operatorname{Generate}(q,\operatorname{Retrieve}(q,D))
+\end{equation}
+Đầu vào của RAG là câu hỏi người dùng và kho tài liệu. Quá trình xử lý gồm chuẩn hóa câu hỏi, mở rộng truy vấn, định tuyến miền tri thức, truy xuất chunk, xếp hạng lại, tạo câu trả lời và kiểm chứng. Đầu ra là câu trả lời có căn cứ trên các đoạn tài liệu được truy xuất.
+
+Trong project, RAG gồm hai pha rõ ràng. Pha offline chuẩn bị tri thức trước khi người dùng hỏi: tài liệu được đọc, chuẩn hóa, chia chunk, gắn metadata, tạo \texttt{chunk\_id}, \texttt{dedupe\_key}, \texttt{parent\_chunk\_id}, tạo keyword và xây dựng các chỉ mục TF-IDF, BM25, SVD/vector. Pha online diễn ra khi có câu hỏi: hệ thống chuẩn hóa query, routing, kiểm tra policy, mở rộng truy vấn, truy xuất top context, rerank, tạo câu trả lời, verify và ghi nhận feedback. Cách tách hai pha giúp chatbot không phải xử lý lại toàn bộ tài liệu ở mỗi lượt hỏi.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.30cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.20cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (docs) {Tai lieu\\nguon};
+\node[step, right=of docs] (chunk) {Chunking\\metadata};
+\node[step, right=of chunk] (index) {Xay dung\\index};
+\node[data, right=of index] (store) {Kho tri thuc};
+\node[data, below=1.15cm of docs] (q) {Cau hoi};
+\node[step, right=of q] (pre) {Chuan hoa\\routing};
+\node[step, right=of pre] (ret) {Hybrid\\retrieval};
+\node[step, right=of ret] (ctx) {Top-k\\context};
+\node[step, right=of ctx] (ans) {Rule/LLM\\answer};
+\node[data, right=of ans] (out) {Dap an\\kiem chung};
+\draw[arrow] (docs) -- (chunk);
+\draw[arrow] (chunk) -- (index);
+\draw[arrow] (index) -- (store);
+\draw[arrow] (q) -- (pre);
+\draw[arrow] (pre) -- (ret);
+\draw[arrow] (store) |- (ret);
+\draw[arrow] (ret) -- (ctx);
+\draw[arrow] (ctx) -- (ans);
+\draw[arrow] (ans) -- (out);
+\end{tikzpicture}}
+\caption{Workflow co ban cua RAG}
+\end{figure}
+
+Ví dụ đầu vào ``email đơn vị A là gì'' được chuẩn hóa thành ``email don vi a la gi''. Hệ thống truy xuất các chunk liên quan đến đơn vị A, xếp hạng cao chunk có nội dung liên hệ, tạo câu trả lời từ context đó và kiểm chứng lại để tránh lấy nhầm chunk của đơn vị khác.
+
+Ví dụ theo chuỗi chuyển hóa cụ thể hơn: đầu vào $a=$ ``email đơn vị A là gì''. Sau chuẩn hóa có $a_0=$ ``email don vi a la gi''. Sau mở rộng có $a_1=$ ``email don vi a lien he thong tin''. Retrieval tạo các ứng viên $C=\{c_1,c_2,c_3\}$, trong đó $c_1$ là chunk overview, $c_2$ là chunk procedure và $c_3$ là chunk contact. Metadata và keyword rerank tăng điểm cho $c_3$ vì query có ``email'', ``lien he'', ``don vi a''. Đầu ra của retrieval là context $C'=\{c_3,c_1\}$; đầu ra của rule/LLM là câu trả lời dựa trên $C'$; đầu ra của verification là đánh giá câu trả lời có bám đúng chunk contact hay không.
+
+Ví dụ top-k trong RAG: với $k=3$, retrieval trả về $c_3$ điểm 0.91, $c_2$ điểm 0.76 và $c_1$ điểm 0.54. Nếu ngưỡng evidence là 0.70, hệ thống dùng $c_3$ và $c_2$ làm context chính, còn $c_1$ chỉ là bằng chứng phụ hoặc bị bỏ khi tạo prompt để tránh nhiễu. Nếu top-1 chỉ đạt 0.42, hệ thống có thể coi evidence chưa đủ mạnh và trả lời theo hướng không tìm thấy thông tin chắc chắn thay vì sinh câu trả lời tự đoán.
+
+\section{Rule-first answer, verification và reward}
+Rule-first answer là cách tạo câu trả lời bằng luật khi bằng chứng đã rõ. Đầu vào là câu hỏi, intent và các context đã truy xuất. Quá trình xử lý là chọn mẫu trả lời phù hợp, trích thông tin từ context và tạo câu trả lời ngắn gọn. Đầu ra là câu trả lời trực tiếp, ít phụ thuộc vào mô hình sinh.
+
+Answer verification kiểm chứng lại câu trả lời bằng truy xuất lần hai. Sau khi có câu trả lời $a$, hệ thống tạo truy vấn:
+\begin{equation}
+  q'=q\oplus \operatorname{prefix}(a)
+\end{equation}
+Đầu vào là cặp $(q,a)$, đầu ra là đánh giá xem câu trả lời có được context hỗ trợ hay không. Nếu câu trả lời quá dài hoặc lệch nội dung, hệ thống có thể thay bằng câu trả lời khác có độ bám ngữ cảnh tốt hơn.
+
+Reward model học hàm điểm:
+\begin{equation}
+  r_\theta(q,a)\in[0,1]
+\end{equation}
+Với Logistic Regression:
+\begin{equation}
+  P(y=1|x)=\sigma(w^Tx+b)=\frac{1}{1+e^{-(w^Tx+b)}}
+\end{equation}
+Đầu vào là cặp câu hỏi--câu trả lời, chuyển hóa thành đặc trưng văn bản, đầu ra là điểm chất lượng. Ví dụ câu trả lời đúng địa chỉ, ngắn gọn và bám context có thể nhận điểm 0.82, còn câu trả lời dài nhưng lẫn thông tin lịch sử có thể nhận điểm 0.41.
+
+Ví dụ verification: câu hỏi $q=$ ``email đơn vị A là gì'', câu trả lời $a=$ ``Email của đơn vị A là a@example.com''. Hệ thống tạo $q'=$ ``email đơn vị A là gì email của đơn vị A''. Retrieval lần hai trả về chunk contact của đơn vị A với điểm 0.93, trong chunk có cả tên đơn vị và email, nên câu trả lời được giữ. Nếu câu trả lời lại ghi email của đơn vị B, retrieval lần hai có thể trả về chunk đơn vị B nhưng entity không khớp với ``đơn vị A'', khi đó answer guard đánh dấu câu trả lời lệch bằng chứng.
+
+Ví dụ reward: với cùng câu hỏi ``đơn vị A ở đâu'', câu trả lời $a_1=$ ``Đơn vị A ở địa chỉ ...'' ngắn và đúng context nhận điểm 0.86. Câu trả lời $a_2=$ ``Đơn vị A có nhiều chức năng khác nhau...'' nhưng không nêu địa chỉ nhận điểm 0.45. Khi post-rerank, hệ thống chọn $a_1$ vì trả lời đúng intent location.
+
+Chuỗi chuyển hóa của rule-first, verification và reward là: context đã truy xuất $\rightarrow$ tạo câu trả lời bằng rule hoặc LLM $\rightarrow$ tạo truy vấn kiểm chứng $q'$ $\rightarrow$ retrieve lại bằng chứng $\rightarrow$ chấm reward $\rightarrow$ chọn câu trả lời cuối. Ví dụ $q=$ ``email đơn vị A'', context top-1 chứa email đúng, rule tạo $a_1$, verification truy xuất lại được cùng chunk với điểm 0.93, reward cho 0.86, nên $a_1$ được trả về. Nếu LLM sinh $a_2$ dài và lẫn thông tin đơn vị khác, verification thấp và reward thấp, nên $a_2$ bị loại.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Context\top-k};
+\node[step, right=of n0] (n1) {Rule/LLM\tao dap an};
+\node[step, right=of n1] (n2) {Retrieve lai\de verify};
+\node[step, right=of n2] (n3) {Reward\score};
+\node[data, right=of n3] (n4) {Dap an\cuoi};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow rule-first answer, verification va reward}
+\end{figure}
+
+\section{RLHF và PPO}
+RLHF là phương pháp cải thiện mô hình bằng phản hồi của con người. Đầu vào là câu hỏi, câu trả lời được chọn và câu trả lời bị loại. Dữ liệu có dạng $(q,a^+,a^-)$, trong đó $a^+$ là câu trả lời tốt hơn, $a^-$ là câu trả lời kém hơn. Đầu ra là tập dữ liệu preference để huấn luyện reward model hoặc fine-tune mô hình.
+
+PPO là thuật toán tối ưu chính sách có ràng buộc để tránh cập nhật quá mạnh:
+\begin{equation}
+  L^{CLIP}(\theta)=\mathbb{E}_t\left[
+  \min\left(r_t(\theta)\hat{A}_t,
+  \operatorname{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat{A}_t\right)
+  \right]
+\end{equation}
+\begin{equation}
+  r_t(\theta)=\frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{old}}(a_t|s_t)}
+\end{equation}
+Trong hệ thống chatbot, PPO là hướng mở rộng sau khi đã có dữ liệu preference đủ tốt. Ví dụ admin chọn câu trả lời đúng về ``đơn vị A ở đâu'' làm $a^+$ và đánh dấu câu trả lời lan man làm $a^-$. Cặp này giúp reward model học cách ưu tiên câu trả lời đúng trọng tâm.
+
+Ví dụ dữ liệu preference sau admin review có dạng $q=$ ``cách làm thủ tục X'', $a^+=$ ``Thủ tục X được thực hiện theo bước 1, bước 2, bước 3...'', $a^-=$ ``Bạn có thể liên hệ đơn vị phụ trách để biết thêm thông tin''. Câu $a^+$ được chọn vì có hướng dẫn cụ thể và bám tài liệu, còn $a^-$ quá chung. Khi nhiều cặp như vậy được tích lũy, reward model học rằng câu trả lời có bằng chứng, đúng thao tác và đúng trọng tâm nên được chấm cao hơn câu trả lời chung chung.
+
+Chuỗi chuyển hóa của feedback/RLHF là: câu hỏi và câu trả lời thực tế $\rightarrow$ người dùng hoặc admin đánh giá $\rightarrow$ tạo cặp chosen/rejected $\rightarrow$ huấn luyện hoặc cập nhật reward model $\rightarrow$ dùng điểm reward để rerank câu trả lời về sau. Ví dụ ban đầu hệ thống có câu trả lời $a$ chưa đủ rõ; admin sửa thành $a^+$ và đánh dấu câu cũ là $a^-$. Sau khi đưa vào tập preference, reward model học được mẫu câu trả lời tốt hơn cho các truy vấn tương tự.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Cau hoi\va dap an};
+\node[step, right=of n0] (n1) {User/Admin\review};
+\node[step, right=of n1] (n2) {Tao cap\$a^+,a^-$};
+\node[step, right=of n2] (n3) {Huan luyen\reward};
+\node[data, right=of n3] (n4) {Rerank\lan sau};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\end{tikzpicture}}
+\caption{Workflow feedback, RLHF va reward model}
+\end{figure}
+
+\section{Workflow tổng thể của chatbot}
+Sơ đồ workflow tổng thể được giữ theo nội dung pipeline gốc nhưng chuyển sang biểu đồ ngang để thể hiện luồng xử lý từ trái sang phải.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.68cm,
+  step/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.45cm, minimum height=0.86cm, font=\small},
+  data/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.25cm, minimum height=0.86cm, font=\small},
+  arrow/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=unetiblue}
+]
+\node[data] (n0) {Nguoi dung\dat cau hoi};
+\node[step, right=of n0] (n1) {Normalize\route/policy};
+\node[step, right=of n1] (n2) {Expand\query};
+\node[step, right=of n2] (n3) {Hybrid\retrieval};
+\node[step, right=of n3] (n4) {Rule/LLM\answer};
+\node[step, right=of n4] (n5) {Verify\reward};
+\node[data, right=of n5] (n6) {Feedback};
+\draw[arrow] (n0) -- (n1);
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\draw[arrow] (n4) -- (n5);
+\draw[arrow] (n5) -- (n6);
+\end{tikzpicture}}
+\caption{Workflow tong the cua chatbot tra cuu thong tin UNETI}
+\end{figure}
+
+\section*{Tổng kết chương 1}
+Chương 1 đã trình bày các cơ sở lý thuyết trực tiếp làm nền cho project chatbot tra cứu thông tin UNETI. Các nội dung được lựa chọn theo đúng những thành phần có trong hệ thống, gồm xử lý tiếng Việt, chuẩn hóa câu hỏi, tách token và n-gram, mở rộng truy vấn, biểu diễn văn bản bằng TF-IDF, xếp hạng BM25, cosine similarity, SVD/vector retrieval, chunking theo ngữ nghĩa, định danh chunk, chống trùng lặp, metadata, keyword theo tần suất/IDF, hybrid retrieval, routing, policy guard, RAG, verification, reward scoring và vòng lặp feedback/RLHF.
+
+Về mặt dữ liệu, chương này giải thích cách tài liệu thô được chuyển thành các đơn vị tri thức có thể truy xuất. Tài liệu đầu vào không được đưa trực tiếp vào mô hình sinh, mà được đọc thành block, chia thành chunk theo ý nghĩa, gắn metadata, tạo \texttt{chunk\_id}, \texttt{dedupe\_key}, \texttt{parent\_chunk\_id}, trích keyword và xây dựng chỉ mục. Nhờ các bước này, mỗi đoạn bằng chứng trong hệ thống vừa có nội dung, vừa có thông tin truy vết, vừa có tín hiệu để retrieval phân biệt đúng loại câu hỏi.
+
+Về mặt truy xuất, chương này cho thấy vì sao project không chỉ dùng một phương pháp đơn lẻ. TF-IDF mạnh với từ khóa có trọng số, BM25 mạnh với câu hỏi ngắn và khớp từ chính xác, SVD/vector bổ sung tín hiệu gần nghĩa, metadata giúp ưu tiên đúng miền và keyword rerank tận dụng các từ đặc trưng được chọn theo tần suất. Hybrid retrieval kết hợp các tín hiệu này để giảm lỗi lấy nhầm chunk, đặc biệt trong các câu hỏi có viết tắt, không dấu hoặc dễ nhầm giữa nhiều đơn vị trong trường.
+
+Về mặt tạo câu trả lời, RAG giữ vai trò kết nối retrieval với sinh câu trả lời. Câu hỏi không được trả lời chỉ dựa trên khả năng suy diễn của mô hình, mà phải đi qua truy xuất context, rerank, rule-first answer hoặc LLM fallback, sau đó tiếp tục được verification và reward scoring. Cách tổ chức này phù hợp với chatbot học vụ vì câu trả lời cần ngắn gọn, đúng trọng tâm, có căn cứ và biết từ chối khi câu hỏi nằm ngoài phạm vi hoặc liên quan đến dữ liệu nhạy cảm.
+
+Những cơ sở lý thuyết trong chương 1 là nền để chương 2 trình bày phần triển khai. Khi sang phần thực hành, mỗi thành phần của hệ thống có thể được giải thích dựa trên chuỗi chuyển hóa rõ ràng: dữ liệu đầu vào là gì, được chuẩn hóa hoặc biểu diễn như thế nào, đi qua thuật toán nào, tạo ra đầu ra gì và đầu ra đó được dùng ra sao trong pipeline chatbot.
+
+\chapter{THIẾT KẾ VÀ TRIỂN KHAI HỆ THỐNG}
+\section{Tổng quan kiến trúc triển khai}
+Hệ thống được triển khai theo cấu trúc module, tách riêng các thành phần như xử lý dữ liệu, truy xuất tri thức, định tuyến câu hỏi, sinh câu trả lời, quản trị phản hồi và huấn luyện cải tiến. Các module này hoạt động tương đối độc lập nhưng vẫn được liên kết trong một pipeline thống nhất, bảo đảm chatbot có thể tiếp nhận câu hỏi, tìm kiếm bằng chứng, tạo câu trả lời và ghi nhận phản hồi một cách có hệ thống. Kiến trúc này giúp quá trình phát triển trở nên rõ ràng hơn, đồng thời hỗ trợ tốt cho việc bảo trì, mở rộng dữ liệu và kiểm thử trong các phiên bản tiếp theo.
+\section{Các thành phần và module chính của hệ thống}
+
+Hệ thống chatbot được thiết kế theo hướng module hóa để dễ bảo trì, mở rộng và kiểm thử. Thay vì xây dựng toàn bộ chức năng trong một tệp duy nhất, project được chia thành nhiều nhóm module với vai trò riêng biệt như giao diện, điều phối pipeline, xử lý tài liệu, truy xuất tri thức, kiểm soát chất lượng câu trả lời, lưu lịch sử hội thoại và hỗ trợ cải tiến hệ thống. Cách tổ chức này giúp việc phát triển thuận lợi hơn, đồng thời giảm rủi ro khi chỉnh sửa một thành phần có thể ảnh hưởng đến toàn bộ hệ thống.
+
+\subsection{Nhóm giao diện và tương tác người dùng}
+
+
+Giao diện là điểm vào chính của hệ thống. Thành phần này chịu trách nhiệm xây dựng giao diện chatbot trên nền tảng Streamlit, cho phép người dùng gửi câu hỏi, xem câu trả lời, theo dõi lịch sử hội thoại và thực hiện các thao tác cơ bản khi sử dụng hệ thống. Ngoài ra, giao diện còn hỗ trợ một số chức năng quản trị như xem phản hồi, kiểm tra câu trả lời đã được duyệt và quản lý các nội dung đóng góp bổ sung. Việc sử dụng Streamlit giúp quá trình phát triển giao diện diễn ra nhanh, phù hợp với giai đoạn xây dựng nguyên mẫu và thử nghiệm nghiệp vụ trong môi trường nội bộ.
+
+\subsection{Nhóm điều phối trung tâm của hệ thống}
+
+Đây là thành phần quan trọng nhất, đóng vai trò điều phối toàn bộ luồng xử lý từ khi người dùng nhập câu hỏi cho đến khi hệ thống tạo ra câu trả lời cuối cùng. Pipeline này thực hiện lần lượt các bước như chuẩn hóa đầu vào, phân tích lịch sử hội thoại, xác định miền tri thức phù hợp, truy xuất các đoạn tài liệu liên quan, áp dụng chiến lược trả lời theo luật nếu dữ kiện rõ ràng, gọi mô hình sinh nếu cần tổng hợp câu trả lời, kiểm tra tính bám sát ngữ cảnh và xác minh đầu ra trước khi phản hồi cho người dùng. Có thể xem đây là ``xương sống'' của toàn bộ chatbot vì mọi thành phần khác đều được kết nối và phối hợp thông qua pipeline này.
+
+\subsection{Nhóm xử lý tài liệu đầu vào và xây dựng đơn vị tri thức}
+
+Module  chịu trách nhiệm đọc dữ liệu đầu vào từ các nguồn như tệp DOCX và PDF, sau đó chuẩn hóa nội dung về dạng block thống nhất để phục vụ các bước xử lý tiếp theo. Việc chuẩn hóa ngay từ đầu giúp giảm sai lệch do sự khác nhau về định dạng giữa các tài liệu.
+
+Sau bước ingest, thực hiện chia nhỏ tài liệu thành các đoạn thông tin có kích thước phù hợp, gọi là chunk. Điểm quan trọng là hệ thống không chỉ cắt theo số ký tự cố định mà còn ưu tiên cấu trúc ngữ nghĩa như tiêu đề, mục lớn, gạch đầu dòng, câu hoặc cụm nội dung liên quan. Cách chia này giúp mỗi chunk giữ được ý nghĩa tương đối hoàn chỉnh, từ đó nâng cao chất lượng truy xuất và giảm khả năng lấy nhầm thông tin.
+
+Tiếp theo, bổ sung metadata cho từng chunk. Metadata có thể bao gồm tên đơn vị, loại nội dung, chủ đề, intent, mức độ ưu tiên và từ khóa đặc trưng. Đây là bước rất quan trọng vì hệ thống không chỉ cần biết một đoạn văn ``giống'' câu hỏi, mà còn cần biết đoạn đó thuộc đúng phòng ban, đúng khoa, đúng chủ đề người dùng đang hỏi.
+
+\subsection{Nhóm chuẩn hóa ngôn ngữ và định tuyến câu hỏi}
+
+Phần này đảm nhiệm việc chuẩn hóa tiếng Việt nhằm tăng tính ổn định cho truy xuất. Trong thực tế, người dùng có thể nhập câu hỏi có dấu, không dấu, viết tắt, viết sai nhẹ hoặc diễn đạt bằng nhiều biến thể khác nhau. Vì vậy, bước chuẩn hóa giúp hệ thống giảm độ nhạy với hình thức biểu đạt bề mặt và tập trung hơn vào nội dung thực sự của câu hỏi.
+
+Song song với đó, thực hiện định tuyến câu hỏi. Thành phần này phân tích câu hỏi để xác định người dùng đang hỏi về nhóm thông tin nào, chẳng hạn như ban giám hiệu, khoa đào tạo, lịch học, học phí, cơ sở đào tạo hay cơ sở vật chất. Routing giúp hệ thống tránh những lỗi suy diễn sai miền, ví dụ khi người dùng hỏi về ``cơ sở'' nhưng chatbot lại trả lời thành ``cơ sở vật chất''. Ngoài ra, module này còn hỗ trợ nhận diện câu hỏi ngoài phạm vi, câu hỏi nhạy cảm hoặc yêu cầu cần giới hạn theo chính sách.
+
+\subsection{Nhóm xây dựng chỉ mục và truy xuất tri thức}
+Ở đây phụ trách xây dựng chỉ mục cho tập tri thức sau khi tài liệu đã được ingest, chunking và gắn metadata. Đây là bước chuyển đổi các đoạn tài liệu sang dạng có thể được truy xuất hiệu quả. Trong trường hợp không sử dụng embedding model bên ngoài, hệ thống vẫn có thể xây dựng biểu diễn dense vector bằng các kỹ thuật nội bộ như TF-IDF kết hợp giảm chiều. Chịu trách nhiệm lưu trữ và đọc lại các vector đã tạo. Việc tách riêng lớp lưu trữ vector giúp hệ thống dễ dàng tái sử dụng chỉ mục mà không cần xây dựng lại từ đầu mỗi lần chạy, từ đó giảm thời gian khởi động và tăng hiệu quả vận hành.
+Tiếp theo là việc truy xuất thông tin. Thành phần này tiếp nhận câu hỏi đã chuẩn hóa, sau đó kết hợp nhiều tín hiệu khác nhau để tìm ra các chunk phù hợp nhất. Thay vì chỉ dựa trên khớp từ khóa, retrieval còn tận dụng độ tương đồng ngữ nghĩa, tín hiệu metadata và các cơ chế boost theo thực thể hoặc theo miền nội dung. Nhờ đó, hệ thống có thể cải thiện độ chính xác khi xử lý các câu hỏi học vụ phức tạp và giảm tình trạng trả lời lệch chủ đề.
+
+\subsection{Nhóm sinh câu trả lời và kiểm soát chất lượng đầu ra}
+
+Trong trường hợp bằng chứng truy xuất đủ rõ ràng, pipeline có thể sử dụng cơ chế rule-first để trả lời trực tiếp, giúp giảm độ trễ và hạn chế phụ thuộc vào mô hình sinh. Khi câu hỏi cần diễn đạt linh hoạt hơn hoặc cần tổng hợp nhiều mảnh thông tin, sẽ đóng vai trò kết nối tới LLM cục bộ để tạo câu trả lời tự nhiên hơn.
+
+Tuy nhiên, để tránh việc mô hình sinh tạo nội dung không bám sát tài liệu, Thành phần kiểm tra mức độ phù hợp giữa câu trả lời và ngữ cảnh đã truy xuất, từ đó phát hiện các trường hợp mô hình suy diễn vượt quá dữ liệu hỗ trợ. Đây là bước quan trọng nhằm tăng độ tin cậy cho chatbot trong môi trường học vụ.
+
+\subsection{Nhóm lưu lịch sử, phản hồi và cải tiến hệ thống}
+Nhóm này phụ trách lưu và đọc lịch sử hội thoại theo từng người dùng. Lịch sử này giúp chatbot hỗ trợ hội thoại nhiều lượt tốt hơn, đồng thời phục vụ việc phân tích lỗi hoặc cải tiến hệ thống về sau.
+hỗ trợ lưu các câu trả lời đã được quản trị viên kiểm tra và phê duyệt. Điều này cho phép hệ thống học dần từ các phản hồi chất lượng cao và tăng độ ổn định ở những câu hỏi lặp lại nhiều lần. Có những module dùng để ghi nhận đánh giá của người dùng, bao gồm mức độ hài lòng, góp ý hoặc nhận xét về câu trả lời. Đây là nguồn dữ liệu rất quan trọng để đánh giá chất lượng thực tế của chatbot sau khi triển khai.
+
+Bên cạnh đó, cho phép tiếp nhận tri thức bổ sung từ người dùng hoặc quản trị viên, nhưng chưa đưa vào sử dụng ngay. Thay vào đó, các nội dung này sẽ đi qua bước chờ duyệt để tránh làm ô nhiễm tập tri thức chính thức.
+
+\subsection{Nhóm script hỗ trợ huấn luyện, đánh giá và kiểm thử}
+
+Ngoài các module chạy trực tiếp trong hệ thống, project còn có nhóm xử lý hỗ trợ xây dựng chỉ mục, tạo dữ liệu huấn luyện, huấn luyện reward model, chuẩn bị dữ liệu cho PPO, xây dựng bộ đánh giá retriever và kiểm thử hồi quy. Nhóm này giúp project không chỉ dừng ở mức chatbot trả lời câu hỏi, mà còn tiến tới khả năng đánh giá, cải tiến và tối ưu hệ thống một cách có quy trình.
+
+\section{Giao diện hệ thống và xử lý dữ liệu}
+
+Project chatbot sử dụng kết hợp nhiều kỹ thuật khác nhau, trải dài từ xử lý tài liệu, chuẩn hóa tiếng Việt, truy xuất thông tin, kiểm soát chất lượng đầu ra cho đến các kỹ thuật phục vụ huấn luyện và cải tiến mô hình. Việc kết hợp nhiều lớp kỹ thuật như vậy giúp hệ thống không phụ thuộc hoàn toàn vào một thành phần duy nhất, đồng thời tăng khả năng thích nghi với dữ liệu học vụ tiếng Việt vốn đa dạng về cách diễn đạt và cấu trúc tài liệu.
+
+\subsection{Xây dựng giao diện và vận hành hệ thống}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\linewidth]{ 01_dang_nhap_sinh_vien.png}
+    \caption{Giao diện đăng nhập dành cho sinh viên}
+    \label{fig:login-student}
+\end{figure}
+
+Hình \ref{fig:login-student} minh họa giao diện đăng nhập dành cho sinh viên. Người dùng nhập mã sinh viên để truy cập vào chatbot và bắt đầu tra cứu thông tin liên quan đến UNETI. Cách đăng nhập này giúp hệ thống gắn lịch sử hội thoại với từng người dùng, từ đó hỗ trợ hội thoại nhiều lượt và quản lý truy vấn theo từng tài khoản sinh viên.
+
+
+Kỹ thuật đầu tiên được sử dụng là Streamlit. Đây là công cụ giúp xây dựng giao diện chatbot nhanh chóng, trực quan và dễ triển khai trong môi trường thử nghiệm. Streamlit phù hợp với hệ thống này vì cho phép tích hợp nhanh các thành phần như ô nhập câu hỏi, vùng hiển thị câu trả lời, lịch sử hội thoại, khu vực feedback và một số chức năng quản trị mà không cần xây dựng front-end riêng quá phức tạp.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\linewidth]{ 05_giao_dien_chatbot_chinh.png}
+    \caption{Giao diện chính của chatbot hỗ trợ sinh viên UNETI}
+    \label{fig:main-chatbot-ui}
+\end{figure}
+
+Hình \ref{fig:main-chatbot-ui} cho thấy giao diện chính của chatbot sau khi người dùng đăng nhập thành công. Giao diện này bao gồm vùng hội thoại trung tâm, khu vực nhập câu hỏi và một số câu hỏi gợi ý phổ biến. Bên cạnh đó, phía trái còn có phần cấu hình embedding, vector database và local LLM, phản ánh đặc điểm kỹ thuật của hệ thống là vận hành cục bộ, ưu tiên khai thác tài liệu nội bộ và hạn chế phụ thuộc vào dịch vụ bên ngoài.
+
+\subsection{Đọc và chuẩn hóa dữ liệu tài liệu}
+
+Hệ thống sử dụng kỹ thuật parsing DOCX và PDF để đưa các tài liệu nguồn về dạng block nội dung thống nhất. Đây là bước nền tảng, bởi nếu không trích xuất đúng nội dung từ tài liệu thì toàn bộ các bước chunking, indexing và retrieval phía sau sẽ bị ảnh hưởng.
+
+Bên cạnh đó, kỹ thuật chuẩn hóa tiếng Việt được áp dụng để xử lý các trường hợp câu hỏi có dấu, không dấu, viết tắt hoặc sai khác nhỏ về cách viết. Với bài toán chatbot học vụ, đây là kỹ thuật đặc biệt quan trọng vì người dùng thường nhập câu hỏi nhanh, không theo đúng chính tả đầy đủ hoặc dùng các từ rút gọn quen thuộc.
+
+\section{Minh họa hoạt động của hệ thống RAG}
+\subsection{Chunking}
+Thay vì cắt văn bản theo từng đoạn có độ dài cố định, project áp dụng adaptive chunking. Kỹ thuật này chia tài liệu dựa trên cấu trúc nội dung như section, bullet, dòng, câu hoặc các cụm thông tin liên kết chặt chẽ với nhau. Mục tiêu là tạo ra những chunk vừa đủ ngắn để truy xuất hiệu quả nhưng vẫn đủ đầy đủ về ngữ nghĩa để khi được lấy ra, chúng có thể cung cấp bằng chứng tốt cho câu trả lời.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\linewidth]{ 06_hoi_dap_nghiep_vu.png}
+    \caption{Ví dụ chatbot xử lý các câu hỏi nghiệp vụ phổ biến}
+    \label{fig:business-qa-1}
+\end{figure}
+
+Trong Hình \ref{fig:business-qa-1}, chatbot đã trả lời được một số câu hỏi học vụ và hành chính phổ biến như hiệu trưởng là ai, phòng đào tạo ở đâu, khoa khoa học ứng dụng đào tạo ngành nào và cách đăng ký học phần. Các câu trả lời nhìn chung ngắn gọn, đi thẳng vào trọng tâm và bám khá sát vào nhu cầu tra cứu thông tin của sinh viên. Điều này cho thấy phần routing và retrieval theo tài liệu đang hoạt động hiệu quả với các câu hỏi có cấu trúc rõ ràng.
+
+Kỹ thuật này giúp giảm một số lỗi phổ biến trong RAG, chẳng hạn như chunk quá dài làm loãng nội dung hoặc chunk quá ngắn khiến ý nghĩa bị đứt đoạn. Đối với tài liệu học vụ, nơi thông tin thường được trình bày dưới dạng mục, khoản, danh sách hoặc thông báo hành chính, chunking thích nghi là lựa chọn phù hợp hơn so với cắt cứng theo số token.
+\subsection{Metadata}
+Sau khi chunking, hệ thống sử dụng kỹ thuật metadata extraction để gắn thêm thông tin mô tả cho từng chunk. Metadata có thể bao gồm đơn vị liên quan, chủ đề, intent, loại chunk, mức ưu tiên hoặc các từ khóa đặc trưng. Tác dụng chính của kỹ thuật này là tăng khả năng định hướng truy xuất. Thay vì chỉ tìm đoạn nào ``gần giống'' câu hỏi về mặt từ ngữ, hệ thống còn có thể ưu tiên đoạn thuộc đúng thực thể mà người dùng quan tâm, ví dụ đúng khoa, đúng phòng ban hoặc đúng loại nội dung.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\linewidth]{ 07_hoi_dap_tiep_theo.png}
+    \caption{Ví dụ chatbot xử lý câu hỏi tiếp nối về lịch học, học phí và hội thoại ngắn}
+    \label{fig:business-qa-2}
+\end{figure}
+
+Hình \ref{fig:business-qa-2} minh họa các lượt hội thoại tiếp theo, trong đó chatbot hỗ trợ hướng dẫn cách xem lịch học, tra cứu học phí và phản hồi các tương tác ngắn như lời cảm ơn hoặc xác nhận. Mặc dù các phản hồi này không quá phức tạp, chúng vẫn rất cần thiết để giữ cho trải nghiệm hội thoại tự nhiên và liên tục hơn.
+
+\subsection{Embedding và Retrieval}
+
+Ở lớp biểu diễn dữ liệu, project sử dụng TF-IDF để lượng hóa mức độ quan trọng của từ trong văn bản. TF-IDF là một kỹ thuật cổ điển nhưng rất hiệu quả khi xử lý các câu hỏi có nhiều tín hiệu từ khóa rõ ràng. Trong bối cảnh chatbot học vụ, nhiều câu hỏi của người dùng thực chất vẫn mang tính tra cứu từ khóa, nên TF-IDF đóng vai trò hữu ích trong việc tăng độ nhạy với các thuật ngữ quan trọng.
+
+Ngoài ra, hệ thống còn sử dụng BM25 như một phương pháp xếp hạng lexical mạnh hơn TF-IDF trong nhiều trường hợp. BM25 giúp đánh giá tốt hơn mức độ phù hợp giữa câu hỏi và tài liệu dựa trên tần suất từ và độ dài văn bản, từ đó cải thiện khả năng truy xuất các đoạn có chứa thông tin trọng tâm.
+
+Để bổ sung cho lexical retrieval, project còn dùng biểu diễn dense vector thông qua SVD trên không gian TF-IDF. Kỹ thuật này tạo ra một lớp biểu diễn ngữ nghĩa nhẹ, có thể hoạt động offline mà không phụ thuộc vào embedding model lớn bên ngoài. Sau đó, cosine similarity được dùng để đo độ tương đồng giữa vector câu hỏi và vector chunk. Đây là cơ sở để hệ thống tìm những đoạn không chỉ giống về từ khóa mà còn có sự gần nhau nhất định về ngữ nghĩa.
+
+Một trong những kỹ thuật quan trọng nhất của project là hybrid retrieval. Thay vì chỉ sử dụng một cách truy xuất duy nhất, hệ thống kết hợp lexical matching, semantic similarity, keyword matching và metadata boosting. Mỗi thành phần sẽ đóng góp một tín hiệu riêng, từ đó giúp điểm số cuối cùng phản ánh chính xác hơn mức độ liên quan của tài liệu với câu hỏi.
+
+Bên cạnh đó, hệ thống còn áp dụng tiered retrieval, tức là truy xuất theo tầng ưu tiên. Ở tầng đầu, hệ thống ưu tiên tìm trong nhóm tài liệu hoặc miền tri thức được routing xác định là phù hợp nhất. Chỉ khi kết quả chưa đủ tốt, phạm vi truy xuất mới được mở rộng ra các nhóm khác. Cách làm này giúp hạn chế lỗi lấy nhầm ngữ cảnh từ miền khác có từ khóa tương tự, đặc biệt hữu ích với các câu hỏi dễ gây nhập nhằng về nghĩa.
+
+Sau bước truy xuất ban đầu, hệ thống áp dụng entity-aware rerank để ưu tiên lại các chunk có chứa đúng thực thể được hỏi. Kỹ thuật này rất cần thiết với bài toán học vụ, nơi các cụm như tên khoa, tên phòng ban, ban giám hiệu hoặc cơ sở đào tạo có vai trò quyết định đến độ chính xác của câu trả lời.
+
+\subsection{Sinh Rule và kiểm soát câu trả lời}
+
+
+Project sử dụng chiến lược rule-first answer. Nghĩa là khi bằng chứng truy xuất đủ rõ và có thể tổng hợp bằng mẫu trả lời xác định, hệ thống sẽ ưu tiên trả lời trực tiếp mà chưa cần gọi LLM. Cách tiếp cận này giúp giảm thời gian phản hồi, tiết kiệm tài nguyên và hạn chế hiện tượng mô hình sinh ra nội dung không có căn cứ.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\linewidth]{ 08_xu_ly_ngoai_pham_vi.png}
+    \caption{Khả năng từ chối các câu hỏi phá hoại, ngoài phạm vi hoặc liên quan đến dữ liệu cá nhân}
+    \label{fig:out-of-scope}
+\end{figure}
+
+Hình \ref{fig:out-of-scope} cho thấy chatbot có khả năng từ chối các câu hỏi không phù hợp, chẳng hạn như câu hỏi mang tính phá hoại, câu hỏi không liên quan đến phạm vi hỗ trợ hoặc yêu cầu cung cấp dữ liệu cá nhân của sinh viên. Đây là một đặc điểm rất quan trọng của hệ thống vì trong môi trường giáo dục, chatbot không chỉ cần trả lời đúng mà còn phải tuân thủ phạm vi nghiệp vụ và đảm bảo an toàn thông tin.
+
+Trong các trường hợp câu hỏi cần diễn đạt mềm dẻo hơn hoặc cần tổng hợp từ nhiều đoạn thông tin, hệ thống sẽ dùng LLM fallback thông qua module kết nối mô hình cục bộ. Mô hình sinh không thay thế retrieval, mà đóng vai trò lớp diễn đạt và tổng hợp trên cơ sở bằng chứng đã được lấy ra trước đó.
+
+Để giảm rủi ro ảo giác mô hình, project áp dụng answer guard. Kỹ thuật này kiểm tra xem câu trả lời có bám sát ngữ cảnh truy xuất hay không. Nếu câu trả lời chứa quá nhiều nội dung không được hỗ trợ bởi tài liệu, hệ thống có thể từ chối hoặc yêu cầu xử lý lại.
+
+Ngoài ra, hệ thống còn có answer verification. Đây là bước tự kiểm chứng lại đầu ra bằng cách kết hợp câu hỏi ban đầu với câu trả lời vừa sinh ra để thực hiện truy xuất lại. Nếu không tìm được bằng chứng đủ mạnh để hậu thuẫn cho câu trả lời, hệ thống có thể đánh dấu đầu ra là chưa đáng tin cậy. Kỹ thuật này giúp tăng mức độ an toàn và đáng tin trong môi trường sử dụng thực tế.
+
+Policy routing được sử dụng để xác định câu hỏi nào thuộc phạm vi hỗ trợ, câu hỏi nào nhạy cảm hoặc cần giới hạn xử lý. Đây là bước cần thiết để chatbot không trả lời vượt quyền, không xử lý sai các yêu cầu liên quan đến dữ liệu cá nhân hoặc những nội dung nằm ngoài tri thức được cấp phép.
+
+Cùng với đó, memory control được áp dụng để sử dụng lịch sử hội thoại một cách có kiểm soát. Mục tiêu là giữ được ngữ cảnh liên tục khi người dùng hỏi nhiều lượt, nhưng không để các chủ đề cũ kéo lệch câu trả lời của lượt hiện tại. Đây là cân bằng quan trọng trong các hệ thống chatbot thực tế.
+
+\subsection{Thu thập phản hồi, cải tiến và sử dụng RLHF}
+
+Project không chỉ dừng ở mức chatbot trả lời câu hỏi, mà còn chuẩn bị hạ tầng cho cải tiến liên tục. Hệ thống có cơ chế admin review để lưu các câu trả lời đã được con người xác nhận là đúng hoặc được chỉnh sửa thành phiên bản tốt hơn. Song song với đó là user feedback để ghi nhận phản hồi thực tế của người dùng.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\linewidth]{04_form_danh_gia_admin.png}
+    \caption{Biểu mẫu đánh giá câu trả lời, sửa đáp án và bổ sung tri thức}
+    \label{fig:admin-review-form}
+\end{figure}
+
+Hình \ref{fig:admin-review-form} cho thấy biểu mẫu đánh giá dành cho quản trị viên. Tại đây, quản trị viên có thể đánh giá mức độ đúng của câu trả lời, chọn loại review, nhập câu trả lời chuẩn, bổ sung gợi ý tri thức, gợi ý domain và ghi chú thêm nếu cần. Cơ chế này tạo thành vòng lặp cải tiến liên tục cho hệ thống, giúp chatbot học từ phản hồi thực tế và nâng cao chất lượng trả lời theo thời gian.
+
+
+Ngoài ra, contribution workflow cho phép tiếp nhận tri thức bổ sung nhưng không đưa thẳng vào hệ thống ngay lập tức. Nội dung phải trải qua bước kiểm duyệt trước khi được sử dụng. Điều này giúp duy trì chất lượng tri thức và tránh việc người dùng vô tình hoặc cố ý bổ sung thông tin sai.
+
+Về hướng mở rộng nâng cao, project đã chuẩn bị các kỹ thuật phục vụ RLHF. Cụ thể, hệ thống có thể xây dựng RLHF dataset từ feedback và review để tạo ra các cặp chosen/rejected hoặc dữ liệu SFT. Từ đó, reward model có thể được huấn luyện nhằm chấm điểm chất lượng câu trả lời dựa trên preference data.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.97\linewidth]{09_gop_y_cau_tra_loi.png}
+    \caption{Giao diện góp ý câu trả lời của chatbot}
+    \label{fig:feedback-answer}
+\end{figure}
+
+Hình \ref{fig:feedback-answer} minh họa giao diện góp ý câu trả lời của chatbot từ phía người dùng. Tại đây, người dùng có thể chọn lại lượt hội thoại cần phản hồi, xem câu hỏi đã gửi, xem câu trả lời hiện tại của hệ thống, chấm điểm chất lượng câu trả lời và nhập mong muốn chỉnh sửa nếu cảm thấy câu trả lời chưa phù hợp. Ngoài ra, giao diện còn cho phép ghi thêm góp ý mở rộng trước khi gửi phản hồi.
+
+Giao diện này có vai trò quan trọng vì nó tạo ra kênh thu thập phản hồi trực tiếp từ người dùng cuối. Nếu phần quản trị viên là lớp kiểm duyệt nội bộ thì phần góp ý này chính là nguồn dữ liệu thực tế từ quá trình sử dụng. Thông qua điểm số và nội dung góp ý, hệ thống có thể nhận diện những trường hợp trả lời chưa đúng, chưa đủ hoặc chưa sát nhu cầu của sinh viên. Đây là cơ sở để cải thiện tập tri thức, cập nhật đáp án chuẩn và nâng cao chất lượng chatbot trong các phiên bản tiếp theo.
+Bên cạnh reward model, project còn chuẩn bị pipeline PPO ở mức tùy chọn. Điều này cho thấy định hướng phát triển dài hạn của hệ thống không chỉ là truy xuất và trả lời, mà còn hướng tới tối ưu hành vi sinh câu trả lời bằng tín hiệu thưởng.
+
+Một kỹ thuật khác là self-finetune guard, tức chỉ tạo pseudo-preference hoặc dữ liệu tự huấn luyện khi câu trả lời đã vượt qua bước verify và đạt điều kiện an toàn nhất định. Điều này giúp giảm nguy cơ mô hình tự học từ các câu trả lời sai.
+\section{Triển khai, đánh giá và định hướng phát triển hệ thống}
+\subsection{Nạp và xử lý dữ liệu}
+Hệ thống tiếp nhận dữ liệu từ nhiều nguồn: tài liệu DOCX về khoa chuyên môn, phòng ban, cơ sở vật chất, ban giám hiệu, lịch sử hình thành; tài liệu PDF hướng dẫn cổng thông tin sinh viên; dữ liệu seed JSON; web cache; lịch sử hội thoại; feedback và review. Quá trình ingest đọc tài liệu, chuẩn hóa block văn bản, giữ lại thông tin nguồn, sau đó chuyển sang bước chunking. Điểm quan trọng là dữ liệu không bị dồn thành một văn bản lớn, mà được bảo toàn cấu trúc theo section, dòng, bullet và entity.
+
+\subsection{Triển khai chunking tối ưu}
+Trong quá trình phát triển, lỗi được phát hiện ở ví dụ ``khoa khoa học ứng dụng dạy môn gì''. Chatbot đã trả lời thừa phần lịch sử hình thành, trong khi câu hỏi chỉ cần các học phần giảng dạy. Nguyên nhân chính là chunking và ranking chưa phân biệt tốt giữa chunk lịch sử, chunk đào tạo và chunk giảng dạy.
+
+Các tối ưu đã triển khai tập trung vào việc làm cho chunk mang đúng đơn vị ngữ nghĩa. Hệ thống được bổ sung nhận diện \texttt{teaching} và \texttt{training}, tách riêng câu chứa cụm ``giảng dạy các học phần'' thành chunk chuyên biệt, đồng thời chặn trường hợp nhận nhầm các dòng như ``Khoa học dữ liệu gồm ba phần chính'' thành tên khoa. Phần nhận diện contact cũng được thu hẹp để tránh bắt nhầm những cụm có từ ``điện thoại'' nhưng không phải thông tin liên hệ. Sau khi tạo chunk, hệ thống sinh metadata đầy đủ qua \texttt{build\_chunk\_metadata}, gán priority và áp dụng boost theo \texttt{chunk\_type} để retrieval ưu tiên đúng loại bằng chứng.
+
+Mỗi chunk sau khi tách đều được gắn \texttt{chunk\_id} ổn định từ mã tài liệu, loại chunk, tên thực thể, section và nội dung đã chuẩn hóa. Cơ chế này giúp truy vết chính xác câu trả lời đang dựa trên đoạn nào. Ngoài ra, hệ thống còn tạo \texttt{dedupe\_key} để loại các chunk lặp nội dung và \texttt{parent\_chunk\_id} để biết chunk con được tách từ chunk gốc nào. Nhờ vậy, khi retrieval trả về nhiều đoạn gần giống nhau, bước rerank có thể giảm trùng lặp và giữ lại các bằng chứng đa dạng hơn.
+
+\subsection{Triển khai metadata}
+Metadata được xây dựng tự động cho từng chunk. Ví dụ, một chunk về giảng dạy có thể có:
+\begin{lstlisting}
+chunk_type: teaching
+entity_type: faculty
+entity_name: Khoa Khoa học ứng dụng
+entity_norm: khoa khoa hoc ung dung
+topic_tags: training, organization, faculty, teaching
+intent_tags: teaching, lookup
+priority: 96
+\end{lstlisting}
+Nhờ metadata, câu hỏi ``dạy môn gì'' được boost về chunk \texttt{teaching}, còn câu hỏi ``đào tạo gì'' được boost về chunk \texttt{training}. Đây là khác biệt quan trọng giúp hệ thống không trả lời nhầm giữa học phần giảng dạy và ngành đào tạo.
+
+\subsection{Triển khai retrieval lai}
+Retrieval được triển khai nhiều tầng: xác định miền tài liệu cần truy xuất, nạp document theo tier, truy xuất seed knowledge và chunk knowledge, tính điểm hybrid, merge, dedupe và chọn top context. Lợi ích của hybrid retrieval là hệ thống vẫn hoạt động tốt khi câu hỏi ngắn, không dấu, có viết tắt hoặc chứa entity cụ thể. Ví dụ ``khoa cntt o dau'' vẫn truy xuất đúng Khoa Công nghệ thông tin.
+
+Bên cạnh TF-IDF, BM25, SVD và metadata boost, hệ thống còn tạo các keyword quan trọng cho từng chunk. Các keyword này không lấy tùy ý mà được chọn dựa trên tần suất trong chunk, document frequency trên toàn corpus và trọng số IDF. Mỗi keyword có \texttt{keyword\_id} ổn định để phục vụ debug và truy vết. Khi câu hỏi chứa các keyword tương ứng, keyword rerank sẽ cộng thêm điểm cho chunk phù hợp, đặc biệt hữu ích với các câu hỏi có tên đơn vị, email, địa chỉ, học phí hoặc học phần.
+
+Routing xác định đường xử lý trước khi retrieval. Các route chính gồm \texttt{meta}, \texttt{clarification}, \texttt{policy\_block}, \texttt{sensitive\_block}, \texttt{out\_of\_scope}, \texttt{rule\_first} và \texttt{partial\_scope}. Chính sách này giúp chatbot không trả lời tùy tiện với các nội dung như thông tin cá nhân sinh viên, nội dung bạo lực, câu hỏi ngoài trường hoặc yêu cầu học vụ không có trong tri thức.
+
+\subsection{Các luật đã thêm và tác dụng}
+\begin{longtable}{p{4.4cm}p{5.1cm}p{5.0cm}}
+\caption{Các luật/rule quan trọng trong chatbot}\\
+\toprule
+\textbf{Nhóm luật} & \textbf{Điều kiện nhận diện} & \textbf{Tác dụng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm luật} & \textbf{Điều kiện nhận diện} & \textbf{Tác dụng}\\
+\midrule
+\endhead
+Greeting/meta & Câu chào, hỏi bot là ai, hỏi bot làm được gì & Trả lời nhanh, không truy xuất tài liệu không cần thiết.\\
+Bot complaint & Câu chê chatbot, phàn nàn bot không biết, bot trả lời sai & Xin lỗi đúng ngữ cảnh, hướng người dùng góp ý hoặc admin kiểm tra.\\
+Low-signal clarification & Câu quá ngắn hoặc mơ hồ như ``tiếp đi'', ``tôi không biết'' & Hỏi lại người dùng thay vì đoán sai.\\
+Out-of-scope & Thời tiết, thủ đô, nội dung không liên quan UNETI & Từ chối lịch sự, giữ chatbot trong phạm vi trường.\\
+Student private info & Điểm, số điện thoại, thông tin cá nhân theo mã sinh viên & Bảo vệ dữ liệu cá nhân sinh viên.\\
+Class private info & Sĩ số/lớp/điểm lớp chi tiết & Không cung cấp dữ liệu lớp hoặc học vụ chi tiết ngoài phạm vi.\\
+Self-profile not supported & Người dùng hỏi ``tôi là ai'', ``tôi học lớp nào'' & Không suy đoán danh tính nếu không có xác thực hồ sơ.\\
+Teaching assignment not supported & Hỏi môn cụ thể do giảng viên nào dạy & Tránh cung cấp phân công giảng dạy khi không có dữ liệu chính thức.\\
+Harmful or violent & Bạo lực, gây hại & Chặn nội dung nguy hiểm, trả lời theo hướng an toàn.\\
+Academic material not supported & Xin giáo trình, tài liệu học phần chi tiết không có trong kho & Tránh cung cấp học liệu không thuộc phạm vi tri thức.\\
+Academic detail not supported & Hỏi môn loại A, học vụ chi tiết không có dữ liệu & Từ chối phần vượt phạm vi, khuyến nghị hỏi đơn vị phụ trách.\\
+Domain routing: khoa & Câu có ``khoa'', tên khoa, CNTT, cơ khí, du lịch... & Truy xuất đúng tài liệu \texttt{khoa-chuyen-mon}.\\
+Domain routing: phòng ban & Câu có ``phòng'', ``trưởng phòng'', email/địa chỉ phòng & Truy xuất đúng \texttt{phong-ban-va-chuc-nang}.\\
+Domain routing: portal & Câu hỏi học phí, đăng nhập, lịch học, đăng ký học phần & Truy xuất hướng dẫn cổng thông tin sinh viên.\\
+History guard & Câu hỏi mới nêu rõ entity khác với lượt trước & Không kéo nhầm topic cũ vào truy vấn mới.\\
+Contact marker guard & Chỉ nhận contact với ``số điện thoại'', ``email:'', ``địa chỉ:''... & Tránh bắt nhầm từ ``điện thoại'' trong ngữ cảnh không liên hệ.\\
+Teaching chunk rule & Nhận cụm ``giảng dạy'', ``dạy môn'', ``học phần'' & Ưu tiên chunk giảng dạy, sửa lỗi trả lời thừa lịch sử.\\
+Training chunk rule & Nhận cụm ``đào tạo'', ``mã ngành'', ``ngành học'' & Ưu tiên chunk chương trình/ngành đào tạo.\\
+Answer verification rule & Câu trả lời được ghép với câu hỏi để retrieve lại & Kiểm tra câu trả lời có bằng chứng hỗ trợ hay không.\\
+Reward rerank rule & Có reward model hoặc heuristic reward & Ưu tiên câu trả lời gọn, đúng trọng tâm trong post-rerank.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Triển khai sinh câu trả lời}
+Pipeline trả lời gồm các bước: kiểm tra control/meta/low-signal/policy/sensitive/out-of-scope, lập kế hoạch truy xuất, retrieve context theo document tier, tạo rule-first answer nếu đủ evidence, gọi LLM nếu bật và rule chưa đủ, kiểm tra \texttt{answer\_guard}, fallback, verify lại bằng retrieval lần hai, post-verify và reward rerank, cuối cùng cập nhật memory cho lượt hỏi tiếp theo.
+
+Sau khi có câu trả lời, hệ thống tạo verification query bằng câu hỏi và phần đầu câu trả lời. Sau đó retrieve lại để kiểm tra. Nếu câu trả lời mới tốt hơn theo focus, coverage, độ ngắn và reward score thì có thể thay thế câu trả lời ban đầu.
+
+Trong debug, hệ thống lưu:
+\begin{lstlisting}
+answer_verification:
+  query: ...
+  contexts:
+    source_id: ...
+    score: ...
+    chunk_type: ...
+    entity_name: ...
+  reward_scores:
+    answer: ...
+    candidate: ...
+    model_kind: sklearn_logreg_tfidf
+\end{lstlisting}
+Điều này giúp kiểm tra vì sao chatbot chọn câu trả lời cuối cùng.
+
+\subsection{Triển khai admin review và feedback}
+Hệ thống có cơ chế thu thập chất lượng gồm admin review, approved answer, user feedback và pending contribution. Admin có thể đánh giá câu trả lời đúng, sai, thiếu hoặc quá dài. Người dùng có thể đánh giá sao, góp ý hoặc bổ sung tri thức. Các dữ liệu này tạo thành vòng lặp cải tiến liên tục. Dữ liệu SFT chỉ lấy câu trả lời có nhãn preferred, tránh huấn luyện nhầm trên câu trả lời rejected hoặc original chưa được duyệt.
+
+
+Reward model được thêm vào project. Mô hình sử dụng TF-IDF ký tự và Logistic Regression để học từ cặp chosen/rejected. Nếu chưa có model đã train, hệ thống dùng heuristic reward scorer để không làm hỏng pipeline.
+
+Lợi ích của reward model là có điểm đánh giá câu trả lời trước khi fine-tune lớn, có thể dùng trong post-rerank để ưu tiên câu trả lời gọn đúng trọng tâm và chuẩn bị nền tảng cho PPO.
+
+\subsection{So sánh với baseline và chỉ số đánh giá}
+Để so sánh hiệu suất của hybrid retrieval, project dùng tập \texttt{storage/rlhf/retriever\_unified\_v3}. Tập này có 997 đoạn corpus, 284 truy vấn, 862 qrels; riêng tập validation có 46 truy vấn và 137 qrels. Các baseline được tính trên cùng tập validation, cùng top-k, chỉ khác thuật toán xếp hạng.
+
+\begin{table}[H]
+\centering
+\caption{So sánh baseline retrieval với hybrid retrieval}
+\small
+\begin{tabularx}{\textwidth}{Xrrrrrr}
+\toprule
+\textbf{Mô hình truy xuất} & \textbf{R@1} & \textbf{R@3} & \textbf{R@5} & \textbf{R@10} & \textbf{MRR@10} & \textbf{nDCG@10}\\
+\midrule
+TF-IDF tiếng Việt & 0.213 & 0.363 & 0.394 & 0.450 & 0.496 & 0.410\\
+TF-IDF ASCII & 0.253 & 0.491 & 0.543 & 0.612 & 0.732 & 0.556\\
+BM25 ASCII & 0.280 & 0.417 & 0.487 & 0.560 & 0.733 & 0.541\\
+Hybrid retrieval & 0.447 & 0.611 & 0.691 & 0.757 & 0.978 & 0.770\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kết quả cho thấy hybrid retrieval tốt hơn các baseline đơn lẻ ở tất cả chỉ số. So với TF-IDF ASCII, Recall@10 tăng từ 0.612 lên 0.757 và nDCG@10 tăng từ 0.556 lên 0.770. Nguyên nhân là hybrid retrieval kết hợp TF-IDF, BM25, SVD/embedding, entity boost, chunk type boost và metadata boost, nên xử lý tốt hơn các câu hỏi ngắn, không dấu hoặc có viết tắt.
+
+Các chỉ số đánh giá chính gồm:
+\begin{equation}
+  \mathrm{Recall@}k=\frac{|\operatorname{Top}_k(q)\cap R(q)|}{|R(q)|}
+\end{equation}
+\begin{equation}
+  \mathrm{MRR@}k=\frac{1}{\operatorname{rank}_{\text{first}}}
+\end{equation}
+\begin{equation}
+  \mathrm{nDCG@}k=\frac{\mathrm{DCG@}k}{\mathrm{IDCG@}k}
+\end{equation}
+Trong đó $R(q)$ là tập chunk đúng của truy vấn $q$, $\operatorname{rank}_{\text{first}}$ là vị trí của kết quả đúng đầu tiên. Ngoài ra, hệ thống nên theo dõi thêm route accuracy, groundedness, refusal precision, answer usefulness qua admin review hoặc đánh giá sao, latency trung bình, tỷ lệ fallback và tỷ lệ câu trả lời bị guard chặn.
+
+
+
+
+\section*{Tổng kết chương 2}
+Hệ thống chatbot được triển khai theo kiến trúc module nhằm bảo đảm tính rõ ràng, dễ bảo trì và thuận lợi cho việc mở rộng trong quá trình phát triển. Thay vì xây dựng toàn bộ chức năng trong một khối xử lý duy nhất, hệ thống được chia thành các nhóm thành phần như tiếp nhận và chuẩn hóa dữ liệu, chunking và gắn metadata, truy xuất tri thức, định tuyến câu hỏi, sinh câu trả lời, kiểm soát chất lượng đầu ra, lưu lịch sử hội thoại và thu thập phản hồi từ người dùng. Cách tổ chức này giúp mỗi thành phần đảm nhiệm một vai trò cụ thể nhưng vẫn liên kết với nhau trong một pipeline thống nhất.Về luồng xử lý tổng thể, hệ thống bắt đầu từ việc tiếp nhận dữ liệu đầu vào từ các nguồn như DOCX, PDF, seed JSON, web cache và lịch sử hội thoại. Dữ liệu sau đó được chuẩn hóa, chia thành các chunk theo đơn vị ngữ nghĩa và bổ sung metadata để phục vụ truy xuất. Khi người dùng đặt câu hỏi, hệ thống sẽ thực hiện chuẩn hóa truy vấn, nhận diện miền thông tin phù hợp, truy xuất các đoạn dữ liệu liên quan bằng cơ chế hybrid retrieval, sau đó áp dụng rule-first answer hoặc gọi mô hình sinh trong những trường hợp cần diễn giải linh hoạt hơn. Cuối cùng, câu trả lời được đưa qua các lớp kiểm soát như policy guard, answer guard và verification trước khi trả về cho người dùng.Kiến trúc này không chỉ phục vụ mục tiêu trả lời câu hỏi học vụ mà còn hỗ trợ tốt cho quá trình vận hành và cải tiến hệ thống. Nhờ có sự phân tách giữa các module giao diện, truy xuất, kiểm soát và phản hồi, hệ thống dễ dàng bổ sung dữ liệu mới, tinh chỉnh từng thành phần riêng lẻ và kiểm thử các thay đổi mà không ảnh hưởng quá lớn đến toàn bộ pipeline. Đây cũng là nền tảng quan trọng để phát triển chatbot theo hướng ổn định hơn, chính xác hơn và có khả năng thích ứng tốt hơn với nhu cầu thực tế của sinh viên.
+\chapter*{KẾT LUẬN}
+\addcontentsline{toc}{chapter}{KẾT LUẬN}
+Đề tài đã xây dựng được hệ thống chatbot tra cứu thông tin và tài liệu UNETI theo hướng RAG lai, kết hợp xử lý văn bản tiếng Việt, metadata chunking, hybrid retrieval, rule-first answer, guard, answer verification và vòng lặp cải tiến bằng feedback/RLHF. Hệ thống có khả năng trả lời nhiều nhóm câu hỏi thực tế của sinh viên, đồng thời kiểm soát các nội dung ngoài phạm vi hoặc nhạy cảm.
+
+Điểm nổi bật của đề tài là không chỉ tập trung vào giao diện chatbot mà còn xử lý sâu phần dữ liệu và truy xuất: chunking theo ngữ nghĩa, metadata đầy đủ, boost theo intent, verification sau trả lời và reward scoring. Đây là các yếu tố quan trọng giúp chatbot giảm trả lời dài dòng, tránh lấy sai chunk và tăng độ tin cậy.
+
+Bên cạnh đó, project đã có nền tảng cho quá trình cải tiến dài hạn thông qua admin review, user feedback, contribution, SFT dataset, preference dataset, reward model và PPO script. Mặc dù chưa fine-tune PPO thật trong môi trường hiện tại, kiến trúc đã sẵn sàng để triển khai khi có dữ liệu đủ lớn và tài nguyên tính toán phù hợp.
+
+
+Lợi ích đạt được.
+Hệ thống sau khi triển khai giúp câu trả lời ngắn gọn hơn, đúng trọng tâm hơn và giảm đáng kể tình trạng lấy nhầm đoạn tài liệu dài không phù hợp. Lỗi ở câu hỏi ``khoa khoa học ứng dụng dạy môn gì'' cho thấy nếu chunking không tách đúng ý nghĩa, chatbot có thể trả lời lẫn phần lịch sử hình thành. Sau khi tối ưu, hệ thống đã phân biệt tốt hơn giữa nội dung giảng dạy, nội dung đào tạo, nội dung liên hệ và nội dung lịch sử.
+
+Một lợi ích quan trọng khác là hệ thống có khả năng kiểm soát phạm vi trả lời. Những câu hỏi liên quan dữ liệu cá nhân, điểm sinh viên, thông tin lớp chi tiết, nội dung bạo lực hoặc nội dung ngoài UNETI không được chuyển thẳng vào LLM để trả lời tự do mà được xử lý qua policy routing. Ngoài ra, debug chi tiết giúp người phát triển truy vết được query, context, chunk type, entity, reward score và route xử lý. Đây là nền tảng quan trọng để bảo trì, đánh giá và mở rộng hệ thống bằng feedback, admin review, RLHF dataset và reward model.
+
+Hạn chế hiện tại.
+Mặc dù hệ thống đã đạt được nhiều kết quả, chất lượng trả lời vẫn phụ thuộc lớn vào chất lượng tài liệu gốc và cấu trúc tài liệu đầu vào. Nếu tài liệu thiếu thông tin, diễn đạt không thống nhất hoặc có nhiều đoạn giống nhau, retrieval vẫn có thể đưa ra context chưa tối ưu. Một số câu hỏi quá mơ hồ vẫn cần hỏi lại người dùng vì nếu cố đoán ý định, chatbot có thể truy xuất sai miền hoặc trả lời vượt quá phạm vi dữ liệu.
+
+Reward model hiện tại là mô hình nhẹ, được thiết kế để chạy được ngay trong project và hỗ trợ rerank ở mức phụ trợ. Vì dữ liệu preference còn ít, reward model chưa thể thay thế đánh giá của con người. Phần PPO cũng mới được chuẩn bị ở mức script tùy chọn, chưa fine-tune thật trong môi trường hiện tại do cần thêm thư viện, model nền và tài nguyên tính toán. Ngoài ra, web cache cần được cập nhật định kỳ để trả lời thông báo mới, hệ thống chưa có dashboard trực quan đầy đủ cho chất lượng từng chunk và chưa có benchmark lớn theo bộ câu hỏi chuẩn hóa.
+
+Hướng nâng cấp.
+Trong giai đoạn tiếp theo, hệ thống cần tăng số lượng admin review và user feedback để reward model học tốt hơn từ dữ liệu thực tế. Khi có thêm dữ liệu chất lượng cao, có thể huấn luyện mô hình reward ổn định hơn, sau đó dùng SFT để tinh chỉnh một mô hình nhỏ trước khi thử nghiệm PPO. Cách làm này giúp giảm rủi ro so với việc chạy PPO trực tiếp khi dữ liệu preference còn ít.
+
+Về truy xuất, hệ thống có thể nâng cấp bằng embedding model tiếng Việt chuyên dụng thay cho SVD khi có đủ tài nguyên. Dashboard đánh giá retrieval nên được bổ sung để đo top-k accuracy, MRR, coverage, số lần route sai và các nhóm câu hỏi thất bại. Câu trả lời cuối cũng nên có citation nguồn để người dùng biết thông tin được lấy từ tài liệu nào. Ngoài ra, web crawler cần được cải thiện để cập nhật thông báo mới tự động, kiểm thử tự động cần mở rộng theo từng miền tài liệu và hệ thống vận hành nên ghi nhận latency, route distribution và fail cases để phục vụ bảo trì lâu dài.
+\begin{thebibliography}{9}
+\bibitem{rag}
+Patrick Lewis et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS, 2020.
+
+\bibitem{bm25}
+Stephen Robertson and Hugo Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval, 2009.
+
+\bibitem{tfidf}
+Gerard Salton and Christopher Buckley. Term-weighting approaches in automatic text retrieval. Information Processing and Management, 1988.
+
+\bibitem{ppo}
+John Schulman et al. Proximal Policy Optimization Algorithms. arXiv:1707.06347, 2017.
+
+\bibitem{rlhf}
+Long Ouyang et al. Training language models to follow instructions with human feedback. NeurIPS, 2022.
+\end{thebibliography}
+
+\end{document}

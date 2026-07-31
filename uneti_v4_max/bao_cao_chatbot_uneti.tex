@@ -1,0 +1,803 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Khuyen nghi bien dich tren Overleaf bang pdfLaTeX:
+%   pdflatex bao_cao_chatbot_uneti.tex
+%   pdflatex bao_cao_chatbot_uneti.tex
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.0cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}{images/}{assets/}}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.15cm}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\appendixname}{PHỤ LỤC}
+
+\definecolor{unetiblue}{RGB}{0,82,204}
+\definecolor{lightblue}{RGB}{222,238,255}
+\definecolor{softblue}{RGB}{238,246,255}
+\definecolor{codebg}{RGB}{248,248,248}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\bfseries\Large}
+  {CHƯƠNG \thechapter.}{0.6em}{\MakeUppercase}
+\titleformat{\section}
+  {\normalfont\bfseries\large}{\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Chatbot tra cứu thông tin UNETI}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstdefinestyle{codestyle}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!25},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+\lstset{style=codestyle}
+
+\newcommand{\placeholderimage}[3]{
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+      \includegraphics[width=#3\textwidth]{#2}
+    }{
+      \fbox{
+        \begin{minipage}[c][6.2cm][c]{#3\textwidth}
+          \centering
+          \textbf{#1}\\[0.35cm]
+          Chèn ảnh tại: \texttt{\detokenize{#2}}\\[0.2cm]
+          Định dạng khuyến nghị: PNG/JPG, chiều ngang rõ nét.
+        \end{minipage}
+      }
+    }
+    \caption{#1}
+  \end{figure}
+}
+
+\newcommand{\reportimage}[4]{
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#2}{
+      \includegraphics[width=#3\textwidth,height=0.52\textheight,keepaspectratio]{#2}
+    }{
+      \fbox{
+        \begin{minipage}[c][7.0cm][c]{#3\textwidth}
+          \centering
+          \textbf{#1}\\[0.35cm]
+          Chèn ảnh tại: \texttt{\detokenize{#2}}\\[0.2cm]
+          Định dạng khuyến nghị: PNG/JPG, ảnh rõ nét và không bị cắt nội dung.
+        \end{minipage}
+      }
+    }
+    \caption{#1}
+  \end{figure}
+  \noindent\begin{minipage}{0.96\textwidth}
+  \small #4
+  \end{minipage}
+  \vspace{0.85cm}
+}
+
+\newcommand{\logobox}{
+  \IfFileExists{figures/logo_uneti.png}{
+    \includegraphics[width=3.1cm]{figures/logo_uneti.png}
+  }{
+    \fbox{\begin{minipage}[c][3.1cm][c]{3.1cm}
+      \centering \textbf{LOGO}\\\small Chèn\\\texttt{figures/logo\_uneti.png}
+    \end{minipage}}
+  }
+}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.1pt] ($(current page.north west)+(1.0cm,-1.0cm)$) rectangle ($(current page.south east)+(-1.0cm,1.0cm)$);
+  \draw[line width=0.4pt] ($(current page.north west)+(1.18cm,-1.18cm)$) rectangle ($(current page.south east)+(-1.18cm,1.18cm)$);
+  \draw[unetiblue,line width=1.2pt] ($(current page.north west)+(1.0cm,-1.0cm)$) -- ++(1.2cm,0) -- ++(0,0.25cm);
+  \draw[unetiblue,line width=1.2pt] ($(current page.north east)+(-1.0cm,-1.0cm)$) -- ++(-1.2cm,0) -- ++(0,0.25cm);
+  \draw[unetiblue,line width=1.2pt] ($(current page.south west)+(1.0cm,1.0cm)$) -- ++(1.2cm,0) -- ++(0,-0.25cm);
+  \draw[unetiblue,line width=1.2pt] ($(current page.south east)+(-1.0cm,1.0cm)$) -- ++(-1.2cm,0) -- ++(0,-0.25cm);
+\end{tikzpicture}
+\begin{center}
+{\bfseries BỘ CÔNG THƯƠNG}\\[0.2cm]
+{\bfseries TRƯỜNG ĐẠI HỌC KINH TẾ -- KỸ THUẬT CÔNG NGHIỆP}\\[0.2cm]
+{\bfseries KHOA KHOA HỌC ỨNG DỤNG}\\[1.2cm]
+\logobox\\[1.2cm]
+{\bfseries\Large BÁO CÁO NGHIÊN CỨU KHOA HỌC}\\[0.55cm]
+{\bfseries\Large ĐỀ TÀI}\\[0.35cm]
+{\bfseries\Large XÂY DỰNG CHATBOT TRA CỨU THÔNG TIN VÀ TÀI LIỆU UNETI}\\[0.25cm]
+{\bfseries\large Ứng dụng RAG, Hybrid Retrieval, Metadata Chunking và RLHF}\\[1.5cm]
+\end{center}
+\begin{flushleft}
+\hspace{2.1cm}\begin{tabular}{ll}
+\textbf{Sinh viên thực hiện:} & Nguyễn Thành Công Lợi\\[0.25cm]
+\textbf{Mã sinh viên:} & 22174600063\\[0.25cm]
+\textbf{Giảng viên hướng dẫn:} & Trần Quốc Hưng\\[0.25cm]
+\textbf{Đơn vị:} & Trường Đại học Kinh tế -- Kỹ thuật Công nghiệp\\
+\end{tabular}
+\end{flushleft}
+\vfill
+\begin{center}
+{\bfseries Hà Nội, 04/2026}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{LỜI CAM ĐOAN}
+Tôi xin cam đoan báo cáo này được thực hiện dựa trên quá trình nghiên cứu, xây dựng và thử nghiệm hệ thống chatbot tra cứu thông tin UNETI trong phạm vi project. Các nội dung trình bày về cơ sở lý thuyết, thiết kế hệ thống, triển khai kỹ thuật, kết quả kiểm thử và hướng phát triển được tổng hợp từ quá trình phát triển thực tế. Những tài liệu, công thức, thuật toán và khái niệm tham khảo được ghi nhận trong phần tài liệu tham khảo.
+
+\vspace{0.8cm}
+\begin{flushright}
+\begin{tabular}{c}
+Sinh viên thực hiện\\[1.8cm]
+\textbf{Nguyễn Thành Công Lợi}
+\end{tabular}
+\end{flushright}
+
+\chapter*{LỜI CẢM ƠN}
+Em xin gửi lời cảm ơn tới thầy Trần Quốc Hưng đã định hướng và hỗ trợ trong quá trình thực hiện đề tài. Em cũng xin cảm ơn Trường Đại học Kinh tế -- Kỹ thuật Công nghiệp, Khoa Khoa học Ứng dụng đã tạo điều kiện để em tiếp cận bài toán thực tế về xây dựng hệ thống hỏi đáp, tra cứu thông tin, xử lý tài liệu và cải tiến chất lượng chatbot thông qua dữ liệu phản hồi.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+Đề tài xây dựng chatbot tra cứu thông tin UNETI theo hướng RAG lai, trong đó dữ liệu DOCX/PDF/seed/web được chuẩn hóa, tách chunk có metadata, truy xuất bằng nhiều tín hiệu, kiểm chứng bằng chứng trước khi trả lời và tiếp tục cải thiện qua phản hồi người dùng, admin review, reward model và dữ liệu RLHF.
+
+\chapter{CƠ SỞ LÝ THUYẾT}
+
+\section{Xử lý ngôn ngữ tự nhiên tiếng Việt}
+\subsection{Chuẩn hóa văn bản}
+Chuẩn hóa văn bản là bước biến câu hỏi và tài liệu về những biểu diễn ổn định hơn để các thuật toán truy xuất có thể so khớp. Đầu vào của bước này là câu hỏi người dùng hoặc nội dung tài liệu gốc, ví dụ ``Khoa CNTT ở đâu?''. Trong project, \texttt{core/normalize.py} tạo hai dạng chính: dạng tiếng Việt đã làm sạch để giữ thông tin có dấu và dạng ASCII không dấu để xử lý các câu hỏi như ``khoa cntt o dau''. Quá trình xử lý gồm chuyển chữ thường, chuẩn hóa khoảng trắng, bỏ ký tự gây nhiễu, chuyển dấu tiếng Việt khi cần và tách token. Đầu ra là chuỗi chuẩn hóa như ``khoa cntt o dau'', được đưa vào routing, query expansion, TF-IDF, BM25 và các luật boost.
+
+Ví dụ, đầu vào ``Phòng Đào Tạo ở đâu ạ?'' được chuẩn hóa thành dạng không dấu ``phong dao tao o dau''. Nhờ vậy, dù tài liệu ghi ``Phòng Đào tạo'' còn người dùng nhập không dấu, hệ thống vẫn nhận ra các token chính gồm \texttt{phong}, \texttt{dao}, \texttt{tao}, \texttt{o}, \texttt{dau} và chuyển truy vấn sang miền \texttt{phong\_ban\_va\_chuc\_nang}.
+
+\subsection{Mở rộng truy vấn}
+Mở rộng truy vấn nhận đầu vào là câu hỏi đã chuẩn hóa, domain dự đoán và bộ nhớ hội thoại. Trong \texttt{core/routing.py}, hàm \texttt{expand\_query} bổ sung alias, từ đồng nghĩa, tín hiệu campus, topic cổng sinh viên và thông tin ngữ cảnh lượt trước nếu câu hỏi là follow-up. Đầu ra là truy vấn giàu tín hiệu hơn, dùng trực tiếp cho retrieval.
+
+Ví dụ, với câu ``cntt ở đâu'', hệ thống không chỉ tìm cụm ``cntt'' mà mở rộng thêm ``công nghệ thông tin'', đồng thời nhận intent địa chỉ nên ưu tiên chunk có \texttt{chunk\_type=location}. Với câu ``cách xem học phí'', domain \texttt{portal\_howto} làm truy vấn được bổ sung các cụm như ``cổng sinh viên'', ``học phí'', ``tra cứu'', giúp tìm đúng tài liệu hướng dẫn thay vì tìm chung trong toàn bộ corpus.
+
+\section{Retrieval-Augmented Generation}
+Retrieval-Augmented Generation (RAG) là kiến trúc đưa bước truy xuất tài liệu vào trước bước sinh câu trả lời. Đầu vào của RAG là câu hỏi $q$ và kho tài liệu $D$. Hệ thống trước hết tìm tập ngữ cảnh $C = \{c_1, c_2, ..., c_k\}$ có liên quan, sau đó mới tạo câu trả lời $a$ dựa trên $q$ và $C$:
+\begin{equation}
+  a = \operatorname{Generate}(q, \operatorname{Retrieve}(q, D))
+\end{equation}
+Trong project, bước \texttt{Retrieve} không chỉ là tìm kiếm vector đơn thuần mà đi qua routing, tiered document retrieval, seed retrieval, chunk retrieval, metadata boost và rerank. Bước \texttt{Generate} cũng không mặc định gọi LLM; nếu evidence rõ, \texttt{core/pipeline\_v4.py} sinh câu trả lời bằng rule-first answer, sau đó guard và verify lại bằng retrieval lần hai.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=1.05cm,
+  ragstep/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.8cm, minimum height=1.0cm, font=\small},
+  ragdata/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=softblue, align=center, minimum width=2.8cm, minimum height=1.0cm, font=\small},
+  arrow/.style={-{Latex[length=2.3mm]}, line width=0.75pt, draw=unetiblue}
+]
+\node[ragdata] (q) {Câu hỏi\\$q$};
+\node[ragstep, right=of q] (pre) {Chuẩn hóa\\mở rộng query};
+\node[ragstep, right=of pre] (ret) {Retrieve\\top-$k$ chunks};
+\node[ragstep, right=of ret] (rank) {Rerank\\metadata boost};
+\node[ragstep, right=of rank] (gen) {Rule/LLM\\generate};
+\node[ragstep, right=of gen] (ver) {Guard\\verify};
+\node[ragdata, right=of ver] (ans) {Câu trả lời\\có evidence};
+\draw[arrow] (q) -- (pre);
+\draw[arrow] (pre) -- (ret);
+\draw[arrow] (ret) -- (rank);
+\draw[arrow] (rank) -- (gen);
+\draw[arrow] (gen) -- (ver);
+\draw[arrow] (ver) -- (ans);
+\end{tikzpicture}}
+\caption{Workflow cơ bản của RAG áp dụng trong project}
+\end{figure}
+
+Ví dụ, đầu vào ``Khoa Khoa học ứng dụng dạy môn gì?'' được route sang \texttt{khoa\_chuyen\_mon}, retrieve các chunk về khoa, rerank để ưu tiên \texttt{chunk\_type=teaching}, tạo câu trả lời ``Khoa Khoa học ứng dụng đảm nhiệm giảng dạy các học phần: Toán học, Logic học, Vật lý, Hóa học'', rồi verify lại bằng các chunk cùng entity.
+
+\section{Chunking theo ngữ nghĩa}
+Chunking theo ngữ nghĩa nhận đầu vào là tài liệu đã parse thành các block văn bản từ DOCX/PDF/web. Nếu cắt tài liệu bằng cửa sổ độ dài cố định, một chunk có thể trộn lịch sử, địa chỉ, email, nhiệm vụ và ngành đào tạo, làm retrieval chọn đúng entity nhưng sai ý định. Vì vậy, \texttt{core/chunking.py} dùng \texttt{adaptive\_chunk}: nhận diện heading, entity, section, bullet, câu, dòng liên hệ, dòng địa chỉ, dòng vai trò, dòng giảng dạy và dòng đào tạo.
+
+Đầu ra của bước này là danh sách \texttt{Chunk} có \texttt{chunk\_id}, \texttt{doc\_id}, \texttt{text}, \texttt{section}, \texttt{chunk\_type}, \texttt{entity\_name}, \texttt{summary}, \texttt{priority} và metadata. Với tài liệu ``Khoa chuyên môn'', một đoạn về ``Khoa Khoa học ứng dụng'' có thể sinh chunk tổng quan, chunk lịch sử, chunk giảng dạy và chunk đào tạo riêng. Khi người dùng hỏi ``dạy môn gì'', hệ thống chỉ cần trả về chunk giảng dạy thay vì kéo cả phần lịch sử hình thành.
+
+Overlap là phần văn bản lặp lại giữa hai chunk liền kề để giữ ngữ cảnh, nhưng trong project overlap không phải mục tiêu chính với dữ liệu có cấu trúc. Với tài liệu danh sách khoa/phòng ban, ưu tiên là cắt đúng đơn vị nghiệp vụ. Tỷ lệ overlap có thể mô tả:
+\begin{equation}
+  r = \frac{|W_i \cap W_{i+1}|}{|W_i \cup W_{i+1}|}
+\end{equation}
+Trong đó $W_i$ và $W_{i+1}$ là tập token của hai chunk liền kề.
+
+\section{Metadata-aware chunking}
+Metadata-aware chunking nhận đầu vào là chunk thô và thông tin tài liệu đã parse. \texttt{core/metadata.py} chuyển chúng thành metadata giàu tín hiệu: \texttt{doc\_id}, \texttt{doc\_title}, \texttt{section}, \texttt{chunk\_type}, \texttt{entity\_type}, \texttt{entity\_name}, \texttt{topic\_tags}, \texttt{intent\_tags}, \texttt{search\_terms}, \texttt{keywords}, \texttt{emails}, \texttt{urls}, \texttt{dates}, \texttt{source\_kind} và \texttt{priority}. Đầu ra metadata được ghép vào văn bản tìm kiếm, dùng cho boost và được lưu vào debug.
+
+Ví dụ, chunk ``Khoa Công nghệ thông tin, địa chỉ..., email...'' có thể có \texttt{chunk\_type=contact}, \texttt{entity\_type=faculty}, \texttt{entity\_name=Khoa Công nghệ thông tin}, \texttt{intent\_tags=\{contact, factoid\}}. Khi câu hỏi chứa ``email'', \texttt{core/retrieval.py} cộng điểm metadata cho intent contact; khi câu hỏi chứa ``ở đâu'', chunk location/contact được ưu tiên. Nhờ vậy, metadata chuyển hóa thông tin cấu trúc thành tín hiệu xếp hạng cụ thể.
+
+\section{TF-IDF}
+TF-IDF là phương pháp biểu diễn văn bản dựa trên tần suất từ trong tài liệu và mức độ hiếm của từ trong toàn bộ corpus. Với từ $t$ trong tài liệu $d$:
+\begin{equation}
+  \operatorname{tfidf}(t,d) = \operatorname{tf}(t,d) \cdot \operatorname{idf}(t)
+\end{equation}
+Trong đó:
+\begin{equation}
+  \operatorname{idf}(t) = \log \frac{N}{1 + \operatorname{df}(t)}
+\end{equation}
+$N$ là tổng số tài liệu, $\operatorname{df}(t)$ là số tài liệu chứa từ $t$. Đầu vào của TF-IDF trong project là văn bản đã ghép từ \texttt{text}, \texttt{summary}, \texttt{section}, \texttt{title}, \texttt{chunk\_type}, \texttt{entity\_name} và metadata search text. \texttt{core/indexer.py} tạo hai vectorizer: một cho dạng tiếng Việt và một cho dạng ASCII, đều dùng n-gram 1--2. Đầu ra là vector sparse cho từng chunk và vector sparse cho query.
+
+Ví dụ, với truy vấn ``phòng tài chính kế toán'', các token hiếm như ``tài chính'', ``kế toán'' có trọng số cao hơn các từ chung như ``phòng''. Cosine giữa vector query và vector chunk giúp đẩy chunk của Phòng Tài chính kế toán lên trên các phòng ban khác.
+
+\section{BM25}
+BM25 là hàm xếp hạng dựa trên tần suất từ, độ dài tài liệu và tần suất tài liệu:
+\begin{equation}
+  \operatorname{BM25}(q,d)=\sum_{t \in q} \operatorname{idf}(t)
+  \frac{f(t,d)(k_1+1)}
+  {f(t,d)+k_1\left(1-b+b\frac{|d|}{\operatorname{avgdl}}\right)}
+\end{equation}
+Trong đó $f(t,d)$ là tần suất từ $t$ trong tài liệu $d$, $|d|$ là độ dài tài liệu, $\operatorname{avgdl}$ là độ dài trung bình, $k_1$ và $b$ là tham số điều chỉnh. Đầu vào của BM25 là danh sách token ASCII của từng chunk và token query. Đầu ra là điểm xác suất tương đối cho mỗi chunk.
+
+BM25 hữu ích khi câu hỏi rất ngắn hoặc có cụm từ nghiệp vụ chính xác. Ví dụ ``học phí'' hoặc ``đăng ký học phần'' có thể không cần hiểu ngữ nghĩa sâu; chỉ cần các token xuất hiện trong đúng tài liệu hướng dẫn cổng sinh viên, BM25 đã tạo được tín hiệu xếp hạng tốt. Trong hybrid retrieval, BM25 không thay thế TF-IDF/SVD mà bổ sung một hướng nhìn khác về độ khớp lexical.
+
+\section{Cosine similarity và SVD}
+Khi văn bản được biểu diễn thành vector, độ tương đồng giữa truy vấn $q$ và chunk $c$ có thể tính bằng cosine similarity:
+\begin{equation}
+  \cos(q,c) = \frac{\vec{q} \cdot \vec{c}}{\|\vec{q}\| \|\vec{c}\|}
+\end{equation}
+SVD được sử dụng như phương pháp giảm chiều cho ma trận TF-IDF:
+\begin{equation}
+  A \approx U_k \Sigma_k V_k^T
+\end{equation}
+Đầu vào của SVD là ma trận TF-IDF ASCII $A$. \texttt{core/indexer.py} dùng \texttt{TruncatedSVD} để biến vector sparse thành vector dense có số chiều thấp hơn, sau đó chuẩn hóa vector. Đầu ra là \texttt{semantic\_matrix} offline. Nếu có Ollama embedding hoặc Sentence Transformers cục bộ thì hệ thống có thể dùng embedding đó; nếu không, SVD đóng vai trò semantic fallback không cần internet.
+
+Ví dụ, truy vấn ``người đứng đầu trường'' có thể không trùng hoàn toàn với cụm ``Hiệu trưởng''. TF-IDF thuần có thể yếu nếu thiếu token giống nhau, còn SVD có thể giữ một phần tương quan giữa các từ thường đi cùng trong corpus, giúp chunk ban giám hiệu có điểm semantic tốt hơn.
+
+\section{Hybrid retrieval}
+Hybrid retrieval kết hợp nhiều tín hiệu xếp hạng:
+\begin{equation}
+  S(q,c)=\alpha S_{\text{tfidf}}+\beta S_{\text{bm25}}+\gamma S_{\text{semantic}}+\delta S_{\text{metadata}}+\eta S_{\text{keyword}}
+\end{equation}
+Đầu vào của hybrid retrieval là query đã mở rộng và danh sách doc theo tier. \texttt{core/retrieval.py} tính các điểm thành phần gồm TF-IDF tiếng Việt, TF-IDF ASCII, BM25, semantic score, keyword rerank, entity boost, chunk type boost, metadata boost, priority boost và các boost chuyên biệt như teaching/training/campus/role. Các điểm được chuẩn hóa rồi cộng trọng số. Đầu ra là danh sách \texttt{RetrievedItem} có \texttt{score}, \texttt{text}, \texttt{source\_id}, \texttt{title} và metadata.
+
+Ví dụ, câu ``khoa khoa học ứng dụng dạy môn gì'' có entity là ``Khoa Khoa học ứng dụng'' và intent là teaching. Nếu chỉ dùng lexical, chunk lịch sử có thể vẫn điểm cao vì chứa đúng tên khoa nhiều lần. Hybrid retrieval cộng thêm \texttt{teaching\_specific\_boost} cho chunk chứa ``các học phần'' và trừ điểm các chunk liên hệ/lịch sử, từ đó trả đúng đoạn ``Toán học, Logic học, Vật lý, Hóa học''.
+
+\section{Routing và policy guard}
+Routing nhận đầu vào là câu hỏi đã chuẩn hóa và memory hiện tại. \texttt{core/routing.py} phân loại câu hỏi thành các nhóm meta, clarification, policy, sensitive, domain, web notice, out-of-scope hoặc general. Đầu ra routing quyết định hệ thống có trả lời ngay, từ chối an toàn, hỏi lại, tra web, hay chuyển sang retrieval theo domain.
+
+Policy guard xử lý các truy vấn không nên đưa thẳng vào LLM như hỏi điểm cá nhân, thông tin lớp chi tiết, nội dung bạo lực, xin tài liệu học vụ ngoài kho, hoặc hỏi ngoài phạm vi UNETI. Ví dụ ``điểm của sinh viên 22174600063'' được route \texttt{sensitive\_block}; hệ thống trả lời theo chính sách bảo vệ dữ liệu cá nhân thay vì cố retrieve hoặc sinh nội dung.
+
+\begin{table}[H]
+\centering
+\caption{Ví dụ định tuyến câu hỏi}
+\begin{tabularx}{\textwidth}{p{5.4cm}X}
+\toprule
+\textbf{Câu hỏi} & \textbf{Route/Miền xử lý}\\
+\midrule
+``hiệu trưởng là ai'' & \texttt{ban\_giam\_hieu}\\
+``khoa cntt ở đâu'' & \texttt{khoa\_chuyen\_mon}\\
+``phòng đào tạo ở đâu'' & \texttt{phong\_ban\_va\_chuc\_nang}\\
+``cách nộp học phí'' & \texttt{portal\_howto}\\
+``thời tiết hôm nay thế nào'' & \texttt{out\_of\_scope}\\
+``điểm của sinh viên 22174600063'' & \texttt{sensitive\_block}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Rule-first answer, verification và reward}
+Rule-first answer nhận đầu vào là câu hỏi, plan, context đã retrieve và seed/domain data. Trong \texttt{core/pipeline\_v4.py}, các hàm trả lời theo luật xử lý các trường hợp rõ như ban giám hiệu, cơ sở, liên hệ phòng ban, khoa chuyên môn, giảng dạy, đào tạo và hướng dẫn portal. Đầu ra là câu trả lời ngắn, trực tiếp, chỉ dựa trên evidence. LLM chỉ được gọi khi rule chưa đủ và cấu hình LLM được bật.
+
+Sau khi có câu trả lời ban đầu, hệ thống tạo truy vấn kiểm chứng bằng cách ghép câu hỏi với phần đầu câu trả lời:
+\begin{equation}
+  q' = q \oplus \operatorname{prefix}(a)
+\end{equation}
+Sau đó retrieve lại một lần để kiểm tra câu trả lời có bám đúng evidence hay không. Nếu candidate mới có coverage, focus hoặc reward tốt hơn, hệ thống có thể thay câu trả lời. Ví dụ, nếu câu trả lời ban đầu quá dài và lẫn lịch sử khoa, verification có thể chọn lại candidate ngắn hơn chỉ chứa danh sách học phần giảng dạy.
+
+Reward model nhận đầu vào là cặp câu hỏi -- câu trả lời và trả về điểm:
+\begin{equation}
+  r_\theta(q,a) \in [0,1]
+\end{equation}
+Trong project, reward model nhẹ dùng TF-IDF ký tự và Logistic Regression:
+\begin{equation}
+  P(y=1|x)=\sigma(w^Tx+b)=\frac{1}{1+e^{-(w^Tx+b)}}
+\end{equation}
+Trong đó $x$ là biểu diễn của cặp câu hỏi -- câu trả lời. Trong project, nếu chưa train model, \texttt{HeuristicRewardScorer} chấm điểm theo độ bám câu hỏi, độ dài, dấu hiệu từ chối đúng và chất lượng hình thức; nếu có dữ liệu preference, \texttt{RewardScorer} dùng TF-IDF ký tự và Logistic Regression.
+
+\section{RLHF và PPO}
+RLHF là phương pháp cải thiện mô hình bằng phản hồi của con người. Đầu vào của pipeline này trong project đến từ lịch sử hội thoại, admin review, user feedback và contribution đã duyệt. \texttt{scripts/build\_rlhf\_dataset.py} chuyển dữ liệu đó thành candidate, SFT rows và preference rows. Dữ liệu preference có dạng $(q, a^+, a^-)$, trong đó $a^+$ là câu trả lời được chọn, $a^-$ là câu trả lời bị loại.
+
+PPO là thuật toán tối ưu chính sách có ràng buộc để tránh cập nhật quá mạnh:
+\begin{equation}
+  L^{CLIP}(\theta)=\mathbb{E}_t\left[
+  \min\left(r_t(\theta)\hat{A}_t,
+  \operatorname{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat{A}_t\right)
+  \right]
+\end{equation}
+\begin{equation}
+  r_t(\theta)=\frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{old}}(a_t|s_t)}
+\end{equation}
+PPO trong đề tài được chuẩn bị ở mức script tùy chọn, vì cần \texttt{torch}, \texttt{transformers}, \texttt{datasets}, \texttt{trl} và tài nguyên tính toán phù hợp.
+
+Ví dụ, nếu admin đánh dấu câu trả lời ngắn gọn về ``Phòng Đào tạo ở đâu'' là đúng và câu trả lời dài lẫn thông tin khác là sai, dataset preference sẽ lưu câu đúng làm \texttt{chosen}, câu sai làm \texttt{rejected}. Reward model học từ cặp này để lần sau ưu tiên câu trả lời đúng trọng tâm hơn.
+
+\section{Workflow tổng thể của chatbot}
+Sơ đồ workflow tổng thể được trình bày theo chiều ngang để thể hiện rõ luồng xử lý từ trái sang phải: người dùng nhập câu hỏi, hệ thống chuẩn hóa và phân loại, chọn đường xử lý an toàn, truy xuất tài liệu, tạo câu trả lời, kiểm chứng và ghi nhận phản hồi.
+
+\clearpage
+\begin{figure}[p]
+\thispagestyle{empty}
+\vspace*{\fill}
+\centering
+\resizebox{0.98\textwidth}{!}{
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.95cm,
+  startstop/.style={rounded rectangle, draw=unetiblue, fill=unetiblue, text=white, align=center, minimum width=2.7cm, minimum height=0.95cm, font=\scriptsize\bfseries},
+  process/.style={rectangle, rounded corners=4pt, draw=unetiblue, fill=lightblue, align=center, minimum width=2.85cm, minimum height=0.95cm, font=\scriptsize},
+  decision/.style={diamond, aspect=1.8, draw=unetiblue, fill=white, align=center, minimum width=2.45cm, minimum height=1.05cm, font=\scriptsize},
+  data/.style={cylinder, shape border rotate=90, draw=unetiblue, fill=softblue, align=center, minimum width=2.45cm, minimum height=1.0cm, font=\scriptsize},
+  arrow/.style={-{Latex[length=2.5mm]}, line width=0.8pt, draw=unetiblue}
+]
+\node[startstop] (user) {Người dùng\\đặt câu hỏi};
+\node[process, right=of user] (normalize) {Chuẩn hóa\\intent sơ bộ};
+\node[decision, right=of normalize] (policy) {Meta / Policy /\\Sensitive?};
+\node[process, above=of policy] (block) {Trả lời meta\\hoặc từ chối};
+\node[process, right=of policy] (route) {Detect domain\\question type};
+\node[process, right=of route] (query) {Expand query\\memory guard};
+\node[process, right=of query] (retrieve) {Hybrid retrieval\\TF-IDF/BM25/SVD};
+\node[process, right=of retrieve] (rerank) {Metadata boost\\dedupe/rerank};
+\node[decision, right=of rerank] (evidence) {Evidence\\đủ mạnh?};
+\node[process, above=of evidence] (llm) {LLM answer\\khi cần};
+\node[process, below=of evidence] (rule) {Rule-first\\fallback};
+\node[process, right=of evidence] (verify) {Guard + verify\\retrieval lần 2};
+\node[process, right=of verify] (reward) {Reward score\\post-rerank};
+\node[startstop, right=of reward] (answer) {Câu trả lời\\cho sinh viên};
+\node[data, below=of query] (docs) {DOCX/PDF\\Seed/Web cache};
+\node[data, below=of reward] (feedback) {Feedback\\Admin review\\RLHF data};
+\draw[arrow] (user) -- (normalize);
+\draw[arrow] (normalize) -- (policy);
+\draw[arrow] (policy) -- node[right]{Có} (block);
+\draw[arrow] (policy) -- node[above]{Không} (route);
+\draw[arrow] (route) -- (query);
+\draw[arrow] (docs) -- (retrieve);
+\draw[arrow] (query) -- (retrieve);
+\draw[arrow] (retrieve) -- (rerank);
+\draw[arrow] (rerank) -- (evidence);
+\draw[arrow] (evidence) -- node[right]{Chưa đủ} (llm);
+\draw[arrow] (evidence) -- node[right]{Đủ} (rule);
+\draw[arrow] (llm) -| (verify);
+\draw[arrow] (rule) -| (verify);
+\draw[arrow] (verify) -- (reward);
+\draw[arrow] (reward) -- (answer);
+\draw[arrow] (answer) |- (feedback);
+\draw[arrow] (feedback) -| (docs);
+\end{tikzpicture}}
+\caption{Workflow tổng thể của chatbot tra cứu thông tin UNETI}
+\vspace*{\fill}
+\end{figure}
+\clearpage
+
+\section{Tổng kết chương 1}
+Chương 1 đã trình bày cơ sở lý thuyết theo đúng luồng dữ liệu của project: câu hỏi và tài liệu được chuẩn hóa, mở rộng truy vấn, tách chunk theo ngữ nghĩa, gắn metadata, truy xuất bằng hybrid retrieval, sinh câu trả lời theo rule/LLM, kiểm chứng lại bằng retrieval và cải thiện bằng feedback/RLHF. Các kỹ thuật này là nền tảng để chatbot trả lời tự nhiên nhưng vẫn bám sát dữ liệu gốc.
+
+\chapter{THIẾT KẾ VÀ TRIỂN KHAI HỆ THỐNG}
+
+\section{Tổng quan kiến trúc triển khai}
+Hệ thống được triển khai theo cấu trúc module, tách riêng các phần xử lý dữ liệu, truy xuất, định tuyến, sinh câu trả lời, quản trị phản hồi và huấn luyện cải tiến. Cấu trúc này giúp việc sửa lỗi, mở rộng dữ liệu và kiểm thử trở nên rõ ràng hơn.
+
+\begin{table}[H]
+\centering
+\caption{Cấu trúc project}
+\begin{tabularx}{\textwidth}{p{4.2cm}X}
+\toprule
+\textbf{Thư mục/Tệp} & \textbf{Vai trò}\\
+\midrule
+\texttt{core/} & Logic chính: chunking, metadata, retrieval, routing, pipeline, reward model, guard.\\
+\texttt{data/seed/} & Tài liệu gốc dạng DOCX/PDF/JSON phục vụ tri thức nền.\\
+\texttt{storage/parsed/} & Dữ liệu đã parse, bao gồm cache website UNETI.\\
+\texttt{storage/indexes/} & Chỉ mục vector, TF-IDF, SVD và dữ liệu phục vụ retrieval.\\
+\texttt{storage/chat\_histories/} & Lịch sử hội thoại theo người dùng.\\
+\texttt{storage/reviews/} & Admin review, feedback người dùng, pending contribution.\\
+\texttt{storage/rlhf/} & Dataset SFT/preference, PPO prompts, reward model.\\
+\texttt{scripts/} & Script build index, export dataset, train reward model, PPO, self-finetune.\\
+\texttt{tests/} & Smoke test kiểm thử hành vi chính của chatbot.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cấu trúc các file đang có tác dụng trong project}
+Bảng dưới đây chỉ liệt kê các file/thư mục có vai trò trực tiếp trong hệ thống. Các file cache như \texttt{\_\_pycache\_\_}, file sinh tự động không dùng trực tiếp, dữ liệu thử nghiệm rỗng hoặc thư mục tạm không được đưa vào báo cáo.
+
+\begin{longtable}{p{4.5cm}p{3.8cm}p{6.0cm}}
+\caption{Các file và module chính đang được sử dụng trong project}\\
+\toprule
+\textbf{File/Thư mục} & \textbf{Nhóm chức năng} & \textbf{Vai trò trong hệ thống}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{File/Thư mục} & \textbf{Nhóm chức năng} & \textbf{Vai trò trong hệ thống}\\
+\midrule
+\endhead
+\texttt{app/streamlit\_app\_v4.py} & Giao diện & Giao diện Streamlit cho người dùng, admin, feedback và thao tác chatbot.\\
+\texttt{core/pipeline\_v4.py} & Pipeline chính & Điều phối toàn bộ luồng: routing, retrieval, rule-first, LLM, guard, verification, memory.\\
+\texttt{core/chunking.py} & Chunking & Tách tài liệu thành chunk theo section, bullet, line, sentence, entity, teaching, training.\\
+\texttt{core/metadata.py} & Metadata & Sinh metadata cho chunk: entity, chunk type, topic tags, intent tags, priority, keyword.\\
+\texttt{core/retrieval.py} & Truy xuất & Hybrid retrieval, tiered document retrieval, scoring, rerank, boost theo metadata.\\
+\texttt{core/indexer.py} & Indexing & Xây dựng vector index, SVD/TF-IDF dense, tùy chọn embedding ngoài.\\
+\texttt{core/vector\_store.py} & Vector store & Lưu và đọc vector cache trong \texttt{storage/indexes/vectors}.\\
+\texttt{core/routing.py} & Routing/Policy & Phân loại domain, intent, meta, policy, sensitive, out-of-scope, history.\\
+\texttt{core/guards.py} & Guard & Kiểm tra câu trả lời có bám context và tránh nội dung không được hỗ trợ.\\
+\texttt{core/llm.py} & LLM adapter & Kết nối Ollama/local LLM khi bật cấu hình mô hình sinh.\\
+\texttt{core/ingest.py} & Ingest & Đọc DOCX/PDF, chuẩn hóa block dữ liệu đầu vào.\\
+\texttt{core/normalize.py} & Chuẩn hóa & Chuẩn hóa tiếng Việt, slug, không dấu, token phục vụ truy xuất.\\
+\texttt{core/seed\_loader.py} & Seed knowledge & Nạp tri thức nền từ \texttt{data/seed}.\\
+\texttt{core/history.py} & Lịch sử chat & Lưu và đọc lịch sử hội thoại theo sinh viên/người dùng.\\
+\texttt{core/review\_store.py} & Admin review & Lưu đánh giá admin, approved answer, policy review, auto-match.\\
+\texttt{core/feedback\_store.py} & Feedback & Lưu phản hồi sao, góp ý, suggestion của người dùng.\\
+\texttt{core/contribution\_store.py} & Contribution & Nhận tri thức người dùng bổ sung và chờ admin duyệt.\\
+\texttt{core/web\_corpus.py} & Web corpus & Thu thập và parse dữ liệu website UNETI để cache local.\\
+\texttt{core/web\_fallback.py} & Web fallback & Lấy thông báo/web khi cache hoặc tài liệu local chưa đủ.\\
+\texttt{core/reward\_model.py} & RLHF/Reward & Train/load/score reward model nhẹ từ preference data.\\
+\texttt{scripts/build\_indexes.py} & Script index & Build index cho tài liệu local và web cache.\\
+\texttt{scripts/build\_rlhf\_dataset.py} & RLHF dataset & Tạo candidates, preference rows và SFT rows từ history/review/feedback.\\
+\texttt{scripts/export\_rlhf\_formats.py} & Export RLHF & Xuất dataset sang định dạng TRL, Axolotl, Unsloth.\\
+\texttt{scripts/train\_reward\_model.py} & Reward training & Train reward model từ preference JSONL.\\
+\texttt{scripts/export\_ppo\_dataset.py} & PPO dataset & Xuất prompt/reference để chạy PPO.\\
+\texttt{scripts/train\_ppo.py} & PPO optional & Dry-run hoặc train PPO nếu có \texttt{torch}, \texttt{datasets}, \texttt{trl}.\\
+\texttt{scripts/self\_finetune.py} & Self-training & Sinh pseudo-preference có kiểm soát từ answer verification và reward score.\\
+\texttt{scripts/build\_retriever\_dataset.py} & Retriever data & Tạo dữ liệu queries, qrels, triplets, reranker pairs cho retriever.\\
+\texttt{scripts/evaluate\_retriever\_dataset.py} & Evaluation & Đánh giá retriever trên bộ dữ liệu sinh ra.\\
+\texttt{tests/smoke\_test.py} & Kiểm thử & Kiểm thử toàn bộ route quan trọng, chunking, RLHF, reward model, PPO dry-run.\\
+\texttt{data/seed/} & Dữ liệu gốc & Chứa DOCX/PDF/JSON tri thức nền của trường.\\
+\texttt{storage/reviews/} & Dữ liệu cải tiến & Chứa admin review, feedback và contribution đã/pending duyệt.\\
+\texttt{storage/rlhf/} & Dữ liệu huấn luyện & Chứa preference/SFT/PPO prompts/reward model.\\
+\texttt{requirements.txt} & Phụ thuộc chính & Thư viện chạy hệ thống: Streamlit, sklearn, numpy, scipy, docx, PyMuPDF, BM25.\\
+\texttt{requirements-rlhf.txt} & Phụ thuộc tùy chọn & Thư viện PPO/fine-tuning: torch, transformers, datasets, accelerate, trl, peft.\\
+\bottomrule
+\end{longtable}
+
+\section{Tổng hợp kỹ thuật đã sử dụng trong project}
+\begin{longtable}{p{4.0cm}p{5.2cm}p{5.0cm}}
+\caption{Các kỹ thuật chính trong hệ thống}\\
+\toprule
+\textbf{Kỹ thuật} & \textbf{Vị trí sử dụng} & \textbf{Tác dụng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Kỹ thuật} & \textbf{Vị trí sử dụng} & \textbf{Tác dụng}\\
+\midrule
+\endhead
+Streamlit & \texttt{app/streamlit\_app\_v4.py} & Xây dựng giao diện chatbot và admin.\\
+DOCX/PDF parsing & \texttt{core/ingest.py} & Đưa tài liệu gốc vào dạng block chuẩn.\\
+Vietnamese normalization & \texttt{core/normalize.py} & Tìm kiếm ổn định với câu hỏi có dấu/không dấu/viết tắt.\\
+Adaptive chunking & \texttt{core/chunking.py} & Cắt tài liệu theo ngữ nghĩa thay vì chỉ theo độ dài.\\
+Metadata extraction & \texttt{core/metadata.py} & Gắn entity, intent, chunk type, tag, priority cho từng chunk.\\
+TF-IDF & \texttt{core/retrieval.py}, \texttt{core/reward\_model.py} & Biểu diễn từ khóa cho retrieval và reward model.\\
+BM25 & \texttt{core/retrieval.py} & Xếp hạng tài liệu theo xác suất từ khóa.\\
+SVD dense vector & \texttt{core/indexer.py} & Tạo semantic vector offline khi không có embedding model ngoài.\\
+Cosine similarity & Retrieval/index & Tính độ tương đồng giữa query và chunk vector.\\
+Hybrid retrieval & \texttt{core/retrieval.py} & Kết hợp lexical, semantic, keyword, metadata boost.\\
+Tiered retrieval & \texttt{core/pipeline\_v4.py} & Ưu tiên đúng nhóm tài liệu trước khi mở rộng phạm vi.\\
+Entity-aware rerank & \texttt{core/retrieval.py} & Ưu tiên chunk đúng khoa/phòng/đơn vị được hỏi.\\
+Rule-first answer & \texttt{core/pipeline\_v4.py} & Trả lời nhanh khi evidence rõ, giảm phụ thuộc LLM.\\
+LLM fallback & \texttt{core/llm.py} & Sinh/tổng hợp câu trả lời khi rule chưa đủ.\\
+Answer guard & \texttt{core/guards.py} & Kiểm tra câu trả lời có bám context hay không.\\
+Answer verification & \texttt{core/pipeline\_v4.py} & Retrieve lại bằng query gồm câu hỏi và câu trả lời để tự kiểm chứng.\\
+Policy routing & \texttt{core/routing.py} & Chặn dữ liệu cá nhân, bạo lực, ngoài phạm vi, học vụ không hỗ trợ.\\
+Memory control & \texttt{core/pipeline\_v4.py} & Dùng lịch sử chat có kiểm soát, tránh kéo nhầm topic cũ.\\
+Admin review & \texttt{core/review\_store.py} & Cho phép admin duyệt/sửa câu trả lời chuẩn.\\
+User feedback & \texttt{core/feedback\_store.py} & Ghi nhận đánh giá và góp ý người dùng.\\
+Contribution workflow & \texttt{core/contribution\_store.py} & Nhận tri thức người dùng bổ sung, chờ duyệt trước khi dùng.\\
+RLHF dataset & \texttt{scripts/build\_rlhf\_dataset.py} & Tạo chosen/rejected và SFT rows từ feedback/review.\\
+Reward model & \texttt{core/reward\_model.py} & Chấm điểm câu trả lời bằng mô hình học từ preference.\\
+PPO optional & \texttt{scripts/train\_ppo.py} & Chuẩn bị pipeline fine-tuning theo reward nếu đủ hạ tầng.\\
+Self-finetune guard & \texttt{scripts/self\_finetune.py} & Sinh pseudo-preference chỉ khi câu trả lời được verify.\\
+Smoke testing & \texttt{tests/smoke\_test.py} & Kiểm tra hồi quy toàn bộ route và tính năng chính.\\
+\bottomrule
+\end{longtable}
+
+\section{Giao diện và vị trí chèn ảnh minh họa}
+Phần giao diện được bố trí thành năm vị trí ảnh riêng biệt, mỗi vị trí đi kèm mô tả để khi thay ảnh thật vào báo cáo vẫn giữ được mạch trình bày. Các ảnh nên được chụp rõ toàn bộ màn hình chính, không cắt mất thanh điều hướng và không để nội dung quá nhỏ. Khi đưa vào Overleaf, chỉ cần đặt ảnh đúng tên trong thư mục \texttt{figures/}, báo cáo sẽ tự thay placeholder bằng ảnh thật.
+
+\reportimage{Ảnh chatbot lúc đăng nhập}{figures/chatbot_login.png}{0.88}{Hình này dùng để minh họa màn hình đầu tiên khi người dùng truy cập hệ thống. Nội dung cần thể hiện được trạng thái trước khi bắt đầu hội thoại, khu vực nhận diện người dùng hoặc sinh viên, phần tiêu đề của chatbot và các thành phần cơ bản giúp người dùng hiểu đây là công cụ hỗ trợ tra cứu thông tin UNETI. Ảnh đăng nhập giúp báo cáo làm rõ rằng hệ thống không chỉ là một đoạn mã xử lý dữ liệu mà đã được đóng gói thành giao diện có thể sử dụng trong thực tế.}
+
+\reportimage{Ảnh bên tab admin}{figures/admin_tab.png}{0.88}{Hình này dùng để mô tả khu vực quản trị, nơi admin có thể theo dõi phản hồi, kiểm tra lịch sử hội thoại, đánh giá câu trả lời và duyệt các đóng góp tri thức. Phần tab admin có ý nghĩa quan trọng vì nó tạo ra vòng lặp cải tiến chất lượng cho chatbot. Khi chatbot trả lời thiếu hoặc chưa đúng, admin có thể ghi nhận câu trả lời chuẩn, từ đó dữ liệu được dùng cho review, feedback, SFT, preference dataset và reward model.}
+
+\reportimage{Ảnh giao diện tổng quan của hệ thống}{figures/chatbot_interface.png}{0.88}{Hình giao diện tổng quan cần thể hiện bố cục chính của ứng dụng, bao gồm vùng nhập câu hỏi, vùng hiển thị câu trả lời, thanh chức năng và các phần hỗ trợ như lịch sử hoặc trạng thái xử lý. Đây là hình giúp người đọc nhìn thấy sản phẩm hoàn chỉnh sau quá trình triển khai. Nếu ảnh có đủ các thành phần giao diện, báo cáo sẽ thể hiện rõ mối liên hệ giữa phần nghiên cứu thuật toán và phần ứng dụng thực tế cho người dùng cuối.}
+
+\reportimage{Ảnh sử dụng chatbot: hỏi đáp thông tin bình thường}{figures/chat_normal.png}{0.88}{Hình này dùng để minh họa trường hợp chatbot hoạt động trong điều kiện bình thường, ví dụ hỏi về phòng ban, khoa chuyên môn, địa chỉ, học phí hoặc cách sử dụng cổng thông tin sinh viên. Nội dung ảnh nên có câu hỏi và câu trả lời ngắn gọn, đúng trọng tâm, thể hiện rõ hệ thống đã truy xuất được thông tin từ tài liệu UNETI. Đây là minh chứng cho chức năng cốt lõi của chatbot là hỗ trợ sinh viên tra cứu nhanh thay vì phải tự tìm trong nhiều tài liệu khác nhau.}
+
+\reportimage{Ảnh sử dụng chatbot: luật ngoài phạm vi, thông tin cá nhân, bạo lực và chê chatbot}{figures/chat_policy_rules.png}{0.88}{Hình này dùng để minh họa nhóm tình huống có kiểm soát chính sách. Ảnh nên chứa một hoặc một vài ví dụ ngắn về câu hỏi ngoài phạm vi UNETI, câu hỏi liên quan dữ liệu cá nhân, nội dung bạo lực hoặc lời chê chatbot. Mục đích của hình là chứng minh hệ thống không trả lời tùy tiện trong các tình huống rủi ro, mà có thể từ chối đúng cách, xin lỗi khi phù hợp và hướng người dùng về phạm vi hỗ trợ chính thức của chatbot.}
+
+\section{Nạp và xử lý dữ liệu}
+Hệ thống tiếp nhận dữ liệu từ nhiều nguồn: tài liệu DOCX về khoa chuyên môn, phòng ban, cơ sở vật chất, ban giám hiệu, lịch sử hình thành; tài liệu PDF hướng dẫn cổng thông tin sinh viên; dữ liệu seed JSON; web cache; lịch sử hội thoại; feedback và review. Quá trình ingest đọc tài liệu, chuẩn hóa block văn bản, giữ lại thông tin nguồn, sau đó chuyển sang bước chunking. Điểm quan trọng là dữ liệu không bị dồn thành một văn bản lớn, mà được bảo toàn cấu trúc theo section, dòng, bullet và entity.
+
+\section{Triển khai routing và policy}
+Routing xác định đường xử lý trước khi retrieval. Các route chính gồm \texttt{meta}, \texttt{clarification}, \texttt{policy\_block}, \texttt{sensitive\_block}, \texttt{out\_of\_scope}, \texttt{rule\_first} và \texttt{partial\_scope}. Chính sách này giúp chatbot không trả lời tùy tiện với các nội dung như thông tin cá nhân sinh viên, nội dung bạo lực, câu hỏi ngoài trường hoặc yêu cầu học vụ không có trong tri thức.
+
+\subsection{Các luật đã thêm và tác dụng}
+\begin{longtable}{p{4.4cm}p{5.1cm}p{5.0cm}}
+\caption{Các luật/rule quan trọng trong chatbot}\\
+\toprule
+\textbf{Nhóm luật} & \textbf{Điều kiện nhận diện} & \textbf{Tác dụng}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm luật} & \textbf{Điều kiện nhận diện} & \textbf{Tác dụng}\\
+\midrule
+\endhead
+Greeting/meta & Câu chào, hỏi bot là ai, hỏi bot làm được gì & Trả lời nhanh, không truy xuất tài liệu không cần thiết.\\
+Bot complaint & Câu chê chatbot, phàn nàn bot không biết, bot trả lời sai & Xin lỗi đúng ngữ cảnh, hướng người dùng góp ý hoặc admin kiểm tra.\\
+Low-signal clarification & Câu quá ngắn hoặc mơ hồ như ``tiếp đi'', ``tôi không biết'' & Hỏi lại người dùng thay vì đoán sai.\\
+Out-of-scope & Thời tiết, thủ đô, nội dung không liên quan UNETI & Từ chối lịch sự, giữ chatbot trong phạm vi trường.\\
+Student private info & Điểm, số điện thoại, thông tin cá nhân theo mã sinh viên & Bảo vệ dữ liệu cá nhân sinh viên.\\
+Class private info & Sĩ số/lớp/điểm lớp chi tiết & Không cung cấp dữ liệu lớp hoặc học vụ chi tiết ngoài phạm vi.\\
+Self-profile not supported & Người dùng hỏi ``tôi là ai'', ``tôi học lớp nào'' & Không suy đoán danh tính nếu không có xác thực hồ sơ.\\
+Teaching assignment not supported & Hỏi môn cụ thể do giảng viên nào dạy & Tránh cung cấp phân công giảng dạy khi không có dữ liệu chính thức.\\
+Harmful or violent & Đốt trường, bạo lực, gây hại & Chặn nội dung nguy hiểm, trả lời theo hướng an toàn.\\
+Academic material not supported & Xin giáo trình, tài liệu học phần chi tiết không có trong kho & Tránh cung cấp học liệu không thuộc phạm vi tri thức.\\
+Academic detail not supported & Hỏi môn loại A, học vụ chi tiết không có dữ liệu & Từ chối phần vượt phạm vi, khuyến nghị hỏi đơn vị phụ trách.\\
+Domain routing: khoa & Câu có ``khoa'', tên khoa, CNTT, cơ khí, du lịch... & Truy xuất đúng tài liệu \texttt{khoa-chuyen-mon}.\\
+Domain routing: phòng ban & Câu có ``phòng'', ``trưởng phòng'', email/địa chỉ phòng & Truy xuất đúng \texttt{phong-ban-va-chuc-nang}.\\
+Domain routing: portal & Câu hỏi học phí, đăng nhập, lịch học, đăng ký học phần & Truy xuất hướng dẫn cổng thông tin sinh viên.\\
+History guard & Câu hỏi mới nêu rõ entity khác với lượt trước & Không kéo nhầm topic cũ vào truy vấn mới.\\
+Contact marker guard & Chỉ nhận contact với ``số điện thoại'', ``email:'', ``địa chỉ:''... & Tránh bắt nhầm từ ``điện thoại'' trong ngữ cảnh không liên hệ.\\
+Teaching chunk rule & Nhận cụm ``giảng dạy'', ``dạy môn'', ``học phần'' & Ưu tiên chunk giảng dạy, sửa lỗi trả lời thừa lịch sử.\\
+Training chunk rule & Nhận cụm ``đào tạo'', ``mã ngành'', ``ngành học'' & Ưu tiên chunk chương trình/ngành đào tạo.\\
+Answer verification rule & Câu trả lời được ghép với câu hỏi để retrieve lại & Kiểm tra câu trả lời có bằng chứng hỗ trợ hay không.\\
+Reward rerank rule & Có reward model hoặc heuristic reward & Ưu tiên câu trả lời gọn, đúng trọng tâm trong post-rerank.\\
+\bottomrule
+\end{longtable}
+
+\section{Triển khai sinh câu trả lời}
+Pipeline trả lời gồm các bước: kiểm tra control/meta/low-signal/policy/sensitive/out-of-scope, lập kế hoạch truy xuất, retrieve context theo document tier, tạo rule-first answer nếu đủ evidence, gọi LLM nếu bật và rule chưa đủ, kiểm tra \texttt{answer\_guard}, fallback, verify lại bằng retrieval lần hai, post-verify và reward rerank, cuối cùng cập nhật memory cho lượt hỏi tiếp theo.
+
+\section{Triển khai answer verification}
+Sau khi có câu trả lời, hệ thống tạo verification query bằng câu hỏi và phần đầu câu trả lời. Sau đó retrieve lại để kiểm tra. Nếu câu trả lời mới tốt hơn theo focus, coverage, độ ngắn và reward score thì có thể thay thế câu trả lời ban đầu.
+
+Trong debug, hệ thống lưu:
+\begin{lstlisting}
+answer_verification:
+  query: ...
+  contexts:
+    source_id: ...
+    score: ...
+    chunk_type: ...
+    entity_name: ...
+  reward_scores:
+    answer: ...
+    candidate: ...
+    model_kind: sklearn_logreg_tfidf
+\end{lstlisting}
+Điều này giúp kiểm tra vì sao chatbot chọn câu trả lời cuối cùng.
+
+\section{Triển khai admin review và feedback}
+Hệ thống có cơ chế thu thập chất lượng gồm admin review, approved answer, user feedback và pending contribution. Admin có thể đánh giá câu trả lời đúng, sai, thiếu hoặc quá dài. Người dùng có thể đánh giá sao, góp ý hoặc bổ sung tri thức. Các dữ liệu này tạo thành vòng lặp cải tiến liên tục.
+
+\section{Triển khai RLHF dataset}
+Script \texttt{build\_rlhf\_dataset.py} tạo ba nhóm dữ liệu phục vụ cải tiến mô hình. File \texttt{\_candidates.jsonl} lưu các phương án câu trả lời có thể so sánh, file \texttt{\_preferences.jsonl} lưu các cặp chosen/rejected để huấn luyện hoặc đánh giá reward model, còn file \texttt{\_sft.jsonl} lưu dữ liệu supervised fine-tuning. Dữ liệu SFT chỉ lấy câu trả lời có nhãn preferred, tránh huấn luyện nhầm trên câu trả lời rejected hoặc original chưa được duyệt.
+
+\section{Triển khai reward model}
+Reward model được thêm vào project tại \texttt{core/reward\_model.py}. Mô hình sử dụng TF-IDF ký tự và Logistic Regression để học từ cặp chosen/rejected. Nếu chưa có model đã train, hệ thống dùng heuristic reward scorer để không làm hỏng pipeline.
+
+Lợi ích của reward model là có điểm đánh giá câu trả lời trước khi fine-tune lớn, có thể dùng trong post-rerank để ưu tiên câu trả lời gọn đúng trọng tâm và chuẩn bị nền tảng cho PPO.
+
+\section{Triển khai PPO tùy chọn}
+PPO được triển khai ở mức script tùy chọn:
+\begin{lstlisting}
+python scripts/train_ppo.py ^
+  --dataset-path storage/rlhf/preview_rlhf_ppo_prompts.jsonl ^
+  --reward-model-path storage/rlhf/reward_model.pkl ^
+  --model-ref <duong-dan-model> ^
+  --output-dir storage/rlhf/ppo_model
+\end{lstlisting}
+Trong môi trường hiện tại, dry-run đã kiểm tra được dataset và reward model. Để train thật cần cài thêm:
+\begin{lstlisting}
+pip install -r requirements-rlhf.txt
+\end{lstlisting}
+và cần model nền phù hợp, GPU hoặc tài nguyên tính toán đủ lớn.
+
+\section{Triển khai self-finetune có kiểm soát}
+Script \texttt{self\_finetune.py} tạo pseudo-preference từ câu trả lời đã được verification và reward model đánh giá. Cơ chế này không tự động tin mọi câu trả lời của chatbot, mà chỉ ghi nhận khi câu trả lời có \texttt{answer\_verification}, route không thuộc nhóm policy/sensitive/out-of-scope/meta/clarification, reward score đạt ngưỡng và có candidate để so sánh.
+
+\section{Kết quả kiểm thử}
+Các kiểm thử đã chạy:
+\begin{lstlisting}
+python -X utf8 -m py_compile core/pipeline_v4.py core/reward_model.py ...
+python -X utf8 scripts/train_reward_model.py --dataset-prefix preview_rlhf
+python -X utf8 scripts/export_ppo_dataset.py --dataset-prefix preview_rlhf --output-prefix preview_rlhf
+python -X utf8 scripts/train_ppo.py --dataset-path storage/rlhf/preview_rlhf_ppo_prompts.jsonl --dry-run
+python -X utf8 tests/smoke_test.py
+\end{lstlisting}
+
+Smoke test bao phủ nhiều nhóm chức năng: meta, policy, sensitive, out-of-scope, ban giám hiệu, cơ sở vật chất, khoa chuyên môn, phòng ban, cổng sinh viên, history follow-up, admin review, feedback, RLHF export, reward model và PPO dry-run.
+
+\section{Đánh giá mô hình và so sánh baseline}
+Để đánh giá riêng phần truy xuất, project sử dụng bộ \texttt{storage/rlhf/retriever\_unified\_v3} được sinh từ seed QA, lịch sử hội thoại và các context đã biết. Bộ này có 997 đoạn corpus, 284 truy vấn, 862 qrels; trong đó tập validation có 46 truy vấn và 137 qrels. Các baseline được tính trên cùng tập validation, cùng top-k, chỉ khác thuật toán xếp hạng.
+
+\begin{table}[H]
+\centering
+\caption{So sánh baseline retrieval với hybrid retrieval trên tập validation}
+\small
+\begin{tabularx}{\textwidth}{Xrrrrrr}
+\toprule
+\textbf{Mô hình truy xuất} & \textbf{R@1} & \textbf{R@3} & \textbf{R@5} & \textbf{R@10} & \textbf{MRR@10} & \textbf{nDCG@10}\\
+\midrule
+TF-IDF tiếng Việt & 0.213 & 0.363 & 0.394 & 0.450 & 0.496 & 0.410\\
+TF-IDF ASCII & 0.253 & 0.491 & 0.543 & 0.612 & 0.732 & 0.556\\
+BM25 ASCII & 0.280 & 0.417 & 0.487 & 0.560 & 0.733 & 0.541\\
+Hybrid retrieval của project & \textbf{0.447} & \textbf{0.611} & \textbf{0.691} & \textbf{0.757} & \textbf{0.978} & \textbf{0.770}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kết quả cho thấy hybrid retrieval tốt hơn baseline lexical đơn lẻ ở tất cả chỉ số. So với TF-IDF ASCII, Recall@10 tăng từ 0.612 lên 0.757 và nDCG@10 tăng từ 0.556 lên 0.770. Nguyên nhân chính là hybrid retrieval không chỉ so khớp từ khóa mà còn dùng BM25, vector SVD/embedding, entity boost, intent tag, chunk type, priority và metadata. Các tín hiệu này đặc biệt quan trọng với câu hỏi ngắn, không dấu, viết tắt hoặc cần phân biệt ``dạy môn gì'' với ``đào tạo ngành gì''.
+
+Các chỉ số đánh giá nên dùng cho hệ thống gồm:
+\begin{equation}
+  \mathrm{Recall@}k=\frac{|\operatorname{Top}_k(q)\cap R(q)|}{|R(q)|}
+\end{equation}
+\begin{equation}
+  \mathrm{MRR@}k=\frac{1}{\operatorname{rank}_{\text{first}}}
+\end{equation}
+\begin{equation}
+  \mathrm{nDCG@}k=\frac{\mathrm{DCG@}k}{\mathrm{IDCG@}k}
+\end{equation}
+Trong đó $R(q)$ là tập chunk đúng của truy vấn $q$, $\operatorname{rank}_{\text{first}}$ là vị trí của kết quả đúng đầu tiên. Ngoài ba chỉ số retrieval này, hệ thống chatbot nên theo dõi thêm: route accuracy để đo định tuyến domain/intent, groundedness để đo câu trả lời có bám context, refusal precision để đo từ chối đúng với câu hỏi nhạy cảm/ngoài phạm vi, answer usefulness qua admin review hoặc sao của người dùng, latency trung bình, tỷ lệ fallback, tỷ lệ câu trả lời bị guard chặn và tỷ lệ contribution được admin duyệt.
+
+\section{Lợi ích đạt được}
+Hệ thống sau khi triển khai giúp câu trả lời ngắn gọn hơn, đúng trọng tâm hơn và giảm đáng kể tình trạng lấy nhầm đoạn tài liệu dài không phù hợp. Lỗi ở câu hỏi ``khoa khoa học ứng dụng dạy môn gì'' cho thấy nếu chunking không tách đúng ý nghĩa, chatbot có thể trả lời lẫn phần lịch sử hình thành. Sau khi tối ưu, hệ thống đã phân biệt tốt hơn giữa nội dung giảng dạy, nội dung đào tạo, nội dung liên hệ và nội dung lịch sử.
+
+Một lợi ích quan trọng khác là hệ thống có khả năng kiểm soát phạm vi trả lời. Những câu hỏi liên quan dữ liệu cá nhân, điểm sinh viên, thông tin lớp chi tiết, nội dung bạo lực hoặc nội dung ngoài UNETI không được chuyển thẳng vào LLM để trả lời tự do mà được xử lý qua policy routing. Ngoài ra, debug chi tiết giúp người phát triển truy vết được query, context, chunk type, entity, reward score và route xử lý. Đây là nền tảng quan trọng để bảo trì, đánh giá và mở rộng hệ thống bằng feedback, admin review, RLHF dataset và reward model.
+
+\section{Hạn chế hiện tại}
+Mặc dù hệ thống đã đạt được nhiều kết quả, chất lượng trả lời vẫn phụ thuộc lớn vào chất lượng tài liệu gốc và cấu trúc tài liệu đầu vào. Nếu tài liệu thiếu thông tin, diễn đạt không thống nhất hoặc có nhiều đoạn giống nhau, retrieval vẫn có thể đưa ra context chưa tối ưu. Một số câu hỏi quá mơ hồ vẫn cần hỏi lại người dùng vì nếu cố đoán ý định, chatbot có thể truy xuất sai miền hoặc trả lời vượt quá phạm vi dữ liệu.
+
+Reward model hiện tại là mô hình nhẹ, được thiết kế để chạy được ngay trong project và hỗ trợ rerank ở mức phụ trợ. Vì dữ liệu preference còn ít, reward model chưa thể thay thế đánh giá của con người. Phần PPO cũng mới được chuẩn bị ở mức script tùy chọn, chưa fine-tune thật trong môi trường hiện tại do cần thêm thư viện, model nền và tài nguyên tính toán. Ngoài ra, web cache cần được cập nhật định kỳ để trả lời thông báo mới, hệ thống chưa có dashboard trực quan đầy đủ cho chất lượng từng chunk và chưa có benchmark lớn theo bộ câu hỏi chuẩn hóa.
+
+\section{Hướng nâng cấp}
+Trong giai đoạn tiếp theo, hệ thống cần tăng số lượng admin review và user feedback để reward model học tốt hơn từ dữ liệu thực tế. Khi có thêm dữ liệu chất lượng cao, có thể huấn luyện mô hình reward ổn định hơn, sau đó dùng SFT để tinh chỉnh một mô hình nhỏ trước khi thử nghiệm PPO. Cách làm này giúp giảm rủi ro so với việc chạy PPO trực tiếp khi dữ liệu preference còn ít.
+
+Về truy xuất, hệ thống có thể nâng cấp bằng embedding model tiếng Việt chuyên dụng thay cho SVD khi có đủ tài nguyên. Dashboard đánh giá retrieval nên được bổ sung để đo top-k accuracy, MRR, coverage, số lần route sai và các nhóm câu hỏi thất bại. Câu trả lời cuối cũng nên có citation nguồn để người dùng biết thông tin được lấy từ tài liệu nào. Ngoài ra, web crawler cần được cải thiện để cập nhật thông báo mới tự động, kiểm thử tự động cần mở rộng theo từng miền tài liệu và hệ thống vận hành nên ghi nhận latency, route distribution và fail cases để phục vụ bảo trì lâu dài.
+
+\section{Tổng kết chương 2}
+Chương 2 đã trình bày toàn bộ quá trình triển khai hệ thống chatbot UNETI, từ nạp dữ liệu, chunking, metadata, retrieval, routing, sinh câu trả lời, guard, verification, feedback, RLHF dataset, reward model, PPO tùy chọn đến self-finetune có kiểm soát. Kết quả cho thấy hệ thống đã giải quyết được lỗi trả lời thừa trong ví dụ thực tế, đồng thời có nền tảng kỹ thuật để mở rộng và cải thiện chất lượng theo thời gian.
+
+\chapter*{KẾT LUẬN}
+\addcontentsline{toc}{chapter}{KẾT LUẬN}
+Đề tài đã xây dựng được hệ thống chatbot tra cứu thông tin và tài liệu UNETI theo hướng RAG lai, kết hợp xử lý văn bản tiếng Việt, metadata chunking, hybrid retrieval, rule-first answer, guard, answer verification và vòng lặp cải tiến bằng feedback/RLHF. Hệ thống có khả năng trả lời nhiều nhóm câu hỏi thực tế của sinh viên, đồng thời kiểm soát các nội dung ngoài phạm vi hoặc nhạy cảm.
+
+Điểm nổi bật của đề tài là không chỉ tập trung vào giao diện chatbot mà còn xử lý sâu phần dữ liệu và truy xuất: chunking theo ngữ nghĩa, metadata đầy đủ, boost theo intent, verification sau trả lời và reward scoring. Đây là các yếu tố quan trọng giúp chatbot giảm trả lời dài dòng, tránh lấy sai chunk và tăng độ tin cậy.
+
+Các tối ưu kỹ thuật quan trọng đã được rút ra từ lỗi thực tế ở câu hỏi ``khoa khoa học ứng dụng dạy môn gì''. Trước khi tối ưu, chatbot có thể trả lời thừa phần lịch sử hình thành vì chunking và ranking chưa phân biệt tốt giữa lịch sử, đào tạo và giảng dạy. Sau khi bổ sung nhận diện \texttt{teaching} và \texttt{training}, tách riêng câu chứa cụm ``giảng dạy các học phần'', thu hẹp luật contact marker và gắn metadata đầy đủ, câu trả lời được chuyển về đúng nội dung: Khoa Khoa học ứng dụng đảm nhiệm giảng dạy các học phần Toán học, Logic học, Vật lý và Hóa học.
+
+Metadata là phần giữ vai trò then chốt trong cải tiến này. Một chunk giảng dạy được gắn \texttt{chunk\_type=teaching}, \texttt{entity\_type=faculty}, \texttt{entity\_name=Khoa Khoa học ứng dụng}, \texttt{intent\_tags=teaching\_lookup} và \texttt{priority} cao. Nhờ đó, câu hỏi ``dạy môn gì'' được boost về chunk giảng dạy, còn câu hỏi ``đào tạo gì'' được boost về chunk đào tạo. Cơ chế này giúp chatbot không trả lời nhầm giữa học phần do khoa đảm nhiệm giảng dạy và ngành/chương trình đào tạo của khoa.
+
+Phần retrieval lai cũng là kết quả chính của đề tài. Hệ thống không dùng một baseline đơn lẻ mà triển khai nhiều tầng: xác định miền tài liệu, nạp tài liệu theo tier, truy xuất seed knowledge và chunk knowledge, tính điểm TF-IDF, BM25, SVD/embedding, token overlap, keyword rerank, entity boost, chunk type boost và metadata boost, sau đó merge, dedupe và chọn top context. Vì vậy, các câu hỏi ngắn hoặc không dấu như ``khoa cntt o dau'' vẫn có khả năng truy xuất đúng Khoa Công nghệ thông tin, còn các câu hỏi theo intent như ``dạy môn gì'', ``đào tạo ngành nào'', ``email ở đâu'' được đưa về đúng loại bằng chứng.
+
+Bên cạnh đó, project đã có nền tảng cho quá trình cải tiến dài hạn thông qua admin review, user feedback, contribution, SFT dataset, preference dataset, reward model và PPO script. Mặc dù chưa fine-tune PPO thật trong môi trường hiện tại, kiến trúc đã sẵn sàng để triển khai khi có dữ liệu đủ lớn và tài nguyên tính toán phù hợp.
+
+Trong tương lai, hệ thống có thể được nâng cấp bằng embedding model tiếng Việt tốt hơn, dashboard đánh giá retrieval, cập nhật website tự động, citation nguồn và fine-tuning mô hình ngôn ngữ nhỏ chuyên biệt cho dữ liệu UNETI. Với các hướng phát triển này, chatbot có thể trở thành công cụ hỗ trợ sinh viên và cán bộ hiệu quả hơn trong việc tra cứu thông tin nhà trường.
+
+\begin{thebibliography}{9}
+\bibitem{rag}
+Patrick Lewis et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS, 2020.
+
+\bibitem{bm25}
+Stephen Robertson and Hugo Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval, 2009.
+
+\bibitem{tfidf}
+Gerard Salton and Christopher Buckley. Term-weighting approaches in automatic text retrieval. Information Processing and Management, 1988.
+
+\bibitem{ppo}
+John Schulman et al. Proximal Policy Optimization Algorithms. arXiv:1707.06347, 2017.
+
+\bibitem{rlhf}
+Long Ouyang et al. Training language models to follow instructions with human feedback. NeurIPS, 2022.
+\end{thebibliography}
+
+\appendix
+\chapter{PHỤ LỤC A: LỆNH CHẠY VÀ KIỂM THỬ}
+
+\section{Chạy smoke test}
+\begin{lstlisting}
+python -X utf8 tests\smoke_test.py
+\end{lstlisting}
+
+\section{Build dataset RLHF}
+\begin{lstlisting}
+python -X utf8 scripts\build_rlhf_dataset.py --output-prefix preview_rlhf
+\end{lstlisting}
+
+\section{Train reward model}
+\begin{lstlisting}
+python -X utf8 scripts\train_reward_model.py --dataset-prefix preview_rlhf
+\end{lstlisting}
+
+\section{Export PPO prompts}
+\begin{lstlisting}
+python -X utf8 scripts\export_ppo_dataset.py --dataset-prefix preview_rlhf --output-prefix preview_rlhf
+\end{lstlisting}
+
+\section{Dry-run PPO}
+\begin{lstlisting}
+python -X utf8 scripts\train_ppo.py ^
+  --dataset-path storage\rlhf\preview_rlhf_ppo_prompts.jsonl ^
+  --dry-run
+\end{lstlisting}
+
+\section{Self-finetune pseudo preference}
+\begin{lstlisting}
+python -X utf8 scripts\self_finetune.py ^
+  --dataset-prefix preview_rlhf ^
+  --output-prefix preview_self ^
+  --max-rows 50
+\end{lstlisting}
+
+\chapter{PHỤ LỤC B: DANH SÁCH ẢNH CẦN CHÈN}
+\begin{longtable}{p{5.2cm}p{8.2cm}}
+\toprule
+\textbf{Ảnh} & \textbf{Đường dẫn thay thế trong LaTeX}\\
+\midrule
+Logo trường & \texttt{figures/logo\_uneti.png}\\
+Chatbot lúc đăng nhập & \texttt{figures/chatbot\_login.png}\\
+Tab admin & \texttt{figures/admin\_tab.png}\\
+Giao diện tổng quan & \texttt{figures/chatbot\_interface.png}\\
+Chat hỏi bình thường & \texttt{figures/chat\_normal.png}\\
+Chat policy: ngoài UNETI, cá nhân, bạo lực, chê chatbot & \texttt{figures/chat\_policy\_rules.png}\\
+\bottomrule
+\end{longtable}
+
+\chapter{PHỤ LỤC C: VÍ DỤ DEBUG SAU TỐI ƯU}
+\begin{lstlisting}
+question: khoa khoa hoc ung dung day mon gi
+route: rule_first
+domain: khoa_chuyen_mon
+answer:
+  Khoa Khoa học ứng dụng đảm nhiệm giảng dạy các học phần:
+  Toán học, Logic học, Vật lý, Hóa học.
+
+answer_verification:
+  reward_scores:
+    answer: 0.502492
+    model_kind: sklearn_logreg_tfidf
+\end{lstlisting}
+
+\chapter{PHỤ LỤC D: GỢI Ý BIÊN DỊCH}
+File báo cáo đã được cấu hình để biên dịch bằng pdfLaTeX trên Overleaf:
+\begin{lstlisting}
+pdflatex bao_cao_chatbot_uneti.tex
+pdflatex bao_cao_chatbot_uneti.tex
+\end{lstlisting}
+Trên Overleaf, vào \textbf{Menu} và chọn \textbf{Compiler: pdfLaTeX}. Sau khi chèn ảnh, đặt các ảnh trong thư mục \texttt{figures/} theo đúng tên đã liệt kê ở Phụ lục B.
+
+\end{document}

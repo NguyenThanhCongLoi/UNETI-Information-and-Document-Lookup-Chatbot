@@ -1,0 +1,54 @@
+{
+  "output_dir": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\retriever_unified_test_v2",
+  "config": {
+    "include_history": true,
+    "include_web": false,
+    "max_negatives": 8,
+    "max_history_positives": 2,
+    "max_seed_variants": 3,
+    "val_ratio": 0.15
+  },
+  "counts": {
+    "corpus": 997,
+    "queries": 298,
+    "qrels": 353,
+    "embedding_triplets": 2824,
+    "reranker_pairs": 2737,
+    "train_queries": 248,
+    "val_queries": 50
+  },
+  "corpus_by_source_kind": {
+    "local": 850,
+    "seed": 147
+  },
+  "corpus_by_domain": {
+    "ban_giam_hieu": 9,
+    "co_so_vat_chat": 20,
+    "hoi_dong_truong": 9,
+    "khoa_chuyen_mon": 443,
+    "lich_su_hinh_thanh": 59,
+    "phong_ban_va_chuc_nang": 362,
+    "portal_howto": 95
+  },
+  "queries_by_origin": {
+    "history": 60,
+    "seed_qa": 238
+  },
+  "queries_by_domain": {
+    "khoa_chuyen_mon": 81,
+    "portal_howto": 104,
+    "phong_ban_va_chuc_nang": 60,
+    "co_so_vat_chat": 17,
+    "ban_giam_hieu": 11,
+    "general_docs": 12,
+    "lich_su_hinh_thanh": 13
+  },
+  "build_stats": {
+    "seed_queries": 238,
+    "seed_variant_queries": 175,
+    "history_turns_seen": 125,
+    "history_queries": 60,
+    "skip_no_contexts": 58,
+    "skip_low_confidence": 7
+  }
+}

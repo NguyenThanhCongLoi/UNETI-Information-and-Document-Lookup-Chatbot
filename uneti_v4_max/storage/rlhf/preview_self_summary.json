@@ -1,0 +1,6 @@
+{
+  "dataset_prefix": "preview_rlhf",
+  "output_path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\preview_self_preferences.jsonl",
+  "preference_rows": 0,
+  "reward_model_kind": "sklearn_logreg_tfidf"
+}

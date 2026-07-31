@@ -1,0 +1,28 @@
+{
+  "dataset_name": "retriever_unified_v3",
+  "export_root": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\exports\\retriever_unified_best",
+  "counts": {
+    "corpus": 997,
+    "queries": 284,
+    "triplets": 6896,
+    "pairs": 3134,
+    "bi_encoder_train": 238,
+    "bi_encoder_val": 46,
+    "cross_encoder_train": 2629,
+    "cross_encoder_val": 505,
+    "high_conf_bi_encoder_train": 195
+  },
+  "query_types": {
+    "howto": 43,
+    "generic": 116,
+    "location": 69,
+    "contact": 32,
+    "function": 6,
+    "role": 11,
+    "history": 7
+  },
+  "origins": {
+    "seed_qa": 238,
+    "history": 46
+  }
+}

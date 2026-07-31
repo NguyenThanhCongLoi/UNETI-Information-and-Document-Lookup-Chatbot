@@ -1,0 +1,45 @@
+{
+  "dataset_prefix": "preview_rlhf",
+  "export_prefix": "preview_rlhf_filtered",
+  "filters": {
+    "domains": [],
+    "verdicts": [],
+    "min_rating": null,
+    "max_rating": null,
+    "val_ratio": 0.1
+  },
+  "source_counts": {
+    "candidates": 53,
+    "preferences": 1,
+    "sft": 53
+  },
+  "frameworks": {
+    "trl": {
+      "path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\exports\\preview_rlhf_filtered\\trl",
+      "counts": {
+        "sft_train": 47,
+        "sft_val": 6,
+        "preference_train": 1,
+        "preference_val": 0
+      }
+    },
+    "axolotl": {
+      "path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\exports\\preview_rlhf_filtered\\axolotl",
+      "counts": {
+        "sft_train": 47,
+        "sft_val": 6,
+        "preference_train": 1,
+        "preference_val": 0
+      }
+    },
+    "unsloth": {
+      "path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\exports\\preview_rlhf_filtered\\unsloth",
+      "counts": {
+        "sft_train": 47,
+        "sft_val": 6,
+        "preference_train": 1,
+        "preference_val": 0
+      }
+    }
+  }
+}

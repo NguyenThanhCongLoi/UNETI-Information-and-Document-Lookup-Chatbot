@@ -1,0 +1,9 @@
+{
+  "dataset_prefix": "preview_rlhf",
+  "output_path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\preview_rlhf_ppo_prompts.jsonl",
+  "prompt_rows": 3,
+  "source_counts": {
+    "preferences": 2,
+    "sft": 3
+  }
+}

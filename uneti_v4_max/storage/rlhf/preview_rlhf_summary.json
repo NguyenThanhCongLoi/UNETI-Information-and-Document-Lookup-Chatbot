@@ -1,0 +1,8 @@
+{
+  "eligible_turns": 65,
+  "preference_rows": 2,
+  "sft_rows": 3,
+  "candidates_path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\preview_rlhf_candidates.jsonl",
+  "preferences_path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\preview_rlhf_preferences.jsonl",
+  "sft_path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\preview_rlhf_sft.jsonl"
+}

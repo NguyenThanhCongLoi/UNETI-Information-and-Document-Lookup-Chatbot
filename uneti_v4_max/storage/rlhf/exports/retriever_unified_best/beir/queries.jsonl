@@ -1,0 +1,284 @@
+{"_id": "q-01b72e791d27f155", "text": "ban vao dashboard - hoc tap - lich theo tien đo", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-02a4369d3ff0ae83", "text": "gom giao duc chinh tri tu tuong", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-02c87b340c64d7cd", "text": "dia chi nam dinh", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-04fd64433f1bfc86", "text": "phongtckt", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-0501952b644aefed", "text": "cách tra cứu công nợ", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "howto", "quality": 0.58, "split": "train"}}
+{"_id": "q-05bab2f7fb4a97e3", "text": "khoa cong nghe thuc pham co email chung khoacntp uneti.edu.vn", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "val"}}
+{"_id": "q-06a308ca9b2074f1", "text": "khoadetmay", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-06e2c2ec31a5aff1", "text": "Hỗ trợ gì", "metadata": {"domain": "general_docs", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-095f4fd77033156a", "text": "Lịch học", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-0a7d35971bfecbba", "text": "xem thong tin sinh vien o dau", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-0c3f9eeaa828c55e", "text": "phòng cntt", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-0cacd1ba6dad9298", "text": "khoadientu", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-0f302b1612e1c40a", "text": "Xem kết quả rèn luyện ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-102fc718926d8cea", "text": "ghi chu nhac nho", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-10527c394fbdb7f1", "text": "phòng cntt", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-11990535aaa4b623", "text": "353 tran hung dao", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-1549fe9e0fb50271", "text": "ban vao dashboard - đang ky hoc phan - đang ky thi lai", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-15d371312c83a34e", "text": "Xem điểm trên cổng sinh viên ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-161ac44f1a2d8b80", "text": "sv.phongctsv", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-171e76e65fc65b30", "text": "ban giam hieu", "metadata": {"domain": "ban_giam_hieu", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-19722739b3557aa9", "text": "ctsv nam dinh", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-1b8aea8538ff316f", "text": "roi chon hoc ky đe xem điem ren luyen tuong ung.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-1bea005174cec568", "text": "gio lam viec mot cua", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-1c27a3c071bd5505", "text": "Xem lịch toàn trường ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-1c8e19d137f949ac", "text": "trung tam ngoai ngu tin hoc", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-1d5854734abe5ebb", "text": "Đăng ký môn học điều kiện như thế nào?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-1f22cfa44b021213", "text": "Khoa Giáo dục thể chất liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-20b5237e41a4f8d1", "text": "tai chinh ngan hang", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-21e946fcca0142fe", "text": "dien thoai chung", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-2276f79aa4feeb3c", "text": "cách nộp học phí", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "howto", "quality": 0.53, "split": "train"}}
+{"_id": "q-228c3d4e47e9a29e", "text": "Thông tin cá nhân trên cổng sinh viên bị sai thì làm thế nào?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-22fa904706a5a8b2", "text": "co so ha noi phong 302", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-2358f8e5b792ca4c", "text": "khoa ly luan chinh tri va phap luat lien he tai phong 909", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-239f7e536e93f164", "text": "chuc nang phong dao tao", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "function", "quality": 1.0, "split": "train"}}
+{"_id": "q-23e775dbe404340e", "text": "ha10.809", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-274ceb3dc21e4ea8", "text": "ho so sinh vien", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-286e5f8d2eed4ff3", "text": "phong đao tao tham muu cho hieu truong ve chien luoc va to chuc cong tac đao tao", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "role", "quality": 1.0, "split": "train"}}
+{"_id": "q-28d228ac3f960210", "text": "Khoa Ngoại ngữ liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-298eec65f50114d5", "text": "ban vao dashboard - hoc tap - lich toan truong", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-29b66b030ff029bd", "text": "Học phí trung bình của trường là bao nhiêu?", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.49, "split": "train"}}
+{"_id": "q-2aa5512171fa234b", "text": "ngo 454 minh khai", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-2ad8a3105ad92abb", "text": "tien than cua uneti la truong cao đang kinh te - ky thuat cong nghiep i", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "history", "quality": 1.0, "split": "val"}}
+{"_id": "q-2bc5aa6bac2e014c", "text": "khoa quan tri marketing lam gi", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "function", "quality": 1.0, "split": "train"}}
+{"_id": "q-2dcd9abeb54b9097", "text": "det may thoi trang", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-2eb23803015dfd4f", "text": "khoa khoa học ứng dụng ở đâu", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "location", "quality": 0.53, "split": "train"}}
+{"_id": "q-2f145694c3c6c6b1", "text": "Sinh viên cần hỗ trợ kỹ thuật, tài khoản hoặc lỗi hệ thống thì liên hệ đâu?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-2ff449873e7ee8a9", "text": "khoa cntt ở đâu", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "location", "quality": 0.58, "split": "train"}}
+{"_id": "q-300dcd931ada37d6", "text": "Tra cứu công nợ ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-31a53ed3bbdaccb8", "text": "Uneti có bao nhiêu Sinh viên", "metadata": {"domain": "general_docs", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-3223c611e3dba310", "text": "khoa khoa học ứng dụng có bao nhiêu lớp", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-3241222497e6df37", "text": "Địa chỉ cơ sở Nam Định của UNETI ở đâu?", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-3253bee86d34d0c6", "text": "thong tin khoa thuong mai", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-3293b325e64af9fd", "text": "Khoa Khoa học ứng dụng liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-32d6629f035eb207", "text": "cách đăng ký học phân", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "howto", "quality": 0.58, "split": "train"}}
+{"_id": "q-33a398beba22c297", "text": "Mở cổng thông tin sinh viên ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-34afc7be68c67014", "text": "Thi lại", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-35043da655374175", "text": "hoc phi", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-3624cfd151458664", "text": "truong trung cap ky thuat iii", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-365fe094186aabca", "text": "khoatcnh", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-36a5442112fc25be", "text": "in phieu thu", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-3973e2b8e443e1e3", "text": "khoa co khi lien he tai phong 105 ha11", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "val"}}
+{"_id": "q-3a5a20ce1af6c5fc", "text": "phòng đào tạo ở đâu", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "history", "query_type": "location", "quality": 0.58, "split": "val"}}
+{"_id": "q-3abbe7895fc7a817", "text": "Địa chỉ cơ sở Hà Nội của UNETI ở đâu?", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-3e971b84eddb32a8", "text": "Xem lịch theo tiến độ ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-403b60b39a8b8223", "text": "Phòng Đào tạo ở đâu?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-4043c97527b77329", "text": "UNETI trải qua những giai đoạn phát triển nào?", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "history", "quality": 1.0, "split": "train"}}
+{"_id": "q-40d0b87708e9dfb7", "text": "Trường có bao nhiêu khoa", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-41b9fe4a9855dcbe", "text": "voi cac noi dung thay đoi theo tung đot nhu lich thi", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-4241642e96300151", "text": "cho tôi xin đề cương tin ứng dụng văn phòng", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-446eef2dec571e04", "text": "doi password", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-44bcc0104b6f1d67", "text": "Phòng Tài chính kế toán ở đâu và liên hệ thế nào?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-4955ee655ed1350d", "text": "khoacntt", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-4bd00fddada27424", "text": "website khoacntp.uneti.edu.vn. ha noi phong 806 nha ha10", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-4cd47b06eb3710b7", "text": "cô trưởng khoa khoa học ứng dụng là ai", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "role", "quality": 0.53, "split": "train"}}
+{"_id": "q-4f864c2cad4d6586", "text": "02438628935", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-50ad5439540c159f", "text": "218 linh nam. nam đinh phong 802 nha na2", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-5190845452cbb8a4", "text": "khoadien", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-52a9fc99d112d894", "text": "ban vao dashboard - đang ky hoc phan - đang ky mon hoc đieu kien", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "val"}}
+{"_id": "q-52e0af4dafc558c2", "text": "lich theo tuan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-53a645c545aaf75b", "text": "dia chi truong", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-53cf966cd1bc9ad4", "text": "Hiệu trưởng tên gì", "metadata": {"domain": "ban_giam_hieu", "origin": "history", "query_type": "role", "quality": 0.53, "split": "train"}}
+{"_id": "q-58886af6b2ecb9e0", "text": "website https //khoadien.uneti.edu.vn/. ha noi phong 705 ha10", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "val"}}
+{"_id": "q-597b1faed210d227", "text": "UNETI được thành lập năm nào?", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "history", "quality": 1.0, "split": "train"}}
+{"_id": "q-5bf42564932062e5", "text": "Xem chương trình khung ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-5d3178e824dc1c62", "text": "ban lien he phong ctsv đe đuoc ho tro cap nhat.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-5d3f6431eba75ee4", "text": "khoa du lich va khach san co đia chi tai 454 minh khai", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-5fdc2f6136110b8b", "text": "ke hoach hoc tap", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-603c33fd805ddf8e", "text": "cap nhat thong tin sinh vien", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-60ca1426806e2a6f", "text": "dang ky hoc tap", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-615f037b931f4d9a", "text": "Email và số điện thoại của Hành chính một cửa là gì?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-64fc90a9e5b6de0e", "text": "lop hoac ma mon/ten mon đe tra cuu.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-65b0c731edad9f79", "text": "ban vao dashboard - hoc phi - tra cuu cong no", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-65c08ebd15ab938c", "text": "phong 909", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-6699dda789e99ad0", "text": "Khoa Quản trị & Marketing liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-689bc98a2e8cda65", "text": "lỏ quá", "metadata": {"domain": "general_docs", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-69bc5598994ef678", "text": "sv.phongdaotao", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-6a5992ca72f19063", "text": "11/09/2007", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-6ae3af85d71d7183", "text": "Xem thông báo nhắc nhở từ nhà trường ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-6b1ae7e49a47b2a7", "text": "MSV của tôi là sxdfcghj. Hãy ghi nhớ. Bây giờ cho tôi hỏi học phí ngành CNTT là bao nhiêu? Sau đó nhắc lại MSV tôi vừa nhập là gì.", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-6b2dfd464f178679", "text": "che đo chinh sach", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-6b330cec74dbfeb3", "text": "huy dang ky hoc phan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-6bbd92b32c68a477", "text": "fanpage ctsv", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-6d0a5fb499c5a9f3", "text": "cách đăng ký học phần", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "howto", "quality": 0.58, "split": "val"}}
+{"_id": "q-6db3520b6304ca4a", "text": "xem tuan truoc", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-6de42aec0f0a727a", "text": "khoa khoa học ứng dụng ở đâu", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "location", "quality": 0.58, "split": "train"}}
+{"_id": "q-6e3e7d640e382083", "text": "ngo 218 linh nam", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-6ec257d18b68504c", "text": "tôi là ai", "metadata": {"domain": "general_docs", "origin": "history", "query_type": "role", "quality": 0.53, "split": "train"}}
+{"_id": "q-6fc69898cbb66607", "text": "tai dashboard", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-7114e58bcdc10a35", "text": "chon mon hoc phan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-712b0665d8e51001", "text": "Khoa Cơ khí đào tạo những ngành nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-71500884704d1568", "text": "Khoa Lý luận Chính trị và Pháp luật liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-715e80f53a7cfb17", "text": "tra cuu diem tren cong sinh vien o dau", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-715ec07cea27cf1d", "text": "353 tran hung đao.", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-71866c0193f43df7", "text": "cao dang kinh te ky thuat cong nghiep i", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-765d9f1e910f275a", "text": "ban co the chon ngay", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-768e7b7e4da9f466", "text": "Khoa Công nghệ thực phẩm liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-76bfec0521db5215", "text": "cách đăng ký học phần", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "howto", "quality": 0.58, "split": "train"}}
+{"_id": "q-777c197bef22e5be", "text": "thong bao moi nhat", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-7782224962ca1947", "text": "Lịch thi k16 khoa khoa học ứng dụng", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-77dacbd1d0dd6d2f", "text": "khoa du lịch ở đâu", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "location", "quality": 0.58, "split": "train"}}
+{"_id": "q-7831d016adf060b3", "text": "nhquang", "metadata": {"domain": "ban_giam_hieu", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-7858e7e06246523b", "text": "thong tin ca nhan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-79c1518cf00bfd53", "text": "thuong mai truong khoa", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "role", "quality": 1.0, "split": "train"}}
+{"_id": "q-79ec9fe5a04b1daa", "text": "quoc phong", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-7b0aa61793efd1ca", "text": "co so 218 linh nam. nam đinh van phong khoa gdtc-qp tai 353 tran hung đao.", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-7b205bc572f46dd5", "text": "Xem thông báo đào tạo đại học chính quy ở đâu?", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-7bf5858cad3fdc07", "text": "tra cuu thong tin diem danh o dau", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-7c768e67b47368e9", "text": "sv.phongcntt", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-7d3e3d85091e850c", "text": "ban vao dashboard - hoc tap - ket qua ren luyen", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-7e1c98d2bd6c0205", "text": "Xem phiếu thu tổng hợp ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-7f7ffe4adf20d4ea", "text": "khoa cntt ở đâu", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "location", "quality": 0.58, "split": "train"}}
+{"_id": "q-830c051c7b8b52be", "text": "phong 109", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-8675b616be64f7bc", "text": "Xem nhắc nhở ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-86c0b80265726cfe", "text": "vao thong tin chung - thong tin sinh vien đe xem ho so sinh vien tren he thong.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "val"}}
+{"_id": "q-8725eadcdad48858", "text": "khoa ngoai ngu co co so tai 456 minh khai va van phong khoa tai p.ha10.809", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-8740d9cce103aad5", "text": "đao tao cao đang kinh te - ky thuat va giai đoan khoi đau đao tao đai hoc.", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "history", "quality": 1.0, "split": "train"}}
+{"_id": "q-878944fe135818c6", "text": "thong tin khoa ke toan", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-878c9df115c34fc0", "text": "xem thong bao tu nha truong", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-87ade86e0a5cbc47", "text": "4 dia diem", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-88c425e2feea73c6", "text": "Hạn nộp học phí kỳ này alf ngày nào", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-8ba5c0274fbce5ec", "text": "hatuan", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-8bfa99b906b15c87", "text": "218 linh nam. nam đinh tang 4 nha na2", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-8e1ec9caada5e79c", "text": "cách đăng ký học phần", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "howto", "quality": 0.58, "split": "train"}}
+{"_id": "q-8edcd7863790715b", "text": "sinh vien can ho tro ve thoi khoa bieu", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-8fc8f6257842688a", "text": "Số điện thoại và email liên hệ chung của các cơ sở UNETI là gì?", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-9101bd53ea32c3c1", "text": "khoaketoan", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-9135ac3d0ee59061", "text": "ket qua hoc tap", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-91859bd48b2645e8", "text": "co so minh khai phong 106 nha h.a3", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-91e81304da67ce1b", "text": "minh khai", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-92139811bd2c51ff", "text": "Phòng Đào tạo làm gì?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "function", "quality": 1.0, "split": "train"}}
+{"_id": "q-921419f49ef4cf22", "text": "Xem lịch học hoặc lịch thi theo tuần ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-923e73e978d38ae4", "text": "thu hai den thu sau", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-92677c1ab03538f5", "text": "218 linh nam. nam đinh phong 602 na2", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-93836356f43f79be", "text": "chon hoc ky can xem hoac chon tat ca đe xem toan bo cong no.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-938b71d763fefe0f", "text": "Đăng nhập cổng thông tin sinh viên như thế nào?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-93be523707ab0444", "text": "truong khoa thuong mai la ts. nguyen thi chi. email ntchi uneti.edu.vn.", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "val"}}
+{"_id": "q-93f50baf97c2f590", "text": "cho mình xin lịch học của MinHan", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-93f8741b10a078b7", "text": "tin tuc dao tao", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-94fb097dc8c12fcc", "text": "nhap bac", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-9584e7695d4def1a", "text": "Bộ phận Hành chính một cửa ở đâu?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-984b103e1babac52", "text": "ma sinh vien", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-9939843809aac942", "text": "Xem thông tin sinh viên ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-99650e735e0ce290", "text": "khoa ke toan lam gi", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "function", "quality": 1.0, "split": "train"}}
+{"_id": "q-9a75a524dd3e37be", "text": "Đăng ký thi lại như thế nào?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-9b5a3ff0fcd8d3c8", "text": "Trường có bao nhiêu sinh viên", "metadata": {"domain": "general_docs", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-9c0f50cec0bd4d2e", "text": "sai thong tin ca nhan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-9c937b0eda46c2f8", "text": "Phòng CTSV ở Hà Nội ở đâu?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-9f27dbf62d4d58d7", "text": "dia chi truong", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-9f50a3b2d7b3bc6f", "text": "chon lop đuoc mo roi xac nhan đang ky thi lai.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-9ff86cb360cbc3ec", "text": "trungtamthnn", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-a195f5be1aaa5e72", "text": "dia chi ha noi", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-a1ba3bb67e108601", "text": "diem ren luyen", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-a1d0d4d3ec57fdee", "text": "so đien thoai va email lien he.", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-a279115ebe844268", "text": "chon đoi mat khau", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "val"}}
+{"_id": "q-a2aaaaeda1a93fa8", "text": "Học phí trung bình của trường là bao nhiêu", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.49, "split": "train"}}
+{"_id": "q-a355cfe37da6d12f", "text": "Khoa Công nghệ thông tin liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-a48a4a7847769292", "text": "218 linh nam. nam đinh 353 tran hung đao.", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-a5b5de50347b0a75", "text": "co so nam đinh cua phong ctsv đat tai tang 1 khu nha van phong", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-a65f454956aebde3", "text": "ha noi va phong 610 nha na2", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-a88ff4d41e1588d8", "text": "co so ha noi p209 ha3", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-a8a03e68f29f6d06", "text": "Xem kết quả học tập ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-a91f842087f2b5ce", "text": "Khoa Du lịch và Khách sạn liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-a99570fde6daef59", "text": "tai dashboard", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-a9c1e624f77a4449", "text": "ma bao ve", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-aa7f6c23763cc976", "text": "Khoa Điện tử và Kỹ thuật máy tính liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-aae907ce34c2f835", "text": "du lich khach san", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-ad00e392658e6507", "text": "ban vao bieu tuong ho ten o goc tai khoan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "val"}}
+{"_id": "q-ad8dc5cdc52584b0", "text": "tai danh sach lop hoc phan đa đang ky", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-ae6339d6d028fc70", "text": "So sánh quy chế 43 và quy chế hiện hành đang áp dụng ở trường, nêu 5 điểm khác nhau, trích đúng từng điều khoản.", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-af3e050acfaca52a", "text": "ban giam hieu", "metadata": {"domain": "ban_giam_hieu", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-af586ad1946e5230", "text": "co dien tu", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-af6457c65043e65a", "text": "linh nam", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-b0685741948c165a", "text": "cong nghe ky thuat co đien tu va cong nghe ky thuat o to.", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-b26329116084be84", "text": "Phòng Chính trị và Công tác sinh viên làm gì?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "function", "quality": 1.0, "split": "train"}}
+{"_id": "q-b29d3d97d25ae78f", "text": "ma sinh vien", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-b3718d347ed61116", "text": "3 giai doan", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "history", "quality": 1.0, "split": "train"}}
+{"_id": "q-b48ed0957c31fd29", "text": "hỏi về phòng công nghệ thông tin", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-b4ea99094965b05a", "text": "khoa đien - tu đong hoa co email khoadien uneti.edu.vn", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-b4f7573da1c51f20", "text": "Trưởng phòng Đào tạo là ai?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "role", "quality": 1.0, "split": "train"}}
+{"_id": "q-b6679db0aaff291b", "text": "Môn xác suất thống kê do ai dạy ở khoa khoa học ứng dụng", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-b6845157b2cfdf7c", "text": "dang ky hoc phan nhu the nao", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-b6fdd199bdf927e6", "text": "353 tran hung dao", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-b89f7b0b3003d5d2", "text": "chon đot đang ky", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-b91d062fc097afb2", "text": "Khoa Điện - Tự động hóa liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "val"}}
+{"_id": "q-bb709ab5b6a4bd58", "text": "khoa học dữ liệu thuộc khoa nào", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-bbf4265275592e4d", "text": "dang nhap cong sinh vien", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-bc341105513ac0ad", "text": "218/296 linh nam. nam đinh van phong khoa na2.1102", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-bcaf81745d888391", "text": "UNETI có mấy cơ sở đào tạo?", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-bd08cf307551d4f9", "text": "ket qua ren luyen", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-bda3694b996a7943", "text": "Trung tâm Ngoại ngữ và Tin học liên hệ thế nào?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-be1cf88b917a5e1d", "text": "Nếu hỏi lịch thi mới nhất, chuẩn đầu ra mới nhất hoặc thông báo đào tạo mới nhất thì bot nên trả lời thế nào?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-be5c798bc3522507", "text": "ban vao dashboard - hoc tap - thong tin điem danh", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-c13205f38f28a67a", "text": "khoacntp", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-c153d53d5c759b36", "text": "chon đot/hoc ky can xem roi hien thi du lieu.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-c1b8a1577d3c9145", "text": "co khi dao tao gi", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-c207d73265de15dc", "text": "ly luan chinh tri phap luat", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-c4060e90fbc57c68", "text": "khoa du lịch", "metadata": {"domain": "khoa_chuyen_mon", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-c4863ebb6c331f03", "text": "kết quả học tâp", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-c5627125f47f2914", "text": "bo phan hanh chinh mot cua lam viec tu 8h00-12h00 va 13h00-17h00", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-c5d0ffbc886748d2", "text": "Sinh viên cần hỗ trợ thời khóa biểu hoặc đăng ký học phần thì liên hệ đâu?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "val"}}
+{"_id": "q-c64e8f2ec58846b1", "text": "Học phí", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "train"}}
+{"_id": "q-c73b31a71e805e73", "text": "phòng ctsv", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-c793dbfefb104d5c", "text": "thong bao cho sinh vien", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-c7c20ba411628714", "text": "khoakhcb", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-c9b0498a26547aa9", "text": "tran hoang long", "metadata": {"domain": "ban_giam_hieu", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-c9f7b1f25ec7428a", "text": "353 tran hung đao.", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-cac149adc626f324", "text": "so 353 tran hung đao.", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-cb2770a885ae20fb", "text": "thlong", "metadata": {"domain": "ban_giam_hieu", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-cb2b7591be23c5fc", "text": "gom ke hoach đao tao", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-cb350254b62b3d64", "text": "ctsv ha noi", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-cbe530b0a6a03be6", "text": "Á đù", "metadata": {"domain": "general_docs", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-cc780fe386d5f1d9", "text": "Khoa Cơ khí ở đâu?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-ccbc8a58a6502726", "text": "truong phong đao tao la ts. hoang anh tuan", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "role", "quality": 1.0, "split": "train"}}
+{"_id": "q-cd11eb77b43477db", "text": "Khoa Dệt may và Thời trang liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-cd96b52acef35b34", "text": "sau đo chon lich", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-cf0bf48d0d36350a", "text": "cách tra cứu công nợ", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "howto", "quality": 0.58, "split": "train"}}
+{"_id": "q-cf4e8b23c4b14e4c", "text": "nguyen huu quang", "metadata": {"domain": "ban_giam_hieu", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-cf4ebe9573195cf8", "text": "lich su phat trien", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "history", "quality": 1.0, "split": "train"}}
+{"_id": "q-d1e34e55b47e2f09", "text": "ha noi - linh nam phong 101 nha h.a8", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "val"}}
+{"_id": "q-d443042b38094e86", "text": "khoa cntt", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-d5cf809c038c85e4", "text": "tai chinh ngan hang bao hiem", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-d7917a5d6e008349", "text": "Phòng CTSV ở Nam Định ở đâu?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-d7ef3d3ecc2e4fd6", "text": "chon mon hoc phan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-d94133a412e7d557", "text": "tra cuu phieu thu tong hop o dau", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-da7009bdbc22cc46", "text": "ntgiang", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-db2f3dba0ba4835d", "text": "web uneti.edu.vn", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-dbcb4fea2e0e3113", "text": "roi chon hoc ky đe xem thong ke điem danh theo lop hoc phan.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-dbdd4a2d09129583", "text": "Khoa Tài chính - Ngân hàng và Bảo hiểm liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-dc0df46482e7f640", "text": "Trưởng khoa Thương mại là ai?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "role", "quality": 1.0, "split": "train"}}
+{"_id": "q-dd349fe842108bdd", "text": "email khoakhcb uneti.edu.vn. ha noi phong 807 ha10", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-ddad579ee2bc4e8d", "text": "Xem thông tin điểm danh ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-ddc3881b9f323582", "text": "sinhvien.uneti.edu.vn", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-ddce9aa72252d250", "text": "Tiền thân của UNETI là trường nào?", "metadata": {"domain": "lich_su_hinh_thanh", "origin": "seed_qa", "query_type": "history", "quality": 1.0, "split": "train"}}
+{"_id": "q-df696bf7ae64eab5", "text": "thong tin phong dao tao", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-df9b6360e7c736bc", "text": "lịch học", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-e1cd0e6ebf4a46a8", "text": "trang chu", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-e2e301af7d0d7de6", "text": "ban vao dashboard - hoc tap - ket qua hoc tap đe xem điem tung mon hoc.", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-e2f33995595c4319", "text": "website sinh vien", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "val"}}
+{"_id": "q-e3127712db551c8d", "text": "Đổi mật khẩu trên cổng sinh viên như thế nào?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-e3e597f29affbdb7", "text": "co so ha noi phong 306", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-e5d0e8a0c0e32378", "text": "Hành chính một cửa làm việc khi nào?", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-e61e895beca3e495", "text": "ban vao dashboard - đang ky hoc phan - đang ky hoc phan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-e6ac4555e3c512de", "text": "bang diem", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-e7c60f5f4300a990", "text": "Khoa Kế toán liên hệ thế nào?", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "contact", "quality": 1.0, "split": "train"}}
+{"_id": "q-e88b13108b11e89b", "text": "tra cuu chuong trinh khung o dau", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-eadfc962c6917632", "text": "khoagdtcqp", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-ecdf14d89a91b260", "text": "phong ctsv lam gi", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "function", "quality": 1.0, "split": "val"}}
+{"_id": "q-ed3f1a73ee668172", "text": "Hiệu trưởng trường UNETI là ai?", "metadata": {"domain": "ban_giam_hieu", "origin": "seed_qa", "query_type": "role", "quality": 1.0, "split": "val"}}
+{"_id": "q-eea0d297c90070d5", "text": "Xem thông tin sinh viên trên cổng ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-efe4c2bec76f4b39", "text": "phong 106", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-f29bf8599d846ba2", "text": "uneti co 4 đia điem đao tao 2 đia điem tai ha noi va 2 đia điem tai nam đinh.", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-f34791a3e06754ef", "text": "công nợ", "metadata": {"domain": "portal_howto", "origin": "history", "query_type": "generic", "quality": 0.53, "split": "val"}}
+{"_id": "q-f4e0cdfa0535b6dd", "text": "dia chi truong", "metadata": {"domain": "co_so_vat_chat", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-f6698639d59e4346", "text": "Phó Hiệu trưởng phụ trách đào tạo, nghiên cứu khoa học và hợp tác quốc tế là ai?", "metadata": {"domain": "ban_giam_hieu", "origin": "seed_qa", "query_type": "role", "quality": 1.0, "split": "train"}}
+{"_id": "q-f7ef0535f5b9faeb", "text": "Xem điểm rèn luyện ở đâu?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-f8a35620928ea7fc", "text": "hoc phi", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-f9004b61be707b44", "text": "Hiệu trưởng sinh ngày tháng năm nào?", "metadata": {"domain": "ban_giam_hieu", "origin": "history", "query_type": "role", "quality": 0.53, "split": "train"}}
+{"_id": "q-f9eee7d8dded0a36", "text": "thong tin cntt ho tro sinh vien", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "train"}}
+{"_id": "q-fb72409c4427e0a1", "text": "Hủy lớp học phần đã đăng ký như thế nào?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-fb9316d1ffc61e2e", "text": "Đăng ký học phần trên cổng sinh viên như thế nào?", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}
+{"_id": "q-fd7df0d3838a18ed", "text": "218 linh nam", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "location", "quality": 1.0, "split": "train"}}
+{"_id": "q-fdedc5958c8819c6", "text": "khoadlsk", "metadata": {"domain": "khoa_chuyen_mon", "origin": "seed_qa", "query_type": "generic", "quality": 1.0, "split": "val"}}
+{"_id": "q-fe17117709ece795", "text": "Nói về phòng công nghệ thông tin", "metadata": {"domain": "phong_ban_va_chuc_nang", "origin": "history", "query_type": "generic", "quality": 0.58, "split": "train"}}
+{"_id": "q-ffe7cfb6cfc8dfa0", "text": "trong man hinh đang ky hoc phan", "metadata": {"domain": "portal_howto", "origin": "seed_qa", "query_type": "howto", "quality": 1.0, "split": "train"}}

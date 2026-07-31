@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "contribution_id": "contrib:1:1775699540",
+      "student_id": "test",
+      "original_question": "co truong khoa khoa hoc ung dung la ai",
+      "bot_answer": "Toi chua thay thong tin trong tri thuc hien co.",
+      "user_contribution": "Truong khoa la TS. Nguyen Van A.",
+      "domain_hint": "khoa_chuyen_mon",
+      "route": "user_contribution",
+      "status": "approved",
+      "admin_note": "ok",
+      "linked_review_id": "",
+      "created_at": "2026-04-09T08:52:20Z",
+      "updated_at": "2026-04-09T08:52:20Z"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "items": [
+    {
+      "turn_id": "test-feedback:1",
+      "student_id": "test",
+      "assistant_index": 1,
+      "question": "phong dao tao o dau",
+      "answer": "Phong dao tao o 353 Tran Hung Dao.",
+      "rating": 2,
+      "answer_suggestion": "Can them co so Ha Noi.",
+      "notes": "Thieu 1 co so",
+      "route": "docs",
+      "domain": "phong_ban_va_chuc_nang",
+      "updated_at": "2026-04-09T08:52:20Z",
+      "created_at": "2026-04-09T08:52:20Z"
+    },
+    {
+      "turn_id": "rlhf_test_user:1",
+      "student_id": "rlhf_test_user",
+      "assistant_index": 1,
+      "question": "phong dao tao o dau",
+      "answer": "Sai dia chi.",
+      "rating": 1,
+      "answer_suggestion": "Cần nêu đủ cả hai cơ sở.",
+      "notes": "",
+      "route": "docs",
+      "domain": "phong_ban_va_chuc_nang",
+      "updated_at": "2026-04-09T08:52:20Z",
+      "created_at": "2026-04-09T08:52:20Z"
+    },
+    {
+      "turn_id": "test:43",
+      "student_id": "test",
+      "assistant_index": 43,
+      "question": "cô trưởng khoa khoa học ứng dụng là ai",
+      "answer": "4. Chức năng, nhiệm vụ: Chức năng: Khoa Công nghệ thông tin là đơn vị trực thuộc Trường Đại học Kinh tế – Kỹ thuật Công nghiệp có chức năng tham mưu, giúp việc cho Hiệu trưởng triển khai thực hiện các nội dung công tác: Quản lý chuyên môn về đào tạo ngành Công nghệ thông tin, quản lý hoạt động khoa học công nghệ, xây dựng nội dung, chương trình, biên soạn giáo trình, tài liệu phục vụ giảng dạy và học tập; quản lý đội ngũ giảng viên trong việc thực hiện nhiệm vụ giảng dạy của ngành Công nghệ thông tin đã được phân công. Nhiệm vụ: – Quản lý giảng viên và người học thuộc Khoa Công nghệ thông tin theo phân cấp của Hiệu trưởng; – Lập kế hoạch và tổ chức thực hiện các hoạt động giáo dục đào tạo theo kế hoạch chung của Trường, bao gồm: Xây dựng chương trình đào tạo của ngành, chuyên ngành theo quy định của Bộ Giáo dục và Đào tạo; tổ chức biên soạn đề",
+      "rating": 1,
+      "answer_suggestion": "",
+      "notes": "",
+      "route": "",
+      "domain": "khoa_chuyen_mon",
+      "updated_at": "2026-04-09T15:03:56Z",
+      "created_at": "2026-04-09T15:03:56Z"
+    },
+    {
+      "turn_id": "test:35",
+      "student_id": "test",
+      "assistant_index": 35,
+      "question": "tôi là ai",
+      "answer": "bạn chắc là sinh viên Uneti hoặc là 1 trong những thành viên của gia đình Uneti",
+      "rating": 1,
+      "answer_suggestion": "Tôi là chatbot hỗ trợ sinh viên uneti, nếu bạn đang sử dụng chắc chắn bạn là thành viên của gia đình Uneti",
+      "notes": "đây là câu hỏi về cá nhân",
+      "route": "admin_review_override",
+      "domain": "",
+      "updated_at": "2026-04-09T15:05:27Z",
+      "created_at": "2026-04-09T15:04:49Z"
+    },
+    {
+      "turn_id": "1:17",
+      "student_id": "1",
+      "assistant_index": 17,
+      "question": "hiệu trưởng trường là ai",
+      "answer": "TS Trần Hoàng Long | Hiệu trưởng Nhà trường | Email: thlong@uneti.edu.vn",
+      "rating": 5,
+      "answer_suggestion": "",
+      "notes": "",
+      "route": "rule_first",
+      "domain": "ban_giam_hieu",
+      "updated_at": "2026-04-14T08:59:29Z",
+      "created_at": "2026-04-14T08:59:29Z"
+    },
+    {
+      "turn_id": "test1:7",
+      "student_id": "test1",
+      "assistant_index": 7,
+      "question": "khoa khoa học ứng dụng đào tạo gì",
+      "answer": "Khoa Khoa học ứng dụng có thông tin đào tạo KHDL trình độ đại học, mã ngành 7460108.",
+      "rating": 5,
+      "answer_suggestion": "",
+      "notes": "",
+      "route": "rule_first",
+      "domain": "khoa_chuyen_mon",
+      "updated_at": "2026-04-14T18:43:32Z",
+      "created_at": "2026-04-14T18:43:32Z"
+    },
+    {
+      "turn_id": "22174600080:7",
+      "student_id": "22174600080",
+      "assistant_index": 7,
+      "question": "tổng số khoa",
+      "answer": "+ Về nhân sự là cán bộ giảng dạy: Khoa Cơ khí hiện có tổng số 40 cán bộ giảng dạy.",
+      "rating": 1,
+      "answer_suggestion": "",
+      "notes": "",
+      "route": "",
+      "domain": "khoa_chuyen_mon",
+      "updated_at": "2026-05-09T01:43:25Z",
+      "created_at": "2026-05-09T01:43:22Z"
+    }
+  ]
+}

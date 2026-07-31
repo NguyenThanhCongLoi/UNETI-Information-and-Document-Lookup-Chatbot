@@ -1,0 +1,9 @@
+{
+  "kind": "sklearn_logreg_tfidf",
+  "trained": true,
+  "preference_rows": 2,
+  "example_count": 4,
+  "positive_examples": 2,
+  "negative_examples": 2,
+  "model_path": "D:\\python\\uneti_v4_max_optimized\\uneti_v4_max\\storage\\rlhf\\reward_model.pkl"
+}
